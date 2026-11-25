@@ -24,6 +24,7 @@ crossed against the GitHub names, so confirm `git remote -v` before editing.)
 | `server.json` (MCP Registry listing) | same path |
 | `CHANGELOG.md` | same path |
 | `docs/connector.md` | same path |
+| `directory-plugin/` (the plugin submitted to Claude's plugin directory) | same path |
 
 Version strings in all four manifests and `server.json` are **stamped at publish time** from the
 source repo's `package.json`. Never bump them here — the plugin cache is keyed
