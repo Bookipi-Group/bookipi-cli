@@ -32,7 +32,7 @@ bookipi website publish --yes          # 🔴 make the site PUBLIC (confirm firs
 ## Publishing — *"publish my website"*, *"make it live"*
 
 `website publish` puts the current draft on the public internet at
-`<builder>/v4/pages/<slug>` and prints the live URL.
+its Bookipi address, `builder.bookipi.com/pages/<slug>`, and prints the live URL.
 
 - **🔴 Always confirm before running it.** Publishing is outward-facing: it
   makes the site visible to anyone with the link. State what will go live
@@ -243,8 +243,11 @@ Never edit the site through the browser pane; drive edits only through
 - Orders/e-commerce data isn't exposed — say it isn't connected rather than
   guessing. Content, structure, SEO, and design settings come from
   `website content`; traffic and inquiries from `website analytics`.
-- `website status` reads the main API's website record; the builder editor
-  may have newer unsaved/unpublished changes than the published domain shows.
+- `website status` reads the main API's website record for the published
+  flag and domain, and the v4 site's own name and description (the record
+  keeps whatever the site was first created as; status says when it differs).
+  The builder editor may have newer unsaved/unpublished changes than the
+  published domain shows.
 - The record's `isPublished` flag survives a site deletion, so `status` also
   reads the content to count pages/sections before calling a site live. That
   read is best-effort: if the builder can't be reached, status appends

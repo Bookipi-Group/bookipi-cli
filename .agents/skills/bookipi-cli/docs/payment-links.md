@@ -14,7 +14,7 @@ bookipi paylink create --title "Deposit" --price 100 --currency USD --yes  # cre
 bookipi paylink create --title "Donate" --allow-custom-amount --yes        # payer enters the amount
 bookipi paylink list                                                       # most recent links
 bookipi paylink get <id>                                                   # one link by _id
-bookipi paylink status <id>                                                # has it been paid? amount collected + attempts
+bookipi paylink status <id>                                                # amount collected + attempts (Bookipay currently reports unknown)
 bookipi paylink send <id> --customer @c1 --to maria@acme.com --yes         # email the link to a customer
 ```
 
@@ -52,6 +52,12 @@ That link is the whole point — surface it to the user:
 
 `bookipi paylink status <id>` shows what a link has **collected** — total
 collected, number of payments, and each attempt.
+
+⚠️ **Bookipay currently reports no payments for any link** (staging and
+production, issue #26), so this says **"Collected: unknown"**. Tell the user
+it can't be checked from here, never that the link is unpaid, and don't offer
+to check later. The example below is what it shows once Bookipay reports
+payments again.
 
 ⚠️ **A payment link is reusable** — it can collect many payments over time (e.g.
 a "pay here" / donation link). So treat it as a **running collection, not a

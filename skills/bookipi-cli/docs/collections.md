@@ -64,7 +64,8 @@ destructive bulk action):
    - **Question:** *"Run collections on these 5 overdue invoices? Firm + final press harder."*
    - **Choices:** `["Send all 5", "Only final notices", "Let me pick", "Not now"]`
    - **"Only final notices"** → `--stage final`. **"Let me pick"** → offer a
-     multi-select of the invoices, or send by stage / by `--customer`. **"Not
+     multi-select of the invoices, or send by stage / by `--customer` (one
+     customer; if the name stops with near matches, ask which and pass the id). **"Not
      now"** → stop; optionally offer to schedule a daily check (below).
    - **Edit the wording?** The drafts are just defaults. If the user wants a
      different tone, they can't hand-edit per-invoice through the command, but you
@@ -97,7 +98,8 @@ Key flags:
 
 - `--send` — actually email (re-sends each invoice with the stage note). Omit = dry run.
 - `--stage gentle|firm|final` — act on a single rung of the ladder.
-- `--customer <substring>` — match on customer name/email.
+- `--customer <name|@c1|id>` — ONE customer. A name that isn't exact stops with the near matches: ask which, then pass the id.
+- `--customer-contains <text>` — every customer whose name, company or email contains the text ("everyone at acme.com"). Use it only when the user means all of them. The run names every customer it will reach (a 👥 line; `reachedCustomers` in `--json`): read those back in the confirmation.
 - `--exclude <numbers>` — comma-separated invoice numbers to skip (the "let me pick / skip these" case; matches `33`, `INV-33`, or `invoice-33`).
 - `--cooldown-days <n>` — don't re-chase an invoice emailed within N days (default **7**, so the escalation is spaced weekly; `0` disables). Cross-device — see Idempotency below.
 - `--limit <n>` — cap reminders acted on per run (default 50).

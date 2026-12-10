@@ -8854,11 +8854,11 @@ var require_mime_types = __commonJS({
       }
       return exts[0];
     }
-    function lookup(path4) {
-      if (!path4 || typeof path4 !== "string") {
+    function lookup(path2) {
+      if (!path2 || typeof path2 !== "string") {
         return false;
       }
-      var extension2 = extname("x." + path4).toLowerCase().substr(1);
+      var extension2 = extname("x." + path2).toLowerCase().substr(1);
       if (!extension2) {
         return false;
       }
@@ -9963,11 +9963,11 @@ var require_form_data = __commonJS({
     "use strict";
     var CombinedStream = require_combined_stream();
     var util4 = __require("util");
-    var path4 = __require("path");
+    var path2 = __require("path");
     var http3 = __require("http");
     var https2 = __require("https");
     var parseUrl2 = __require("url").parse;
-    var fs4 = __require("fs");
+    var fs2 = __require("fs");
     var Stream = __require("stream").Stream;
     var crypto3 = __require("crypto");
     var mime = require_mime_types();
@@ -10037,7 +10037,7 @@ var require_form_data = __commonJS({
         if (value.end != void 0 && value.end != Infinity && value.start != void 0) {
           callback(null, value.end + 1 - (value.start ? value.start : 0));
         } else {
-          fs4.stat(value.path, function(err, stat) {
+          fs2.stat(value.path, function(err, stat) {
             if (err) {
               callback(err);
               return;
@@ -10094,11 +10094,11 @@ var require_form_data = __commonJS({
     FormData3.prototype._getContentDisposition = function(value, options) {
       var filename;
       if (typeof options.filepath === "string") {
-        filename = path4.normalize(options.filepath).replace(/\\/g, "/");
+        filename = path2.normalize(options.filepath).replace(/\\/g, "/");
       } else if (options.filename || value && (value.name || value.path)) {
-        filename = path4.basename(options.filename || value && (value.name || value.path));
+        filename = path2.basename(options.filename || value && (value.name || value.path));
       } else if (value && value.readable && hasOwn(value, "httpVersion")) {
-        filename = path4.basename(value.client._httpMessage.path || "");
+        filename = path2.basename(value.client._httpMessage.path || "");
       }
       if (filename) {
         return 'filename="' + escapeHeaderParam(filename) + '"';
@@ -12029,10 +12029,27 @@ var require_follow_redirects = __commonJS({
   }
 });
 
-// src/usecases/item/uploadItemImage.ts
-import fs3 from "node:fs";
-import path3 from "node:path";
-import { randomUUID } from "node:crypto";
+// src/config.ts
+var BUILD_ENV = "prod";
+var CLI_VERSION = "0.58.0";
+var BUILD_STAMP = "43ca741 2026-12-10";
+var config = {
+  AUTH_SERVER: process.env["AUTH_SERVER"] ?? "https://auth.bookipi.com",
+  APP_ID: process.env["APP_ID"] ?? "1dd166d9569f4f7eb0f08a22c8f0d54a",
+  BOOKIPI_URL: process.env["BOOKIPI_URL"] ?? "https://acct.bookipi.com",
+  BOOKIPI_WEB_URL: process.env["BOOKIPI_WEB_URL"] ?? "https://web.bookipi.com",
+  MEET_URL: process.env["MEET_URL"] ?? "https://meet-app.bookipi.com",
+  MEET_APP_ID: process.env["MEET_APP_ID"] ?? "672185b82f5a736a9c86f6ae",
+  SIGNIT_URL: process.env["SIGNIT_URL"] ?? "https://s1.sign.bookipi.com",
+  AIWB_URL: process.env["AIWB_URL"] ?? "https://aiwb.bookipi.com",
+  AIWB_PAGES_URL: process.env["AIWB_PAGES_URL"] ?? "https://builder.bookipi.com/pages",
+  PDF_SERVICE_URL: process.env["PDF_SERVICE_URL"] ?? "https://skunk2.bookipi.com",
+  BPAY_URL: process.env["BPAY_URL"] ?? "https://s.bookipay.com",
+  BPAY_APP_URL: process.env["BPAY_APP_URL"] ?? "https://app.bookipay.com",
+  MCP_OAUTH_ISSUER: process.env["MCP_OAUTH_ISSUER"] ?? "https://mcp.bookipi.com",
+  AMPLITUDE_API_KEY: process.env["AMPLITUDE_API_KEY"] ?? "5897b6213e64717140a87e9a7ce442d8",
+  AMPLITUDE_ENDPOINT: process.env["AMPLITUDE_ENDPOINT"] ?? "https://api2.amplitude.com/2/httpapi"
+};
 
 // node_modules/.pnpm/axios@1.20.0/node_modules/axios/lib/helpers/bind.js
 function bind(fn, thisArg) {
@@ -13190,9 +13207,9 @@ function isVisitable(thing) {
 function removeBrackets(key) {
   return utils_default.endsWith(key, "[]") ? key.slice(0, -2) : key;
 }
-function renderKey(path4, key, dots) {
-  if (!path4) return key;
-  return path4.concat(key).map(function each(token, i) {
+function renderKey(path2, key, dots) {
+  if (!path2) return key;
+  return path2.concat(key).map(function each(token, i) {
     token = removeBrackets(token);
     return !dots && i ? "[" + token + "]" : token;
   }).join(dots ? "." : "");
@@ -13273,13 +13290,13 @@ function toFormData(obj, formData, options) {
       return currentValue;
     });
   }
-  function defaultVisitor(value, key, path4) {
+  function defaultVisitor(value, key, path2) {
     let arr = value;
     if (utils_default.isReactNative(formData) && utils_default.isReactNativeBlob(value)) {
-      formData.append(renderKey(path4, key, dots), convertValue(value));
+      formData.append(renderKey(path2, key, dots), convertValue(value));
       return false;
     }
-    if (value && !path4 && typeof value === "object") {
+    if (value && !path2 && typeof value === "object") {
       if (utils_default.endsWith(key, "{}")) {
         key = metaTokens ? key : key.slice(0, -2);
         value = stringifyWithDepthLimit(value, 1);
@@ -13298,7 +13315,7 @@ function toFormData(obj, formData, options) {
     if (isVisitable(value)) {
       return true;
     }
-    formData.append(renderKey(path4, key, dots), convertValue(value));
+    formData.append(renderKey(path2, key, dots), convertValue(value));
     return false;
   }
   const exposedHelpers = Object.assign(predicates, {
@@ -13306,17 +13323,17 @@ function toFormData(obj, formData, options) {
     convertValue,
     isVisitable
   });
-  function build(value, path4, depth = 0) {
+  function build(value, path2, depth = 0) {
     if (utils_default.isUndefined(value)) return;
     throwIfMaxDepthExceeded(depth);
     if (stack.indexOf(value) !== -1) {
-      throw new Error("Circular reference detected in " + path4.join("."));
+      throw new Error("Circular reference detected in " + path2.join("."));
     }
     stack.push(value);
     utils_default.forEach(value, function each(el, key) {
-      const result = !(utils_default.isUndefined(el) || el === null) && visitor.call(formData, el, utils_default.isString(key) ? key.trim() : key, path4, exposedHelpers);
+      const result = !(utils_default.isUndefined(el) || el === null) && visitor.call(formData, el, utils_default.isString(key) ? key.trim() : key, path2, exposedHelpers);
       if (result === true) {
-        build(el, path4 ? path4.concat(key) : [key], depth + 1);
+        build(el, path2 ? path2.concat(key) : [key], depth + 1);
       }
     });
     stack.pop();
@@ -13601,7 +13618,7 @@ var platform_default = {
 // node_modules/.pnpm/axios@1.20.0/node_modules/axios/lib/helpers/toURLEncodedForm.js
 function toURLEncodedForm(data, options) {
   return toFormData_default(data, new platform_default.classes.URLSearchParams(), {
-    visitor: function(value, key, path4, helpers) {
+    visitor: function(value, key, path2, helpers) {
       if (platform_default.isNode && utils_default.isBuffer(value)) {
         this.append(key, value.toString("base64"));
         return false;
@@ -13623,14 +13640,14 @@ function throwIfDepthExceeded(index) {
   }
 }
 function parsePropPath(name) {
-  const path4 = [];
+  const path2 = [];
   const pattern = /[^.[\]]+|\[([^.[\]]*)]/g;
   let match;
   while ((match = pattern.exec(name)) !== null) {
-    throwIfDepthExceeded(path4.length);
-    path4.push(match[0] === "[]" ? "" : match[1] || match[0]);
+    throwIfDepthExceeded(path2.length);
+    path2.push(match[0] === "[]" ? "" : match[1] || match[0]);
   }
-  return path4;
+  return path2;
 }
 function arrayToObject(arr) {
   const obj = {};
@@ -13645,12 +13662,12 @@ function arrayToObject(arr) {
   return obj;
 }
 function formDataToJSON(formData) {
-  function buildPath(path4, value, target, index) {
+  function buildPath(path2, value, target, index) {
     throwIfDepthExceeded(index);
-    let name = path4[index++];
+    let name = path2[index++];
     if (name === "__proto__") return true;
     const isNumericKey = Number.isFinite(+name);
-    const isLast = index >= path4.length;
+    const isLast = index >= path2.length;
     name = !name && utils_default.isArray(target) ? target.length : name;
     if (isLast) {
       if (utils_default.hasOwnProp(target, name)) {
@@ -13663,7 +13680,7 @@ function formDataToJSON(formData) {
     if (!utils_default.hasOwnProp(target, name) || !utils_default.isObject(target[name])) {
       target[name] = [];
     }
-    const result = buildPath(path4, value, target[name], index);
+    const result = buildPath(path2, value, target[name], index);
     if (result && utils_default.isArray(target[name])) {
       target[name] = arrayToObject(target[name]);
     }
@@ -15567,9 +15584,9 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config2) {
       auth = urlUsername + ":" + urlPassword;
     }
     auth && headers.delete("authorization");
-    let path4;
+    let path2;
     try {
-      path4 = buildURL(
+      path2 = buildURL(
         parsed.pathname + parsed.search,
         own2("params"),
         own2("paramsSerializer")
@@ -15591,7 +15608,7 @@ var http_default = isHttpAdapterSupported && function httpAdapter(config2) {
       http2Options = Object.assign(/* @__PURE__ */ Object.create(null), http2Options, { lookup });
     }
     const options = Object.assign(/* @__PURE__ */ Object.create(null), {
-      path: path4,
+      path: path2,
       method,
       headers: toByteStringHeaderObject(headers),
       agents: { http: httpAgent, https: httpsAgent },
@@ -16007,14 +16024,14 @@ var isURLSameOrigin_default = platform_default.hasStandardBrowserEnv ? /* @__PUR
 var cookies_default = platform_default.hasStandardBrowserEnv ? (
   // Standard browser envs support document.cookie
   {
-    write(name, value, expires, path4, domain, secure, sameSite) {
+    write(name, value, expires, path2, domain, secure, sameSite) {
       if (typeof document === "undefined") return;
       const cookie = [`${name}=${encodeURIComponent(value)}`];
       if (utils_default.isNumber(expires)) {
         cookie.push(`expires=${new Date(expires).toUTCString()}`);
       }
-      if (utils_default.isString(path4)) {
-        cookie.push(`path=${path4}`);
+      if (utils_default.isString(path2)) {
+        cookie.push(`path=${path2}`);
       }
       if (utils_default.isString(domain)) {
         cookie.push(`domain=${domain}`);
@@ -17656,26 +17673,6 @@ var {
   create
 } = axios_default;
 
-// src/config.ts
-var BUILD_ENV = "prod";
-var CLI_VERSION = "0.57.0";
-var BUILD_STAMP = "4460832 2026-11-27";
-var config = {
-  AUTH_SERVER: process.env["AUTH_SERVER"] ?? "https://auth.bookipi.com",
-  APP_ID: process.env["APP_ID"] ?? "1dd166d9569f4f7eb0f08a22c8f0d54a",
-  BOOKIPI_URL: process.env["BOOKIPI_URL"] ?? "https://acct.bookipi.com",
-  BOOKIPI_WEB_URL: process.env["BOOKIPI_WEB_URL"] ?? "https://web.bookipi.com",
-  MEET_URL: process.env["MEET_URL"] ?? "https://meet-app.bookipi.com",
-  MEET_APP_ID: process.env["MEET_APP_ID"] ?? "672185b82f5a736a9c86f6ae",
-  SIGNIT_URL: process.env["SIGNIT_URL"] ?? "https://s1.sign.bookipi.com",
-  PDF_SERVICE_URL: process.env["PDF_SERVICE_URL"] ?? "https://skunk2.bookipi.com",
-  BPAY_URL: process.env["BPAY_URL"] ?? "https://s.bookipay.com",
-  BPAY_APP_URL: process.env["BPAY_APP_URL"] ?? "https://app.bookipay.com",
-  MCP_OAUTH_ISSUER: process.env["MCP_OAUTH_ISSUER"] ?? "https://mcp.bookipi.com",
-  AMPLITUDE_API_KEY: process.env["AMPLITUDE_API_KEY"] ?? "5897b6213e64717140a87e9a7ce442d8",
-  AMPLITUDE_ENDPOINT: process.env["AMPLITUDE_ENDPOINT"] ?? "https://api2.amplitude.com/2/httpapi"
-};
-
 // src/core/auth/tokenStore.ts
 import { createHash } from "crypto";
 import fs from "fs";
@@ -18235,11 +18232,11 @@ function formatGraphqlErrors(errors) {
     const err = e;
     const message = String(err?.message ?? "GraphQL error");
     const code = err?.extensions?.code;
-    const path4 = Array.isArray(err.path) ? err.path.join(".") : void 0;
+    const path2 = Array.isArray(err.path) ? err.path.join(".") : void 0;
     return [
       message,
       code ? `(${String(code)})` : void 0,
-      path4 ? `at ${path4}` : void 0
+      path2 ? `at ${path2}` : void 0
     ].filter(Boolean).join(" ");
   });
   const extra = errors.length > 5 ? ` (+${errors.length - 5} more)` : "";
@@ -18524,124 +18521,6 @@ async function bookipiGraphql({
   }
 }
 
-// src/core/api/s3Upload.ts
-import fs2 from "fs";
-import path2 from "path";
-function parsePresignFields(raw) {
-  if (typeof raw !== "string") {
-    if (raw && typeof raw === "object") return raw;
-    throw new Error("Presign response had a malformed `fields` payload \u2014 cannot build the S3 form.");
-  }
-  try {
-    return JSON.parse(raw);
-  } catch {
-    throw new Error("Presign response had a malformed `fields` payload \u2014 cannot build the S3 form.");
-  }
-}
-async function postToS3(filePath, presigned, contentType, opts = {}) {
-  const { addContentTypeField = true } = opts;
-  const form = new FormData();
-  let serverProvidedContentType = false;
-  for (const [name, value] of Object.entries(presigned.fields)) {
-    if (name.toLowerCase() === "content-type") serverProvidedContentType = true;
-    form.append(name, value);
-  }
-  if (!serverProvidedContentType && addContentTypeField) {
-    form.append("Content-Type", contentType);
-  }
-  const fileBuf = fs2.readFileSync(filePath);
-  const blob = new Blob([new Uint8Array(fileBuf)], { type: contentType });
-  form.append("file", blob, path2.basename(filePath));
-  const MAX_ATTEMPTS = 3;
-  const BACKOFF_MS = [0, 1e3, 3e3];
-  let lastError = null;
-  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-    if (BACKOFF_MS[attempt]) {
-      await new Promise((r) => setTimeout(r, BACKOFF_MS[attempt]));
-      process.stderr.write(
-        `  \u2022 Upload retry ${attempt + 1}/${MAX_ATTEMPTS}...
-`
-      );
-    }
-    let res;
-    try {
-      res = await fetch(presigned.url, {
-        method: "POST",
-        body: form
-      });
-    } catch (err) {
-      const cause = err?.cause?.message || err?.cause?.code || err?.message || "unknown";
-      let host = "the image upload host";
-      try {
-        host = new URL(presigned.url).host;
-      } catch {
-      }
-      lastError = new Error(
-        `Image upload couldn't reach ${host} (${cause}). This is almost certainly a network-policy block, not a problem with the file or the command \u2014 the upload goes directly to Amazon S3. Fix: add *.s3.amazonaws.com to your environment's allowed domains (Cowork / Claude org: Settings \u2192 Capabilities \u2192 Code execution \u2192 Additional allowed domains). Everything else works because it uses Bookipi's own API host, which is already allowed.`
-      );
-      continue;
-    }
-    if (res.status === 204 || res.status === 201 || res.status === 200) {
-      return;
-    }
-    const body = await res.text().catch(() => "");
-    lastError = new Error(
-      `S3 upload failed (HTTP ${res.status}): ${body.slice(0, 500)}`
-    );
-    if (res.status < 500) {
-      break;
-    }
-  }
-  throw lastError ?? new Error("S3 upload failed");
-}
-
-// src/usecases/item/uploadItemImage.ts
-var EXT_TO_CONTENT_TYPE = {
-  png: "image/png",
-  jpg: "image/jpeg",
-  jpeg: "image/jpeg"
-};
-var GET_ITEM_IMAGE_UPLOAD_URL_MUTATION = `
-  mutation GetItemAttachedImageUploadUrl($contentType: String!, $filename: String!) {
-    getItemAttachedImageUploadUrl(contentType: $contentType, filename: $filename) {
-      url
-      fields
-    }
-  }
-`;
-async function uploadItemImage(filePath) {
-  if (!fs3.existsSync(filePath)) {
-    throw new Error(`File not found: ${filePath}`);
-  }
-  const ext = path3.extname(filePath).replace(/^\./, "").toLowerCase();
-  const contentType = EXT_TO_CONTENT_TYPE[ext];
-  if (!contentType) {
-    throw new Error(
-      `Item photos accept png/jpg/jpeg only (got ".${ext}"). Convert first \u2014 e.g. on macOS: sips -s format jpeg <file> --out <file>.jpg`
-    );
-  }
-  const filename = randomUUID();
-  const data = await bookipiGraphql({
-    query: GET_ITEM_IMAGE_UPLOAD_URL_MUTATION,
-    variables: { contentType, filename }
-  });
-  const raw = data.getItemAttachedImageUploadUrl;
-  let fields = raw.fields;
-  if (typeof fields === "string") {
-    try {
-      fields = JSON.parse(fields);
-    } catch {
-      throw new Error(
-        "Item image presign response had a malformed `fields` payload \u2014 cannot build the S3 form."
-      );
-    }
-  }
-  await postToS3(filePath, { url: raw.url, fields }, contentType, {
-    addContentTypeField: false
-  });
-  return { filename, contentType };
-}
-
 export {
   BUILD_ENV,
   CLI_VERSION,
@@ -18691,10 +18570,7 @@ export {
   refreshOidcTokenWith,
   refreshOidcToken,
   wasBookipiTokenRejected,
-  bookipiGraphql,
-  parsePresignFields,
-  postToS3,
-  uploadItemImage
+  bookipiGraphql
 };
 /*! Bundled license information:
 

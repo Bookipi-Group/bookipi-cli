@@ -152,7 +152,7 @@ bookipi report suggest --limit 3                 # fewer suggestions
 bookipi report suggest --json                    # structured JSON
 ```
 
-Use this when the user seems unsure what to do, says "what now?", or for the initial health check in open-ended sessions. The output includes `userPrompt` fields — plain-language phrases you can use to present suggestions naturally.
+Use this when the user seems unsure what to do, says "what now?", or for the initial health check in open-ended sessions. The output includes `userPrompt` fields — plain-language phrases you can use to present suggestions naturally. If it carries a ⚠️ line (`partial: true` and `note` in `--json`), the account has more unpaid invoices than one read covers: pass the note on, and never say the list is everything to chase.
 
 ## Defaults & Notes
 
