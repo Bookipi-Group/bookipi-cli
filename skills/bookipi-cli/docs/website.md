@@ -11,7 +11,7 @@ domain status?"*, *"what does my website say?"*, *"show me my website"*,
 ## Commands
 
 ```bash
-bookipi website status          # published state (cross-checked against real page/section count), domain + status, business info
+bookipi website status          # published state (from the site itself, checked against its page count), domain + status, business info
 bookipi website content         # FULL site content — every page & section, readable
 bookipi website content --json  # the raw structured draft (sections, SEO, images)
 bookipi website analytics       # visits, device split, inquiries + their messages
@@ -100,8 +100,9 @@ whatever comes back. Three outcomes:
 - **It applies a change** — the AI proposes an edit, the command applies it,
   polls the job (~1 min), and re-renders the preview. **Show the returned
   `previewFile` as an Artifact.**
-- **It asks a clarifying question** — the command prints the question +
-  suggested options (in `--json`: `{clarify: {question, options}}`) and stops.
+- **It asks a clarifying question** — the command prints each question with
+  its suggested options, marking the one the AI recommends (in `--json`:
+  `{clarify: {questions: [{question, options, recommended}]}}`), and stops.
   If the user's original request already answers it, **re-run immediately with
   the answer folded into the instruction**; otherwise relay the question
   (finite options → `AskUserQuestion`).
@@ -156,15 +157,16 @@ updated?") → `website status` answers directly. If there's no website, say so
 and offer `website create` — don't create one unprompted.
 
 **"Do I have a website?" — trust `status`, and read the whole line.** `status`
-cross-checks the published flag against the actual page/section count, so it
-distinguishes the three real states, and you should relay whichever one it
-reports:
+reads the published state from the site itself and checks it against the
+actual page/section count, so it distinguishes the real states, and you should
+relay whichever one it reports:
 
 | `status` says | What it means | What to tell the user |
 |---|---|---|
 | 🟢 published + a non-zero content count | A real, live site | Yes — it's live |
 | 🟡 draft | Content exists, not published yet | You have a site, it isn't live |
 | ⚠️ published, but the site has no content | **A deleted site.** Deleting in the builder clears the pages but leaves the record flagged published | There's nothing there — the record is a leftover shell |
+| ❔ unknown — couldn't read the site | The website builder didn't answer, so whether it's live wasn't checked | You couldn't check just now; try again — don't say it's live or a draft |
 
 The ⚠️ case is the one that used to read as a live site. Don't paper over it
 with the record's flag: an empty published record is not a website, and saying
@@ -243,16 +245,16 @@ Never edit the site through the browser pane; drive edits only through
 - Orders/e-commerce data isn't exposed — say it isn't connected rather than
   guessing. Content, structure, SEO, and design settings come from
   `website content`; traffic and inquiries from `website analytics`.
-- `website status` reads the main API's website record for the published
-  flag and domain, and the v4 site's own name and description (the record
-  keeps whatever the site was first created as; status says when it differs).
-  The builder editor may have newer unsaved/unpublished changes than the
-  published domain shows.
-- The record's `isPublished` flag survives a site deletion, so `status` also
-  reads the content to count pages/sections before calling a site live. That
-  read is best-effort: if the builder can't be reached, status appends
-  "content not verified" and reports the record's flag unverified — never
-  treat an unverified check as an empty site.
+- `website status` reads the domain from the main API's website record, and
+  whether the site is published, its pages, name and description from the v4
+  site itself (the record keeps whatever the site was first created as,
+  including a retired classic site's published flag; status says when the
+  name differs). The builder editor may have newer unsaved/unpublished changes
+  than the published domain shows.
+- Reading the v4 site is best-effort: if the builder can't be reached, status
+  says the published state is unknown ("❔ unknown"; `isPublished: null` in
+  `--json`, `published: null` from `website_status`). Never treat that as an
+  empty site or a draft; try again.
 - `status` doesn't fetch the live URL, so it can't tell you what a visitor
   actually sees on a published-but-empty site (blank page vs. 404 vs. a stale
   published snapshot). Open the builder to confirm.

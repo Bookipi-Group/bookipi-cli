@@ -9,6 +9,39 @@ under a version you already have will not reach you. `claude plugin update`
 reports "already at the latest version" and keeps serving the cached copy —
 refresh the marketplace first (`/plugin marketplace update bookipi-cli`).
 
+## 0.59.0 — 2026-12-10
+
+### Added
+- `bookipi deal board delete <name-or-id> --yes` — permanently delete an added deal board (`delete_deal_board` MCP tool).
+- `bookipi deal notes <id>` — list notes on a deal, newest first (`list_deal_notes` MCP tool). `--limit <n>` controls page size (default 20).
+- `bookipi deal note add <id> <body>` — attach a free-text note to a deal (`add_deal_note` MCP tool). Notes are internal and email nobody.
+- `bookipi deal note update <noteId> <body>` — edit an existing note by its ID (`update_deal_note` MCP tool).
+- `bookipi deal note delete <noteId> --yes` — permanently delete a note (`delete_deal_note` MCP tool).
+- `bookipi deal activity <id>` — show a count of activity events by type on a deal's timeline (`get_deal_activity_counts` MCP tool).
+- `bookipi deal tag <id> --tags <csv>` — replace all tags on a deal with a comma-separated list of names; `--color <hex>` applies that colour to all tags (`set_deal_tags` MCP tool).
+- `bookipi deal delete <id> --yes` — move a deal to the trash (`delete_deal` MCP tool, with `plan` preview). Its linked proposals, contracts and invoices are not affected.
+- `bookipi customer create --parent-customer <id>` — link a new contact to a parent company customer.
+- `bookipi customer create --timezone <tz>` — assign an IANA timezone to a new customer (e.g. `America/New_York`).
+- `bookipi deal list --json` now carries `source`, `ownerUserId`, `nextAction`, `tags`, and `winRate` per deal.
+- `bookipi deal owner list` — the workspace members a deal can be assigned to (`list_team_members` MCP tool).
+- `bookipi deal create --owner <userId>` and `deal update --owner <userId>` assign a deal to a workspace member; `deal update --unassign-owner` removes the owner.
+
+### Fixed
+- On an account whose old classic website had been published, `website
+  status` and the connector's `website_status` called a new, never-published
+  website published, and the connector gave it a public address that didn't
+  work. Both now go by whether the new website itself is published. When the
+  website builder can't be read they say the published state is unknown
+  (`published: null` on the connector) instead of repeating the old flag.
+- `website content` and the connector's `website_content` left out sections the
+  website builder adds as ready-made components, such as an FAQ, so an agent
+  reading the site said it had none. Their heading and text are now included.
+- When the website AI asked a question before changing anything (`website ask`
+  and the connector's `edit_website`), its suggested answers were lost: the
+  command said "pick one of the options above" and showed none. Every question
+  now comes with its options and the one the AI recommends; in `--json` and on
+  the connector `clarify` is `{ questions: [{ question, options, recommended }] }`.
+
 ## 0.58.0 — 2026-12-10
 
 ### Added

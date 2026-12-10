@@ -44,12 +44,12 @@ import {
   track,
   updateCompany,
   updateCompanyRecord
-} from "./chunks/chunk-QDL2RGFX.js";
+} from "./chunks/chunk-6RPSVOMF.js";
 import {
   parsePresignFields,
   postToS3,
   uploadItemImage
-} from "./chunks/chunk-WDEORWMK.js";
+} from "./chunks/chunk-GAACXZQM.js";
 import {
   AxiosError,
   BUILD_ENV,
@@ -96,7 +96,7 @@ import {
   useConfigDir,
   wasBookipiTokenRejected,
   whereSignedIn
-} from "./chunks/chunk-6KK2UOJ2.js";
+} from "./chunks/chunk-23ZQXUT2.js";
 import {
   __commonJS,
   __export,
@@ -41239,6 +41239,18 @@ var CUSTOMERS_CREATE_ONE_MUTATION = `
         enrichmentData
         enrichmentAttempted
         country
+        type
+        timezone
+        website
+        ownerUserId
+        parentCustomerId
+        primaryCustomerId
+        tags {
+          _id
+          name
+          color
+          companyId
+        }
       }
     }
   }
@@ -42598,6 +42610,7 @@ var PROJECT_PIPELINES_ONE_QUERY = `
       boardId
       updatedAt
       deleted
+      ownerUserId
       customer {
         _id
         companyName
@@ -45224,7 +45237,7 @@ function customerKindFields(input2) {
 }
 
 // src/commands/customer/create.ts
-var createCommand3 = new Command("create").description("Create a new customer").option("--first-name <name>", "Customer first name").option("--last-name <name>", "Customer last name").option("--type <type>", "person (listed under People) or company (under Companies); without it, a name with no --company-name is a person").option("--company-name <name>", "The company's own name; makes the customer a company").option("--works-at <company>", "The company a person works at; makes the customer a person").option("--email <email>", "Email address").option("--phone <phone>", "Phone number").option("--mobile <mobile>", "Mobile number").option("--job-title <title>", "Job title").option("--notes <text>", "Notes about the customer").option("--business-number <number>", "Business/tax number").option(
+var createCommand3 = new Command("create").description("Create a new customer").option("--first-name <name>", "Customer first name").option("--last-name <name>", "Customer last name").option("--type <type>", "person (listed under People) or company (under Companies); without it, a name with no --company-name is a person").option("--company-name <name>", "The company's own name; makes the customer a company").option("--works-at <company>", "The company a person works at; makes the customer a person").option("--email <email>", "Email address").option("--phone <phone>", "Phone number").option("--mobile <mobile>", "Mobile number").option("--job-title <title>", "Job title").option("--notes <text>", "Notes about the customer").option("--business-number <number>", "Business/tax number").option("--parent-customer <id>", "ID of the parent company to link this contact to").option("--timezone <tz>", "IANA timezone, e.g. America/New_York").option(
   "-d, --data <json>",
   "Additional fields as JSON (merged with other options)"
 ).option("--json", "Output raw JSON instead of formatted").action(
@@ -45247,6 +45260,8 @@ var createCommand3 = new Command("create").description("Create a new customer").
     if (opts.jobTitle) record2.jobTitle = opts.jobTitle;
     if (opts.notes) record2.notes = opts.notes;
     if (opts.businessNumber) record2.businessNumber = opts.businessNumber;
+    if (opts.parentCustomer) record2.parentCustomerId = opts.parentCustomer;
+    if (opts.timezone) record2.timezone = opts.timezone;
     if (!record2.firstName && !record2.lastName && !record2.companyName) {
       failWith("At least one of --first-name, --last-name, or --company-name is required.", { json: opts?.json });
     }
@@ -45918,7 +45933,7 @@ var createCommand4 = new Command("create").description("Create a new item/produc
     if (opts.photo) {
       process.stderr.write(`  \u2022 Uploading ${opts.photo}...
 `);
-      const { uploadItemImage: uploadItemImage2 } = await import("./chunks/uploadItemImage-JYXINROU.js");
+      const { uploadItemImage: uploadItemImage2 } = await import("./chunks/uploadItemImage-QRQXE7NG.js");
       const { filename } = await uploadItemImage2(opts.photo);
       record2.photos = [{ filename }];
     }
@@ -50046,6 +50061,14 @@ var SEARCH_PROJECT_PIPELINES_QUERY = `
         boardId
         updatedAt
         deleted
+        source
+        ownerUserId
+        nextAction
+        tags {
+          _id
+          name
+          color
+        }
         customer {
           _id
           companyName
@@ -50073,6 +50096,7 @@ var SEARCH_PROJECT_PIPELINES_QUERY = `
           status
           createdAt
         }
+        winRate
       }
       pageInfo {${PAGE_INFO_FIELDS}      }
       totalValue
@@ -51281,6 +51305,9 @@ Page ${page} of ${pages} (${items} total, ${perPage} per page)
     if (deal.updatedAt) {
       output2 += this.listItem("Last updated", this.formatDate(deal.updatedAt));
     }
+    if (deal.ownerUserId) {
+      output2 += this.listItem("Owner ID", deal.ownerUserId);
+    }
     if (deal.description) {
       output2 += this.listItem("Description", deal.description);
     }
@@ -51383,6 +51410,7 @@ var PROJECT_CREATE_MUTATION = `
         boardId
         updatedAt
         createdAt
+        ownerUserId
         customer {
           _id
           companyName
@@ -51413,7 +51441,7 @@ var createCommand7 = new Command("create").description(
 ).requiredOption("-n, --name <text>", "Deal name (required)").option(
   "--key <stage>",
   `Initial stage key (see bookipi deal stages; the default board has ${DEAL_STATUSES.join(", ")}). Server defaults to 'leads' if omitted.`
-).option("--board <name>", "An added deal board to put the deal on, by name or id (see bookipi deal board list). Without --key the deal starts on that board's first stage. Leave out for the default board").option("--description <text>", "Deal description").option("--value <number>", "Deal value (numeric)").option("--due-date <iso>", "Due date (ISO datetime)").option(
+).option("--board <name>", "An added deal board to put the deal on, by name or id (see bookipi deal board list). Without --key the deal starts on that board's first stage. Leave out for the default board").option("--description <text>", "Deal description").option("--value <number>", "Deal value (numeric)").option("--due-date <iso>", "Due date (ISO datetime)").option("--owner <userId>", "Assign to a workspace member by user ID (see bookipi deal owner list)").option(
   "--data <json>",
   "Advanced: JSON object merged into the record (overrides other flags)"
 ).option("--json", "Output raw JSON instead of formatted").action(
@@ -51440,6 +51468,7 @@ var createCommand7 = new Command("create").description(
       record2.value = value;
     }
     if (opts.dueDate) record2.dueDate = opts.dueDate;
+    if (opts.owner) record2.ownerUserId = opts.owner;
     if (opts.data) {
       try {
         const extra = JSON.parse(opts.data);
@@ -51458,7 +51487,7 @@ var createCommand7 = new Command("create").description(
     const registry3 = HandleRegistry.getInstance();
     const handle = registry3.register("d", deal._id);
     if (opts.json) {
-      console.log(JSON.stringify(data, null, 2));
+      console.log(JSON.stringify(deal, null, 2));
       return;
     }
     const formatter = new DealFormatter();
@@ -51488,6 +51517,9 @@ var PROJECT_PIPELINES_UPDATE_MUTATION = `
         status
         updatedAt
         deleted
+        source
+        ownerUserId
+        nextAction
         customer {
           _id
           companyName
@@ -51516,7 +51548,7 @@ var updateCommand3 = new Command("update").description(
 ).argument("<id>", "Deal ID or handle (@d1)").option(
   "--key <stage>",
   `Stage key to move the deal to (see bookipi deal stages; the default board has ${DEAL_STATUSES.join(", ")})`
-).option("--name <text>", "Deal name").option("--description <text>", "Deal description").option("--value <number>", "Deal value (numeric)").option("--due-date <iso>", "Due date (ISO datetime)").option(
+).option("--name <text>", "Deal name").option("--description <text>", "Deal description").option("--value <number>", "Deal value (numeric)").option("--due-date <iso>", "Due date (ISO datetime)").option("--owner <userId>", "Assign to a workspace member by user ID (see bookipi deal owner list)").option("--unassign-owner", "Remove the owner assignment").option(
   "--data <json>",
   "Advanced: JSON object merged into the record (overrides other flags)"
 ).option("--json", "Output raw JSON instead of formatted").action(
@@ -51535,6 +51567,8 @@ var updateCommand3 = new Command("update").description(
       record2.value = value;
     }
     if (opts.dueDate) record2.dueDate = opts.dueDate;
+    if (opts.owner) record2.ownerUserId = opts.owner;
+    else if (opts.unassignOwner) record2.ownerUserId = null;
     if (opts.data) {
       try {
         const extra = JSON.parse(opts.data);
@@ -51544,7 +51578,7 @@ var updateCommand3 = new Command("update").description(
       }
     }
     if (Object.keys(record2).length === 0) {
-      failWith("No fields to update. Pass --key, --name, --description, --value, --due-date, or --data.", { json: opts?.json });
+      failWith("No fields to update. Pass --key, --name, --description, --value, --due-date, --owner, --unassign-owner, or --data.", { json: opts?.json });
     }
     const data = await updateDeal(dealId, record2);
     const deal = data?.projectPipelinesUpdateOne?.record;
@@ -51565,11 +51599,23 @@ var updateCommand3 = new Command("update").description(
 );
 
 // src/usecases/deal/deleteDeal.ts
+var CRM_DEALS_BULK_REMOVE_MUTATION = `
+  mutation CrmDealsBulkRemove($ids: [MongoID!]!) {
+    projectPipelinesBulkRemove(ids: $ids) {
+      removedIds
+      skippedIds
+    }
+  }
+`;
 async function deleteDeal(id) {
-  const data = await updateDealRecord(id, { deleted: true });
-  const record2 = data?.projectPipelinesUpdateOne?.record;
-  if (!record2) throw new Error(`Deal not found: ${id}`);
-  return record2;
+  const data = await bookipiGraphql({
+    query: CRM_DEALS_BULK_REMOVE_MUTATION,
+    variables: { ids: [id] }
+  });
+  const result = data?.projectPipelinesBulkRemove;
+  const removed = result?.removedIds ?? [];
+  if (!removed.includes(id)) throw new Error(`Deal not found: ${id}`);
+  return { _id: id };
 }
 
 // src/commands/deal/delete.ts
@@ -51581,7 +51627,7 @@ var deleteCommand4 = new Command("delete").description("Delete a deal by ID or h
     if (opts.json) {
       console.log(JSON.stringify(record2, null, 2));
     } else {
-      console.log(`\u2705 Deal moved to trash: ${record2["name"] || record2["_id"] || resolvedId}`);
+      console.log(`\u2705 Deal moved to trash: ${record2._id || resolvedId}`);
     }
   })
 );
@@ -51617,6 +51663,29 @@ var stagesCommand = new Command("stages").description("List the company's deal s
     printStages(await getDealStages(), opts.json === true);
   })
 ).addCommand(setCommand);
+
+// src/usecases/deal/deleteDealBoard.ts
+var DEAL_BOARD_REMOVE_MUTATION = `
+  mutation DealBoardRemove($boardId: MongoID!) {
+    projectPipelinesRemoveBoard(boardId: $boardId) {
+      statusCode
+      message
+    }
+  }
+`;
+async function deleteDealBoard(nameOrId, companyId) {
+  const board = await requireDealBoard(nameOrId, companyId);
+  const data = await bookipiGraphql({
+    query: DEAL_BOARD_REMOVE_MUTATION,
+    variables: { boardId: board.id },
+    ...companyId ? { companyId } : {}
+  });
+  const result = data?.projectPipelinesRemoveBoard;
+  if (!result || result.statusCode !== void 0 && result.statusCode >= 400) {
+    throw new Error(result?.message ?? "Bookipi did not confirm the board was deleted.");
+  }
+  return { id: board.id, name: board.name };
+}
 
 // src/commands/deal/board.ts
 var stagesOf = (stages) => stages.map(({ key: key2, label, color }) => ({ key: key2, label, color }));
@@ -51657,10 +51726,326 @@ ${line(board.name, board.stages)}
 \u{1F4A1} Put a deal on it with \`bookipi deal create --board "${board.name}" \u2026\`.`);
   })
 );
-var boardCommand = new Command("board").description("The company's deal boards: `deal board list` shows them, `deal board set` adds one or restages it").addCommand(listCommand8).addCommand(setCommand2);
+var deleteCommand5 = new Command("delete").description("Delete an added deal board. The default board cannot be deleted. Needs --yes").argument("<name-or-id>", "Name or ID of the board to delete").addOption(yesOption("delete this board")).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (nameOrId, opts) => {
+    const board = await requireDealBoard(nameOrId);
+    requireConfirmation(opts, `delete the board '${board.name}'`);
+    const gone = await deleteDealBoard(board.id);
+    if (opts.json) {
+      console.log(JSON.stringify({ deleted: { id: gone.id, name: gone.name } }, null, 2));
+      return;
+    }
+    console.log(`\u2705 Board '${gone.name}' deleted.`);
+  })
+);
+var boardCommand = new Command("board").description("The company's deal boards: `deal board list` shows them, `deal board set` adds one or restages it, `deal board delete` removes one").addCommand(listCommand8).addCommand(setCommand2).addCommand(deleteCommand5);
+
+// src/usecases/deal/getDealActivityCounts.ts
+var DEAL_ACTIVITY_COUNTS_QUERY = `
+  query ProfileOntologyTimelineCounts($filter: OntologyTimelineFilterInput) {
+    ontologyTimelineCounts(filter: $filter) {
+      total
+      buckets {
+        entityType
+        type
+        count
+      }
+    }
+  }
+`;
+async function getDealActivityCounts(dealId, companyId) {
+  const data = await bookipiGraphql({
+    query: DEAL_ACTIVITY_COUNTS_QUERY,
+    variables: { filter: { projectPipelineId: dealId } },
+    ...companyId ? { companyId } : {}
+  });
+  const result = data?.ontologyTimelineCounts;
+  return { total: result?.total ?? 0, buckets: result?.buckets ?? [] };
+}
+
+// src/commands/deal/activity.ts
+var activityCommand = new Command("activity").description("Show activity counts for a deal by ID or handle (@d1)").argument("<id>", "Deal ID or handle (@d1)").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const resolvedId = HandleRegistry.getInstance().resolve(id);
+    const { total, buckets } = await getDealActivityCounts(resolvedId);
+    if (opts.json) {
+      console.log(JSON.stringify({ total, buckets }, null, 2));
+      return;
+    }
+    console.log(`Total activity: ${total}`);
+    if (buckets.length === 0) {
+      console.log("No activity yet.");
+      return;
+    }
+    for (const b of buckets) {
+      console.log(`  ${b.type}${b.entityType ? ` (${b.entityType})` : ""}: ${b.count}`);
+    }
+  })
+);
+
+// src/usecases/deal/createNote.ts
+var NOTES_CREATE_ONE_MUTATION = `
+  mutation ProfileCrmNotesCreateOne($record: CreateOnenotesInput!) {
+    notesCreateOne(record: $record) {
+      record {
+        _id
+        parentType
+        parentId
+        body
+        createdAt
+        updatedAt
+      }
+    }
+  }
+`;
+async function createDealNote(dealId, body) {
+  const data = await bookipiGraphql({
+    query: NOTES_CREATE_ONE_MUTATION,
+    variables: { record: { body, parentId: dealId, parentType: "deal" } }
+  });
+  const record2 = data?.notesCreateOne?.record;
+  if (!record2) throw new Error("Note was not created \u2014 check the API response.");
+  return record2;
+}
+
+// src/usecases/deal/updateNote.ts
+var NOTES_UPDATE_ONE_MUTATION = `
+  mutation ProfileCrmNotesUpdateOne($record: UpdateOnenotesInput!, $filter: FilterUpdateOnenotesInput) {
+    notesUpdateOne(record: $record, filter: $filter) {
+      record {
+        _id
+        body
+        updatedAt
+      }
+    }
+  }
+`;
+async function updateDealNote(noteId, body) {
+  const data = await bookipiGraphql({
+    query: NOTES_UPDATE_ONE_MUTATION,
+    variables: { filter: { _id: noteId }, record: { body } }
+  });
+  const record2 = data?.notesUpdateOne?.record;
+  if (!record2) throw new Error(`Note not found: ${noteId}`);
+  return record2;
+}
+
+// src/usecases/deal/deleteNote.ts
+var NOTES_REMOVE_ONE_MUTATION = `
+  mutation ProfileCrmNotesRemoveOne($filter: FilterRemoveOnenotesInput!) {
+    notesRemoveOne(filter: $filter) {
+      recordId
+      record {
+        _id
+        body
+      }
+    }
+  }
+`;
+async function deleteDealNote(noteId) {
+  const data = await bookipiGraphql({
+    query: NOTES_REMOVE_ONE_MUTATION,
+    variables: { filter: { _id: noteId } }
+  });
+  const result = data?.notesRemoveOne;
+  if (!result?.recordId) throw new Error(`Note not found: ${noteId}`);
+  return result.record ?? { _id: result.recordId };
+}
+
+// src/commands/deal/note.ts
+var addCmd = new Command("add").description("Add a note to a deal").argument("<id>", "Deal ID or handle (@d1)").argument("<body>", "Note text").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, body, opts) => {
+    const resolvedId = HandleRegistry.getInstance().resolve(id);
+    const note = await createDealNote(resolvedId, body);
+    if (opts.json) {
+      console.log(JSON.stringify(note, null, 2));
+    } else {
+      console.log(`Note added: "${note.body}"`);
+    }
+  })
+);
+var updateCmd = new Command("update").description("Update a note's text by note ID").argument("<noteId>", "Note ID (from 'deal notes')").argument("<body>", "New note text").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (noteId, body, opts) => {
+    const note = await updateDealNote(noteId, body);
+    if (opts.json) {
+      console.log(JSON.stringify(note, null, 2));
+    } else {
+      console.log(`Note updated: "${note.body}"`);
+    }
+  })
+);
+var deleteCmd = new Command("delete").description("Delete a note by note ID").argument("<noteId>", "Note ID (from 'deal notes')").addOption(yesOption("delete this note")).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (noteId, opts) => {
+    requireConfirmation(opts, `delete note ${noteId}`);
+    const gone = await deleteDealNote(noteId);
+    if (opts.json) {
+      console.log(JSON.stringify(gone, null, 2));
+    } else {
+      console.log(`Note deleted: ${gone._id}`);
+    }
+  })
+);
+var noteCommand = new Command("note").description("Add, update, or delete a note on a deal").addCommand(addCmd).addCommand(updateCmd).addCommand(deleteCmd);
+
+// src/usecases/deal/listDealNotes.ts
+var DEAL_NOTES_QUERY = `
+  query ProfileOntologyTimeline(
+    $filter: OntologyTimelineFilterInput
+    $first: Int
+    $after: String
+    $sort: OntologyTimelineSort
+  ) {
+    ontologyTimelinePagination(filter: $filter, first: $first, after: $after, sort: $sort) {
+      items {
+        eventId
+        type
+        userId
+        timestamp
+        title
+        data
+        entity
+      }
+      pageInfo {
+        endCursor
+        hasNextPage
+      }
+    }
+  }
+`;
+async function listDealNotes(dealId, options = {}) {
+  const data = await bookipiGraphql({
+    query: DEAL_NOTES_QUERY,
+    ...options.companyId ? { companyId: options.companyId } : {},
+    variables: {
+      filter: { projectPipelineId: dealId, type: "NoteCreated" },
+      first: options.first ?? 20,
+      sort: "TIMESTAMP_DESC",
+      ...options.after ? { after: options.after } : {}
+    }
+  });
+  const page = data?.ontologyTimelinePagination;
+  const items = (page?.items ?? []).map((item) => {
+    const e = item.entity;
+    return { ...item, noteId: e?.id ?? null, body: e?.body ?? item.title ?? null };
+  });
+  return { items, pageInfo: page?.pageInfo ?? null };
+}
+
+// src/commands/deal/notes.ts
+var notesCommand = new Command("notes").description("List notes on a deal by ID or handle (@d1)").argument("<id>", "Deal ID or handle (@d1)").option("--limit <n>", "Number of notes to return (default 20)", "20").option("--after <cursor>", "Cursor from a previous page (pageInfo.endCursor)").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const resolvedId = HandleRegistry.getInstance().resolve(id);
+    const { items, pageInfo } = await listDealNotes(resolvedId, {
+      first: parseInt(opts.limit, 10) || 20,
+      ...opts.after ? { after: opts.after } : {}
+    });
+    if (opts.json) {
+      console.log(JSON.stringify({ items, pageInfo }, null, 2));
+      return;
+    }
+    if (items.length === 0) {
+      console.log("No notes found for this deal.");
+      return;
+    }
+    for (const note of items) {
+      const when = new Date(note.timestamp).toLocaleString();
+      const body = note.body ?? JSON.stringify(note.data ?? "");
+      const id2 = note.noteId ? ` (id: ${note.noteId})` : "";
+      console.log(`[${when}]${id2} ${body}`);
+    }
+    if (pageInfo?.hasNextPage) {
+      console.log(`
+\u2026 more notes available`);
+    }
+  })
+);
+
+// src/usecases/deal/setTags.ts
+var SET_TAGGED_OBJECT_TAGS_MUTATION = `
+  mutation ProfileCrmSetTaggedObjectTags(
+    $type: TaggedObjectType!
+    $objectId: MongoID!
+    $tags: [TaggedObjectTagInput!]!
+  ) {
+    setTaggedObjectTags(type: $type, objectId: $objectId, tags: $tags) {
+      statusCode
+      message
+    }
+  }
+`;
+async function setDealTags(dealId, tags) {
+  const data = await bookipiGraphql({
+    query: SET_TAGGED_OBJECT_TAGS_MUTATION,
+    variables: { type: "projectPipeline", objectId: dealId, tags }
+  });
+  const result = data?.setTaggedObjectTags;
+  if (!result || result.statusCode !== void 0 && result.statusCode >= 400) {
+    throw new Error(`Failed to set tags: ${result?.message ?? "no response from server"}`);
+  }
+}
+
+// src/commands/deal/tag.ts
+var tagCommand = new Command("tag").description(
+  'Set tags on a deal by ID or handle (@d1). Replaces all existing tags. Pass tags as comma-separated names, e.g. --tags "hot,priority"'
+).argument("<id>", "Deal ID or handle (@d1)").requiredOption("--tags <tags>", "Comma-separated tag names (replaces existing tags)").option("--color <hex>", "Hex color applied to all tags, e.g. #60a5fa").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const resolvedId = HandleRegistry.getInstance().resolve(id);
+    const names = opts.tags.split(",").map((t) => t.trim()).filter(Boolean);
+    const tags = names.map((name) => ({
+      name,
+      ...opts.color ? { color: opts.color } : {}
+    }));
+    await setDealTags(resolvedId, tags);
+    if (opts.json) {
+      console.log(JSON.stringify({ dealId: resolvedId, tags }, null, 2));
+    } else {
+      console.log(`\u2705 Tags set on deal: ${names.join(", ")}`);
+    }
+  })
+);
+
+// src/usecases/team/listOwners.ts
+var GET_CUSTOMER_OWNERS_QUERY = `
+  query GetCustomerOwners {
+    getCustomerOwners {
+      items { _id name email }
+    }
+  }
+`;
+async function listOwners() {
+  const data = await bookipiGraphql({ query: GET_CUSTOMER_OWNERS_QUERY });
+  const items = data?.getCustomerOwners?.items ?? [];
+  return items.filter((item) => item._id).map((item) => ({
+    id: item._id,
+    name: item.name ?? item._id,
+    email: item.email ?? null
+  }));
+}
+
+// src/commands/deal/owner.ts
+var listCommand9 = new Command("list").description("List workspace members that can be assigned as deal owners").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (opts) => {
+    const owners = await listOwners();
+    if (opts.json) {
+      console.log(JSON.stringify(owners, null, 2));
+      return;
+    }
+    if (owners.length === 0) {
+      console.log("No workspace members found.");
+      return;
+    }
+    console.log(`# Workspace Members (${owners.length})
+`);
+    for (const o of owners) {
+      const email3 = o.email ? ` <${o.email}>` : "";
+      console.log(`- ${o.name}${email3}  (ID: ${o.id})`);
+    }
+  })
+);
+var ownerCommand = new Command("owner").description("Manage deal ownership").addCommand(listCommand9);
 
 // src/commands/deal/index.ts
-var dealCommand = new Command("deal").description("Manage deals (project pipelines)").addCommand(listCommand7).addCommand(createCommand7).addCommand(updateCommand3).addCommand(deleteCommand4).addCommand(stagesCommand).addCommand(boardCommand);
+var dealCommand = new Command("deal").description("Manage deals (project pipelines)").addCommand(listCommand7).addCommand(createCommand7).addCommand(updateCommand3).addCommand(deleteCommand4).addCommand(stagesCommand).addCommand(boardCommand).addCommand(activityCommand).addCommand(noteCommand).addCommand(notesCommand).addCommand(tagCommand).addCommand(ownerCommand);
 
 // src/usecases/lead/suggestLeadFilters.ts
 var LEAD_SUGGEST_FILTERS_QUERY = `
@@ -52115,7 +52500,7 @@ async function listLeads(options = {}) {
 }
 
 // src/commands/lead/list.ts
-var listCommand9 = new Command("list").description("List leads saved in the CRM, with the contact details found for them").option(
+var listCommand10 = new Command("list").description("List leads saved in the CRM, with the contact details found for them").option(
   "--source <key>",
   `Only leads from one source (${LEAD_SOURCES.join(", ")}); lead_autopilot = prospects sourced by Lead Autopilot`
 ).option("--search <name>", "Match on the lead's name").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "25").option("--json", "Output raw JSON instead of formatted").action(
@@ -52166,7 +52551,7 @@ var limitsCommand = new Command("limits").description("Show the plan's daily and
 );
 
 // src/commands/lead/index.ts
-var leadCommand = new Command("lead").description("Find prospects: describe an audience, preview who matches, look one person up").addCommand(suggestCommand2).addCommand(filtersCommand).addCommand(previewCommand2).addCommand(enrichCommand).addCommand(listCommand9).addCommand(limitsCommand);
+var leadCommand = new Command("lead").description("Find prospects: describe an audience, preview who matches, look one person up").addCommand(suggestCommand2).addCommand(filtersCommand).addCommand(previewCommand2).addCommand(enrichCommand).addCommand(listCommand10).addCommand(limitsCommand);
 
 // src/usecases/signal/fragments.ts
 var SIGNAL_FIELDS = `
@@ -52289,7 +52674,7 @@ Page ${meta3.currentPage ?? 1} of ${meta3.pageCount ?? 1} (${meta3.itemCount ?? 
 };
 
 // src/commands/signal/list.ts
-var listCommand10 = new Command("list").description("List what the CRM noticed on the account: suggested next steps and notices").option("--status <key>", `One of ${SIGNAL_STATUSES.join(", ")} (default: pending)`).option("--entity <type>", `Only signals about one kind of record (${SIGNAL_ENTITY_TYPES.join(", ")})`).option("--entity-id <id>", "Only signals about this record (id or handle, e.g. @i1)").option("--pattern <id>", "Only signals raised by this rule, e.g. suggest-send-payment-reminder-v1").option("--sort <key>", `${SIGNAL_SORT_KEYS.join(" or ")}: most severe first, or newest first`, "severity").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "25").option("--json", "Output raw JSON instead of formatted").action(
+var listCommand11 = new Command("list").description("List what the CRM noticed on the account: suggested next steps and notices").option("--status <key>", `One of ${SIGNAL_STATUSES.join(", ")} (default: pending)`).option("--entity <type>", `Only signals about one kind of record (${SIGNAL_ENTITY_TYPES.join(", ")})`).option("--entity-id <id>", "Only signals about this record (id or handle, e.g. @i1)").option("--pattern <id>", "Only signals raised by this rule, e.g. suggest-send-payment-reminder-v1").option("--sort <key>", `${SIGNAL_SORT_KEYS.join(" or ")}: most severe first, or newest first`, "severity").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "25").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const json3 = opts.json === true;
     const { page, perPage } = parsePaging(opts);
@@ -52360,7 +52745,7 @@ var dismissCommand = new Command("dismiss").description("Mark a pending signal a
 );
 
 // src/commands/signal/index.ts
-var signalCommand = new Command("signal").description("Signals: what the CRM noticed on the timeline and suggests doing next").addCommand(listCommand10).addCommand(executeCommand).addCommand(dismissCommand);
+var signalCommand = new Command("signal").description("Signals: what the CRM noticed on the timeline and suggests doing next").addCommand(listCommand11).addCommand(executeCommand).addCommand(dismissCommand);
 
 // src/usecases/event/listEvents.ts
 var EVENT_ENTITY_TYPES = SIGNAL_ENTITY_TYPES;
@@ -52496,7 +52881,7 @@ More: run it again with the same options plus --after ${pageInfo.endCursor}
 
 // src/commands/event/list.ts
 var MAX_LIMIT = 100;
-var listCommand11 = new Command("list").description("List what happened on the account's CRM timeline: payments, signatures, replies, bookings").option("--type <type>", "Only this kind of event, e.g. InvoicePaid, PaymentReceived, ContractSigned, EmailReplied").option("--entity <type>", `Only events about one kind of record (${EVENT_ENTITY_TYPES.join(", ")})`).option("--entity-id <id>", "Only events about this record (id or handle, e.g. @i1)").option("--customer <id>", "Only events about this customer (id or handle, e.g. @c1)").option("--sort <key>", `${EVENT_SORT_KEYS.join(" or ")} first`, "newest").option("--after <cursor>", "Continue from the cursor a previous page printed").option("-l, --limit <number>", `Events per page, up to ${MAX_LIMIT}`, "20").option("--json", "Output raw JSON instead of formatted").action(
+var listCommand12 = new Command("list").description("List what happened on the account's CRM timeline: payments, signatures, replies, bookings").option("--type <type>", "Only this kind of event, e.g. InvoicePaid, PaymentReceived, ContractSigned, EmailReplied").option("--entity <type>", `Only events about one kind of record (${EVENT_ENTITY_TYPES.join(", ")})`).option("--entity-id <id>", "Only events about this record (id or handle, e.g. @i1)").option("--customer <id>", "Only events about this customer (id or handle, e.g. @c1)").option("--sort <key>", `${EVENT_SORT_KEYS.join(" or ")} first`, "newest").option("--after <cursor>", "Continue from the cursor a previous page printed").option("-l, --limit <number>", `Events per page, up to ${MAX_LIMIT}`, "20").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const json3 = opts.json === true;
     const first = parseLimit(opts);
@@ -52518,7 +52903,7 @@ var listCommand11 = new Command("list").description("List what happened on the a
 );
 
 // src/commands/event/index.ts
-var eventCommand = new Command("event").description("Events: what happened on the CRM timeline").addCommand(listCommand11);
+var eventCommand = new Command("event").description("Events: what happened on the CRM timeline").addCommand(listCommand12);
 
 // src/usecases/receptionist/getReceptionist.ts
 var RECEPTIONIST_DETAILS_FIELDS = `
@@ -52960,7 +53345,7 @@ async function changeCallStatus({ callId, status, companyId }) {
 
 // src/commands/receptionist/call.ts
 var MAX_LIMIT2 = 100;
-var listCommand12 = new Command("list").description("List the receptionist's calls, newest first").option("--search <text>", "Caller name or number").option("--caller <number>", "Only calls from exactly this number (E.164)").option("--type <types>", `Only calls of these kinds, comma-separated (${CALL_TYPES.join(", ")})`).option("--from <date>", "Only calls on/after this date (YYYY-MM-DD or ISO)").option("--to <date>", "Only calls on/before this date (YYYY-MM-DD or ISO)").option("--sort <key>", `Order of the list: ${CALL_SORT_KEYS.join(", ")}`, "newest").option("--page <number>", "Page number", "1").option("-l, --limit <number>", `Calls per page, up to ${MAX_LIMIT2}`, "20").option("--json", "Output raw JSON instead of formatted").action(
+var listCommand13 = new Command("list").description("List the receptionist's calls, newest first").option("--search <text>", "Caller name or number").option("--caller <number>", "Only calls from exactly this number (E.164)").option("--type <types>", `Only calls of these kinds, comma-separated (${CALL_TYPES.join(", ")})`).option("--from <date>", "Only calls on/after this date (YYYY-MM-DD or ISO)").option("--to <date>", "Only calls on/before this date (YYYY-MM-DD or ISO)").option("--sort <key>", `Order of the list: ${CALL_SORT_KEYS.join(", ")}`, "newest").option("--page <number>", "Page number", "1").option("-l, --limit <number>", `Calls per page, up to ${MAX_LIMIT2}`, "20").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const json3 = opts.json === true;
     const { page, perPage } = parsePaging(opts);
@@ -52997,7 +53382,7 @@ var statusCommand2 = new Command("status").description(`Set a call's follow-up s
     console.log(new ReceptionistFormatter().format({ kind: "callStatus", data: await changeCallStatus({ callId: id, status: key2 }) }, opts));
   })
 );
-var callCommand = new Command("call").description("Calls the receptionist answered").addCommand(listCommand12).addCommand(getCommand5).addCommand(readCommand).addCommand(statusCommand2);
+var callCommand = new Command("call").description("Calls the receptionist answered").addCommand(listCommand13).addCommand(getCommand5).addCommand(readCommand).addCommand(statusCommand2);
 
 // src/commands/receptionist/draft.ts
 import { readFileSync } from "node:fs";
@@ -53544,7 +53929,7 @@ Page ${page} of ${pages} (${items} total, ${perPage} per page)
 };
 
 // src/commands/proposal/list.ts
-var listCommand13 = new Command("list").description("List proposals").option(
+var listCommand14 = new Command("list").description("List proposals").option(
   "-s, --status <statuses>",
   `Comma-separated list of statuses to filter by (${PROPOSAL_STATUSES.join(", ")})`
 ).option("--search <query>", "Free-text search across proposal/customer fields").option("--ai-only", "Only AI-generated proposals").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "15").option("--sort <field>", "Sort string", "createdAt_desc").option("--json", "Output raw JSON instead of formatted").action(
@@ -54037,7 +54422,7 @@ async function deleteProposal(id) {
 }
 
 // src/commands/proposal/delete.ts
-var deleteCommand5 = new Command("delete").description("Delete a proposal by ID or handle (@p1) \u2014 moves to trash (soft delete). Needs --yes").argument("<id>", "Proposal ID or handle (@p1) to delete").addOption(yesOption("delete this proposal")).option("--json", "Output raw JSON instead of formatted").action(
+var deleteCommand6 = new Command("delete").description("Delete a proposal by ID or handle (@p1) \u2014 moves to trash (soft delete). Needs --yes").argument("<id>", "Proposal ID or handle (@p1) to delete").addOption(yesOption("delete this proposal")).option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (id, opts) => {
     const registry3 = HandleRegistry.getInstance();
     const resolvedId = registry3.resolve(id);
@@ -54255,7 +54640,7 @@ Server: ${result.message} (status ${result.statusCode ?? "?"})`);
 );
 
 // src/commands/proposal/index.ts
-var proposalCommand = new Command("proposal").description("Manage proposals").addCommand(listCommand13).addCommand(generateCommand).addCommand(updateCommand4).addCommand(duplicateCommand2).addCommand(deleteCommand5).addCommand(sendCommand3);
+var proposalCommand = new Command("proposal").description("Manage proposals").addCommand(listCommand14).addCommand(generateCommand).addCommand(updateCommand4).addCommand(duplicateCommand2).addCommand(deleteCommand6).addCommand(sendCommand3);
 
 // src/core/auth/signitToken.ts
 var REFRESH_LEEWAY_MS2 = 6e4;
@@ -54525,7 +54910,7 @@ Page ${page} of ${pages} (${items} total, ${perPage} per page)
 };
 
 // src/commands/contract/list.ts
-var listCommand14 = new Command("list").description("List eSign contracts (documents)").option(
+var listCommand15 = new Command("list").description("List eSign contracts (documents)").option(
   "-s, --status <values>",
   `Comma-separated list of statuses to filter by (${CONTRACT_STATUSES.join(", ")})`
 ).option(
@@ -55072,7 +55457,7 @@ var fromTemplateCommand = new Command("from-template").description("Start a new 
 );
 
 // src/commands/contract/index.ts
-var contractCommand = new Command("contract").description("Manage eSign contracts (documents)").addCommand(listCommand14).addCommand(uploadCommand2).addCommand(sendCommand4).addCommand(openCommand4).addCommand(templatesCommand).addCommand(saveTemplateCommand).addCommand(fromTemplateCommand);
+var contractCommand = new Command("contract").description("Manage eSign contracts (documents)").addCommand(listCommand15).addCommand(uploadCommand2).addCommand(sendCommand4).addCommand(openCommand4).addCommand(templatesCommand).addCommand(saveTemplateCommand).addCommand(fromTemplateCommand);
 
 // src/usecases/meeting/getCustomerWhoami.ts
 var CUSTOMER_WHOAMI_QUERY = `
@@ -55202,7 +55587,7 @@ async function listCompanies() {
 }
 
 // src/commands/company/list.ts
-var listCommand15 = new Command("list").description("List all companies on this account and show the current default").option("--json", "Output raw JSON instead of formatted").action(
+var listCommand16 = new Command("list").description("List all companies on this account and show the current default").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const result = await listCompanies();
     if (opts.json) {
@@ -55538,7 +55923,7 @@ var updateCommand5 = new Command("update").description(
 );
 
 // src/commands/company/index.ts
-var companyCommand = new Command("company").description("Manage the active company").addCommand(getCommand6).addCommand(listCommand15).addCommand(setCommand3).addCommand(updateCommand5).addCommand(logoCommand).addCommand(styleCommand).addCommand(termsCommand);
+var companyCommand = new Command("company").description("Manage the active company").addCommand(getCommand6).addCommand(listCommand16).addCommand(setCommand3).addCommand(updateCommand5).addCommand(logoCommand).addCommand(styleCommand).addCommand(termsCommand);
 
 // src/usecases/website/websiteIdentity.ts
 var text = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
@@ -56633,7 +57018,13 @@ async function getWebsiteContent() {
   return { format: "v4", site: await getV4Site() };
 }
 function statusWebsite(website, content) {
-  return website && content.format === "v4" && content.site ? website : null;
+  if (!website) return null;
+  if (!content) return { ...website, isPublished: null };
+  if (content.format !== "v4" || !content.site) return null;
+  return { ...website, isPublished: isSitePublished(content.site) };
+}
+function isSitePublished(site) {
+  return Boolean(site.publishedAt);
 }
 function countWebsiteContent(content) {
   if (content?.format === "v4") {
@@ -56676,6 +57067,27 @@ function decodeEntities(s) {
     (_, n) => String.fromCodePoint(parseInt(n, 16))
   ).replace(/&[a-zA-Z]+;/g, (m) => HTML_ENTITIES[m] ?? m);
 }
+function extensionText(tag) {
+  const raw = tag.match(/\sdata-props=(?:"([^"]*)"|'([^']*)')/i);
+  let props;
+  try {
+    props = JSON.parse(decodeEntities(raw?.[1] ?? raw?.[2] ?? ""));
+  } catch {
+    return " ";
+  }
+  if (!props || typeof props !== "object" || Array.isArray(props)) return " ";
+  const { heading, title, ...rest } = props;
+  const head = [heading, title].find((v) => typeof v === "string" && v.trim() !== "");
+  const lines = [];
+  collectLegoText(rest, lines, 0, false);
+  const body = lines.flatMap((line2) => line2.split("\n")).map((line2) => `
+${line2.trim()}`);
+  return `${head ? `
+
+\xA7H\xA7${head}` : ""}${body.join("")}
+`;
+}
+var EXTENSION_TAG = /<aiwb-extension\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
 function htmlToLines(html) {
   let s = html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ");
   const title = s.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim();
@@ -56683,7 +57095,7 @@ function htmlToLines(html) {
     /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i
   )?.[1];
   s = s.replace(/[\s\S]*<body[^>]*>/i, "").replace(/<\/body>[\s\S]*/i, "");
-  s = s.replace(/<(h[1-6])[^>]*>/gi, "\n\n\xA7H\xA7").replace(/<li[^>]*>/gi, "\n\u2022 ").replace(/<(p|div|section|br|tr|blockquote|footer|header)[^>]*>/gi, "\n").replace(/<[^>]+>/g, " ");
+  s = s.replace(EXTENSION_TAG, extensionText).replace(/<(h[1-6])[^>]*>/gi, "\n\n\xA7H\xA7").replace(/<li[^>]*>/gi, "\n\u2022 ").replace(/<(p|div|section|br|tr|blockquote|footer|header)[^>]*>/gi, "\n").replace(/<[^>]+>/g, " ");
   const lines = [];
   if (title) lines.push(`Title: ${decodeEntities(title)}`);
   if (metaDesc) lines.push(`Meta description: ${decodeEntities(metaDesc)}`);
@@ -56703,7 +57115,7 @@ function summarizeV4Site(site) {
   const biz = site.businessData ?? {};
   out.push(`# ${biz.businessName || "Website"} \u2014 v4 site`);
   out.push(
-    `Status: ${site.publishedAt ? `published (${String(site.publishedAt).slice(0, 10)})` : "draft"}${site.siteUrl ? ` \xB7 public URL slug: ${site.siteUrl}` : ""}`
+    `Status: ${isSitePublished(site) ? `published (${String(site.publishedAt).slice(0, 10)})` : "draft"}${site.siteUrl ? ` \xB7 public URL slug: ${site.siteUrl}` : ""}`
   );
   const bizBits = [
     biz.tagline && `Tagline: ${biz.tagline}`,
@@ -56743,7 +57155,7 @@ var LEGO_TEXT_KEYS = /* @__PURE__ */ new Set([
   "address",
   "buttontext"
 ]);
-var isLegoNoise = (s) => /^(https?:\/\/|#[0-9a-fA-F]{3,8}$|[a-f0-9]{24}$|data:)/.test(s) || !/\S/.test(s);
+var isNonTextValue = (s) => /^(https?:\/\/|#[0-9a-fA-F]{3,8}$|[a-f0-9]{24}$|data:|(rgba?|hsla?|var)\()/.test(s) || !/\S/.test(s);
 function collectLegoText(node2, out, depth, keysOnly) {
   if (node2 == null || depth > 8) return;
   if (Array.isArray(node2)) {
@@ -56754,7 +57166,7 @@ function collectLegoText(node2, out, depth, keysOnly) {
   for (const [key2, value] of Object.entries(node2)) {
     if (typeof value === "string") {
       const v = value.trim();
-      if (!v || isLegoNoise(v)) continue;
+      if (!v || isNonTextValue(v)) continue;
       const contentKey = LEGO_TEXT_KEYS.has(key2.toLowerCase());
       if (contentKey || !keysOnly && v.length >= 12 && v.includes(" ")) {
         out.push(`  ${v}`);
@@ -56770,7 +57182,7 @@ function legoLines(block) {
     try {
       parsed = JSON.parse(block);
     } catch {
-      return isLegoNoise(block) ? [] : [`  ${block}`];
+      return isNonTextValue(block) ? [] : [`  ${block}`];
     }
   }
   const lines = [];
@@ -57109,11 +57521,34 @@ async function waitForJob(jobId, opts = {}) {
 }
 
 // src/usecases/website/askWebsiteChat.ts
+function optionText(raw) {
+  if (typeof raw === "string") return raw.trim() || null;
+  if (raw && typeof raw === "object") {
+    const o = raw;
+    for (const key2 of ["label", "value", "text", "title"]) {
+      if (typeof o[key2] === "string" && o[key2].trim()) return o[key2];
+    }
+  }
+  return null;
+}
+function clarifyQuestion(raw) {
+  if (!raw || typeof raw.question !== "string" || !raw.question.trim()) return null;
+  const options = Array.isArray(raw.options) ? raw.options.map(optionText) : [];
+  return {
+    question: raw.question,
+    options: options.filter((o) => o !== null),
+    recommended: optionText(raw.recommended)
+  };
+}
+function clarifyQuestions(payload) {
+  const raw = Array.isArray(payload?.questions) ? payload.questions : [payload];
+  return raw.map(clarifyQuestion).filter((q) => q !== null);
+}
 function parseChatStream(stream) {
   const toolNames = /* @__PURE__ */ new Map();
   const textParts = [];
   const proposals = [];
-  let clarify = null;
+  const clarifyByCall = /* @__PURE__ */ new Map();
   for (const line2 of stream.split(/\r?\n/)) {
     if (!line2.startsWith("data:")) continue;
     const payload = line2.slice(5).trim();
@@ -57133,15 +57568,17 @@ function parseChatStream(stream) {
         if (event.toolCallId && event.toolName) {
           toolNames.set(String(event.toolCallId), String(event.toolName));
         }
+        if (event.type === "tool-input-available" && event.toolName === "clarify") {
+          const questions2 = clarifyQuestions(event.input);
+          if (questions2.length) clarifyByCall.set(String(event.toolCallId ?? ""), questions2);
+        }
         break;
       case "tool-output-available": {
         const tool = toolNames.get(String(event.toolCallId ?? "")) ?? "";
         const output2 = event.output;
-        if (tool === "clarify" && output2?.question) {
-          clarify = {
-            question: String(output2.question),
-            options: Array.isArray(output2.options) ? output2.options.map(String) : []
-          };
+        if (tool === "clarify") {
+          const questions2 = clarifyQuestions(output2);
+          if (questions2.length) clarifyByCall.set(String(event.toolCallId ?? ""), questions2);
         } else if (output2 && typeof output2 === "object" && output2.proposed === true) {
           proposals.push({
             tool,
@@ -57157,7 +57594,8 @@ function parseChatStream(stream) {
         );
     }
   }
-  return { text: textParts.join("").trim(), proposals, clarify };
+  const questions = [...clarifyByCall.values()].flat();
+  return { text: textParts.join("").trim(), proposals, clarify: questions.length ? { questions } : null };
 }
 async function askWebsiteChat(siteId, instruction, opts = {}) {
   const stream = await builderRestPostText("/api/v4/chat", {
@@ -57475,7 +57913,7 @@ async function writeSitePreview(draft, opts) {
   };
 }
 var statusCommand4 = new Command("status").description(
-  "Show the active company's website: business name/description, published state, page/section count, domain + domain status. Cross-checks the published flag against actual content, so a deleted-but-still-published site reports as empty rather than live. Reports plainly when no website exists yet."
+  "Show the active company's website: business name/description, published state, page/section count, domain + domain status. Reads the published state from the site itself and checks it against actual content, so a deleted-but-still-published site reports as empty rather than live, and an unreadable site as unknown. Reports plainly when no website exists yet."
 ).option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const { companyName, website: record2 } = await getWebsiteInfo();
@@ -57491,6 +57929,7 @@ var statusCommand4 = new Command("status").description(
         identity = website && raw.format === "v4" ? websiteIdentity(website, raw.site, companyName) : null;
       } catch (err2) {
         contentError = err2?.message ?? String(err2);
+        website = statusWebsite(website, null);
       }
     }
     if (opts.json) {
@@ -57521,14 +57960,15 @@ var statusCommand4 = new Command("status").description(
     console.log(`# Website \u2014 ${identity?.businessName || companyName}
 `);
     let status;
-    if (emptyButPublished) {
+    if (website.isPublished === null) {
+      status = "\u2754 unknown \u2014 couldn't read the site";
+    } else if (emptyButPublished) {
       status = "\u26A0\uFE0F published, but the site has no content";
     } else if (website.isPublished) {
       status = "\u{1F7E2} published";
     } else {
       status = "\u{1F7E1} draft (not published)";
     }
-    if (contentError) status += " \u2014 content not verified";
     console.log(`- Status: ${status}`);
     if (content) {
       const bits = [`${content.pages} page${content.pages === 1 ? "" : "s"}`];
@@ -57557,12 +57997,12 @@ var statusCommand4 = new Command("status").description(
     if (emptyButPublished) {
       console.log(
         `
-\u26A0\uFE0F The website record is still marked published, but there's nothing on it \u2014 this is what a deleted site looks like. Run \`bookipi website generate\` to build a new one, or open the builder to finish clearing it.`
+\u26A0\uFE0F The site is marked published, but there's nothing on it \u2014 this is what a deleted site looks like. Run \`bookipi website generate\` to build a new one, or open the builder to finish clearing it.`
       );
     } else if (contentError) {
       console.log(
         `
-\u26A0\uFE0F Couldn't read the site's content to confirm the published state (${contentError}). The flag above is the record's, unverified.`
+\u26A0\uFE0F Couldn't read the site to tell whether it is published (${contentError}). Try again in a moment.`
       );
     }
     console.log(
@@ -57777,14 +58217,21 @@ var askCommand = new Command("ask").description(
         return;
       }
       console.log(`\u2753 The website AI needs more detail before it changes anything:`);
-      console.log(`
-**${outcome.clarify.question}**`);
-      for (const option of outcome.clarify.options) {
-        console.log(`- ${option}`);
+      for (const question of outcome.clarify.questions) {
+        console.log(`
+**${question.question}**`);
+        for (const option of question.options) {
+          console.log(`- ${option}${option === question.recommended ? " (recommended)" : ""}`);
+        }
+        if (question.recommended && !question.options.includes(question.recommended)) {
+          console.log(`Recommended: ${question.recommended}`);
+        }
       }
+      const first = outcome.clarify.questions[0];
+      const example = first?.recommended ?? first?.options[0] ?? "\u2026";
       console.log(
         `
-\u{1F4A1} Re-run with the answer folded in, e.g. \`bookipi website ask "${instruction} \u2014 ${outcome.clarify.options[0] ?? "\u2026"}"\`.`
+\u{1F4A1} Re-run with the answer folded in, e.g. \`bookipi website ask "${instruction} \u2014 ${example}"\`.`
       );
       return;
     }
@@ -87698,6 +88145,18 @@ var accountReads = [
     }
   },
   {
+    name: "list_team_members",
+    group: "account",
+    title: "List workspace members",
+    description: "Return the workspace members that can be assigned as CRM record owners (deals, companies, contacts). Each entry has an id, name, and email.\nUse this to resolve a name to an id before calling create_deal or update_deal with owner_user_id.",
+    readOnly: true,
+    inputSchema: external_exports.object({}),
+    run: async () => {
+      const members2 = await listOwners();
+      return { members: members2 };
+    }
+  },
+  {
     name: "whoami",
     group: "account",
     title: "Signed-in user and their companies",
@@ -88053,6 +88512,7 @@ function projectDealList(raw, boardNames = /* @__PURE__ */ new Map()) {
         boardName: typeof d.boardId === "string" ? boardNames.get(d.boardId) ?? null : null,
         customerId: customer?._id ?? null,
         customerName: customerName(customer, { preferCompany: true }),
+        ownerUserId: typeof d.ownerUserId === "string" ? d.ownerUserId : null,
         invoiceCount: asRows(d.invoices).length,
         proposalCount: asRows(d.proposals).length
       };
@@ -88408,7 +88868,7 @@ function projectWebsiteStatus(raw) {
   return {
     companyName: d["companyName"] ?? null,
     exists: true,
-    published: site["isPublished"] ?? false,
+    published: site["isPublished"] ?? null,
     businessName: identity?.["businessName"] ?? site["businessName"] ?? null,
     description: identity?.["businessDescription"] ?? site["businessDescription"] ?? null,
     ...d["note"] ? { note: d["note"] } : {},
@@ -88818,7 +89278,7 @@ var salesReads = [
     name: "list_deals",
     group: "deals",
     title: "List sales pipeline deals",
-    description: "List the active company's deals \u2014 the sales pipeline. Filter by status to answer 'what am I about to win' (closed_win) or 'what is still open'. With no status it lists every stage in one call, paged and counted by Bookipi, so pageInfo counts every matching deal.\nReturns one row per deal with exactly these fields: id, name, description, value, dueDate, status, boardId and boardName (the added board the deal is on; both null on the default board), customerId, customerName, invoiceCount, proposalCount \u2014 plus pageInfo. The linked invoice and proposal DOCUMENTS are not returned, only their counts; list those operations filtered by customer if you need them.",
+    description: "List the active company's deals \u2014 the sales pipeline. Filter by status to answer 'what am I about to win' (closed_win) or 'what is still open'. With no status it lists every stage in one call, paged and counted by Bookipi, so pageInfo counts every matching deal.\nReturns one row per deal with exactly these fields: id, name, description, value, dueDate, status, boardId and boardName (the added board the deal is on; both null on the default board), customerId, customerName, ownerUserId (the assigned workspace member's user ID, or null if unassigned \u2014 use list_team_members to resolve the name), invoiceCount, proposalCount \u2014 plus pageInfo. The linked invoice and proposal DOCUMENTS are not returned, only their counts; list those operations filtered by customer if you need them.",
     readOnly: true,
     inputSchema: external_exports.object({
       ...companyScope,
@@ -88838,6 +89298,43 @@ var salesReads = [
         })
       );
       return projectDealList(listed, await boardNamesFor(listed, a.company_id));
+    }
+  },
+  {
+    name: "get_deal_activity_counts",
+    group: "deals",
+    title: "Get activity counts for a deal",
+    description: "Return a summary of how many events of each type exist on a deal's timeline \u2014 notes, stage changes, emails, calls, etc. Useful for a quick overview without fetching every event.",
+    readOnly: true,
+    inputSchema: external_exports.object({
+      ...companyScope,
+      deal_id: external_exports.string().describe("Deal id, as returned by list_deals.")
+    }),
+    run: async (args) => {
+      const a = args;
+      return getDealActivityCounts(a.deal_id, a.company_id);
+    }
+  },
+  {
+    name: "list_deal_notes",
+    group: "deals",
+    title: "List notes on a deal",
+    description: "Return the notes added to a deal, newest first. Use after add_deal_note to confirm a note was saved, or to show a deal's note history.",
+    readOnly: true,
+    inputSchema: external_exports.object({
+      ...companyScope,
+      deal_id: external_exports.string().describe("Deal id, as returned by list_deals."),
+      first: external_exports.number().optional().describe("Number of notes to return (default 20)."),
+      after: external_exports.string().optional().describe("Cursor for the next page, from pageInfo.endCursor.")
+    }),
+    run: async (args) => {
+      const a = args;
+      const { items, pageInfo } = await listDealNotes(a.deal_id, {
+        ...a.first !== void 0 ? { first: a.first } : {},
+        ...a.after !== void 0 ? { after: a.after } : {},
+        ...a.company_id !== void 0 ? { companyId: a.company_id } : {}
+      });
+      return { notes: items, pageInfo };
     }
   },
   {
@@ -89376,10 +89873,10 @@ var websiteReads = [
           unread = true;
         }
       }
-      const info = unread ? found : { ...found, website: statusWebsite(found.website, { format: "v4", site }) };
+      const info = { ...found, website: statusWebsite(found.website, unread ? null : { format: "v4", site }) };
       const slug = typeof site?.siteUrl === "string" && site.siteUrl ? site.siteUrl : null;
       const url2 = slug && info.website?.isPublished ? publishedSiteUrl(slug) : null;
-      const identity = info.website ? websiteIdentity(info.website, site, info.companyName) : null;
+      const identity = info.website ? websiteIdentity(info.website, site, unread ? null : info.companyName) : null;
       const note = outdatedRecordNote(identity);
       const status = projectWebsiteStatus({ ...info, slug, url: url2, identity, note });
       if (info.website) return status;
@@ -90686,6 +91183,7 @@ function registerSalesWrites(server) {
         value: external_exports.number().optional().describe("Deal value in company currency."),
         due_date: external_exports.string().optional().describe("YYYY-MM-DD."),
         status: dealStageArg("Starting stage.").optional(),
+        owner_user_id: external_exports.string().optional().describe("Assign to a workspace member by user ID (from list_team_members). Omit to leave unassigned."),
         plan: planArg("Preview only; writes nothing.")
       },
       annotations: dealAnnotations
@@ -90703,7 +91201,8 @@ function registerSalesWrites(server) {
         ...args.description ? { description: args.description } : {},
         ...args.value !== void 0 ? { value: args.value } : {},
         ...args.due_date ? { dueDate: args.due_date } : {},
-        ...args.status ? { status: args.status } : {}
+        ...args.status ? { status: args.status } : {},
+        ...args.owner_user_id ? { ownerUserId: args.owner_user_id } : {}
       });
       const rec = data.projectPipelinesCreateOne?.record;
       return ok({
@@ -90713,6 +91212,81 @@ function registerSalesWrites(server) {
           status: rec?.["status"] ?? args.status ?? "leads"
         }
       });
+    }
+  );
+  server.registerTool(
+    "add_deal_note",
+    {
+      title: "Add a note to a deal",
+      description: "Attach a free-text note to a deal. Notes are internal and do not email anyone. Use for context, follow-up reminders, or call summaries.",
+      inputSchema: {
+        deal_id: external_exports.string().describe("Deal id, as returned by list_deals."),
+        body: external_exports.string().describe("The note text.")
+      },
+      annotations: dealAnnotations
+    },
+    async (args) => {
+      const note = await createDealNote(args.deal_id, args.body);
+      return ok({ note: { id: note._id, body: note.body, createdAt: note.createdAt } });
+    }
+  );
+  server.registerTool(
+    "update_deal_note",
+    {
+      title: "Update a deal note",
+      description: "Edit the text of an existing note on a deal. Use list_deal_notes to get the note_id. Notes are internal and do not email anyone.",
+      inputSchema: {
+        note_id: external_exports.string().describe("Note id, from list_deal_notes."),
+        body: external_exports.string().describe("New note text.")
+      },
+      annotations: dealEdit
+    },
+    async (args) => {
+      const note = await updateDealNote(args.note_id, args.body);
+      return ok({ note: { id: note._id, body: note.body, updatedAt: note.updatedAt } });
+    }
+  );
+  server.registerTool(
+    "delete_deal_note",
+    {
+      title: "Delete a deal note",
+      description: "Permanently delete a note from a deal. Use list_deal_notes to get the note_id. This cannot be undone.",
+      inputSchema: {
+        note_id: external_exports.string().describe("Note id, from list_deal_notes."),
+        plan: planArg("Preview only; deletes nothing.")
+      },
+      annotations: { ...dealEdit, destructiveHint: true }
+    },
+    async (args) => {
+      if (args.plan === true) {
+        return ok({
+          plan: { note_id: args.note_id },
+          note: "Nothing was deleted. Call again without `plan` to delete it."
+        });
+      }
+      const gone = await deleteDealNote(args.note_id);
+      return ok({ deleted: { id: gone._id, body: gone.body } });
+    }
+  );
+  server.registerTool(
+    "set_deal_tags",
+    {
+      title: "Set tags on a deal",
+      description: "Replace all tags on a deal with the provided list. Pass an empty array to clear all tags. Tags are internal labels \u2014 this emails nobody.",
+      inputSchema: {
+        deal_id: external_exports.string().describe("Deal id, as returned by list_deals."),
+        tags: external_exports.array(
+          external_exports.object({
+            name: external_exports.string().describe("Tag name."),
+            color: external_exports.string().optional().describe("Hex color, e.g. #60a5fa.")
+          })
+        ).describe("Tags to set. Replaces all existing tags on the deal.")
+      },
+      annotations: dealEdit
+    },
+    async (args) => {
+      await setDealTags(args.deal_id, args.tags);
+      return ok({ updated: { deal_id: args.deal_id, tags: args.tags } });
     }
   );
   server.registerTool(
@@ -90727,6 +91301,7 @@ function registerSalesWrites(server) {
         value: external_exports.number().optional().describe("Deal value in company currency."),
         due_date: external_exports.string().optional().describe("YYYY-MM-DD."),
         status: dealStageArg("Set the stage directly, backwards or forwards.").optional(),
+        owner_user_id: external_exports.string().nullable().optional().describe("Set the owner to this user ID (from list_team_members), or null to remove the owner."),
         plan: planArg("Preview only; writes nothing.")
       },
       annotations: dealEdit
@@ -90737,7 +91312,8 @@ function registerSalesWrites(server) {
         ...args.description ? { description: args.description } : {},
         ...args.value !== void 0 ? { value: args.value } : {},
         ...args.due_date ? { dueDate: args.due_date } : {},
-        ...args.status ? { status: args.status } : {}
+        ...args.status ? { status: args.status } : {},
+        ...args.owner_user_id !== void 0 ? { ownerUserId: args.owner_user_id } : {}
       };
       if (Object.keys(record2).length === 0) {
         return fail("Nothing to change \u2014 pass at least one field to update.");
@@ -90778,6 +91354,39 @@ function registerSalesWrites(server) {
         );
       }
       return ok({ advanced: r });
+    }
+  );
+  server.registerTool(
+    "delete_deal",
+    {
+      title: "Delete a deal",
+      description: "Move a deal to the trash. It disappears from the pipeline immediately and is not recoverable from here.\nALWAYS PREVIEW FIRST. Call with `plan: true`, show the user the deal name and value that come back, and only call again without `plan` once they have confirmed. If the intent is to close or reprice, update_deal does that without destroying anything.",
+      inputSchema: {
+        deal_id: external_exports.string().describe("Deal id, as returned by list_deals."),
+        plan: planArg(
+          "Preview only. Returns the deal name, customer and value \u2014 deletes nothing."
+        )
+      },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false
+      }
+    },
+    async (args) => {
+      const preview = await previewDealDelete(args.deal_id);
+      if (args.plan === true) {
+        return ok({
+          plan: {
+            wouldDelete: { id: args.deal_id, what: preview.what },
+            ...preview.warnings.length ? { warnings: preview.warnings } : {}
+          },
+          note: "Nothing was deleted. Confirm with the user, then call again without `plan`. This cannot be undone."
+        });
+      }
+      const gone = await deleteDeal(args.deal_id);
+      return ok({ deleted: { id: gone._id, what: preview.what } });
     }
   );
   const proposalEdit = {
@@ -91042,6 +91651,34 @@ function registerSalesWrites(server) {
       }
       await sendContract(contract);
       return ok({ sent: { contractId, to } });
+    }
+  );
+  server.registerTool(
+    "delete_deal_board",
+    {
+      title: "Delete a deal board",
+      description: "Permanently delete an added deal board. The default board cannot be deleted.\nALWAYS PREVIEW FIRST. Call with `plan: true`, show the user the board name that comes back, and only call again without `plan` once they have confirmed. Use `deal board set` to rename or restage a board instead of deleting it.",
+      inputSchema: {
+        board_id: external_exports.string().describe("Board id or name, as returned by list_deal_boards."),
+        plan: planArg("Preview only. Returns the board name \u2014 deletes nothing.")
+      },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false
+      }
+    },
+    async (args) => {
+      const board = await requireDealBoard(args.board_id);
+      if (args.plan === true) {
+        return ok({
+          plan: { wouldDelete: { id: board.id, name: board.name } },
+          note: "Nothing was deleted. Confirm with the user, then call again without `plan`. This cannot be undone."
+        });
+      }
+      const gone = await deleteDealBoard(board.id);
+      return ok({ deleted: { id: gone.id, name: gone.name } });
     }
   );
 }
@@ -91643,7 +92280,7 @@ function registerWebsiteWrites(server) {
       if (outcome.clarify) {
         return ok({
           clarify: outcome.clarify,
-          action: "The builder needs an answer before it can change anything. Ask the user this question, then call again with their answer in the instruction."
+          action: "The builder needs an answer before it can change anything. Ask the user these questions, then call again with their answers in the instruction."
         });
       }
       const proposals = outcome.proposals.map((p) => ({

@@ -225,6 +225,37 @@ bookipi deal stages set --stage leads:New enquiry --stage site_visit:Site visit 
 bookipi deal board list --json
 bookipi deal board set --name Jobs --stage new_enquiry:New enquiry --stage quote_sent:Quote sent --stage closed_win:Won --stage closed_lose:Lost --yes
 bookipi deal create --customer @c1 --name "Kitchen refit" --board Jobs
+bookipi deal board delete "Jobs" --yes
+```
+
+**Deal notes.** Add, edit, delete and list freetext notes on a deal. `deal note add` returns the new note id. `deal note delete` refuses without `--yes`. `deal notes` lists newest-first; pass `--after <cursor>` to continue past the first page.
+
+```bash
+bookipi deal note add @d1 "Spoke to Maria — budget confirmed, decision by Friday"
+bookipi deal note update <noteId> "Updated: decision pushed to Monday"
+bookipi deal note delete <noteId> --yes
+bookipi deal notes @d1 --limit 10
+bookipi deal notes @d1 --after <cursor>
+```
+
+**Deal activity.** `deal activity` returns a count summary of every event type on a deal's timeline (notes, stage changes, emails, calls) without fetching each event.
+
+```bash
+bookipi deal activity @d1
+```
+
+**Deal tags.** `deal tag` replaces all tags on a deal. Pass an empty `--tags` to clear them.
+
+```bash
+bookipi deal tag @d1 --tags "hot,Q1,enterprise"
+bookipi deal tag @d1 --tags ""
+```
+
+**Deal owner.** `deal owner list` returns workspace members that can be assigned as CRM record owners. Use it to resolve a name to an id before calling `deal create` or `deal update` with `--owner`.
+
+```bash
+bookipi deal owner list
+bookipi deal owner list --json
 ```
 
 **Removing a deal.** `deal delete` moves a deal to the trash (soft delete; `deal list --include-deleted` still shows it). It refuses without `--yes`, naming the deal; show that to the user and get their yes first. Its proposals, contracts and invoices are records of their own and stay.
