@@ -9,6 +9,266 @@ under a version you already have will not reach you. `claude plugin update`
 reports "already at the latest version" and keeps serving the cached copy —
 refresh the marketplace first (`/plugin marketplace update bookipi-cli`).
 
+## 0.59.0 — 2026-12-10
+
+### Added
+- `bookipi deal board delete <name-or-id> --yes` — permanently delete an added deal board (`delete_deal_board` MCP tool).
+- `bookipi deal notes <id>` — list notes on a deal, newest first (`list_deal_notes` MCP tool). `--limit <n>` controls page size (default 20).
+- `bookipi deal note add <id> <body>` — attach a free-text note to a deal (`add_deal_note` MCP tool). Notes are internal and email nobody.
+- `bookipi deal note update <noteId> <body>` — edit an existing note by its ID (`update_deal_note` MCP tool).
+- `bookipi deal note delete <noteId> --yes` — permanently delete a note (`delete_deal_note` MCP tool).
+- `bookipi deal activity <id>` — show a count of activity events by type on a deal's timeline (`get_deal_activity_counts` MCP tool).
+- `bookipi deal tag <id> --tags <csv>` — replace all tags on a deal with a comma-separated list of names; `--color <hex>` applies that colour to all tags (`set_deal_tags` MCP tool).
+- `bookipi deal delete <id> --yes` — move a deal to the trash (`delete_deal` MCP tool, with `plan` preview). Its linked proposals, contracts and invoices are not affected.
+- `bookipi customer create --parent-customer <id>` — link a new contact to a parent company customer.
+- `bookipi customer create --timezone <tz>` — assign an IANA timezone to a new customer (e.g. `America/New_York`).
+- `bookipi deal list --json` now carries `source`, `ownerUserId`, `nextAction`, `tags`, and `winRate` per deal.
+- `bookipi deal owner list` — the workspace members a deal can be assigned to (`list_team_members` MCP tool).
+- `bookipi deal create --owner <userId>` and `deal update --owner <userId>` assign a deal to a workspace member; `deal update --unassign-owner` removes the owner.
+
+### Fixed
+- On an account whose old classic website had been published, `website
+  status` and the connector's `website_status` called a new, never-published
+  website published, and the connector gave it a public address that didn't
+  work. Both now go by whether the new website itself is published. When the
+  website builder can't be read they say the published state is unknown
+  (`published: null` on the connector) instead of repeating the old flag.
+- `website content` and the connector's `website_content` left out sections the
+  website builder adds as ready-made components, such as an FAQ, so an agent
+  reading the site said it had none. Their heading and text are now included.
+- When the website AI asked a question before changing anything (`website ask`
+  and the connector's `edit_website`), its suggested answers were lost: the
+  command said "pick one of the options above" and showed none. Every question
+  now comes with its options and the one the AI recommends; in `--json` and on
+  the connector `clarify` is `{ questions: [{ question, options, recommended }] }`.
+
+## 0.58.0 — 2026-12-10
+
+### Added
+- `bookipi company get --json` prints the company's logo size as `logoScale`
+  (documents draw the logo `logoScale × 2` px wide), or null when the company
+  has no logo or no size set, where documents draw it 200 px wide.
+- `bookipi company get --json` also prints the company's `currency`, `country`
+  and `additionalInfo`, and `paymentQrUrl`: where Bookipi serves the QR code
+  printed with the payment instructions, or null when the company has none,
+  and `paymentInstructions`, the instructions' lines (empty while it prints none),
+  and `documentNames`, the company's own name for each document type it uses.
+- `bookipi deal board list` shows the company's deal boards, and
+  `bookipi deal board set --name <name> --stage …` adds a board beside the
+  default one, or restages the added board of that name. The default board and
+  its deals are not changed. `bookipi deal create --board <name>` puts a deal on
+  it, and `deal list` and `deal update --key` take the stages of every board.
+  `--advance-deal` moves a deal on an added board by that board's stages.
+- `bookipi deal list --board <name or id>` lists one added board's deals, and
+  `deal list --json` carries each deal's `boardId` where it is on an added
+  board. An unknown board gets the same error `deal create --board` gives.
+- `bookipi contract open <id>` prints a link to a contract's editor in the
+  Bookipi web app that signs the user in, for a contract that already exists
+  (`--json` too). It changes and sends nothing.
+- `bookipi deal stages` lists the company's own deal stages in board order:
+  label, key and colour (`--json` too).
+- `bookipi deal stages set --stage key:label[:#colour] … --yes` replaces them:
+  relabel, recolour, add (up to 6 custom stages) or remove stages. It keeps
+  Bookipi's rules before sending anything (the first stage stays first, Closed
+  Win and Closed Lose stay last) and needs `--yes`, because deals on a removed
+  stage move to the first stage.
+- `bookipi invoice count` says how many invoices (or estimates, credit notes…)
+  match the same filters as `invoice list`, without listing them. `--json`
+  prints `{ "count": n }`.
+- `company update --business-type` sets the business type by code or name
+  ("200" or "Construction & Trades"), and `company get` shows it.
+- `bookipi whoami --json` is accepted; it prints the same JSON as before.
+
+### Changed
+- A company's website is its v4 (AI-built) site only. `bookipi website
+  content` answers `{ format: "v4", site: null }` and `bookipi website status`
+  reports no website when there is none, even where the retired classic builder
+  still keeps an old draft and a record marked published (deleting the v4 site
+  leaves both behind). `website preview` and the MCP `website_status` agree, and
+  a v4 builder error is reported as an error, not as "no site".
+- A site that names no business (as `website generate` makes it) is named and
+  published after the company, not the website record's old name: the record
+  keeps what a site was first created as, so a rebuilt site went live under it.
+- `bookipi deal list` with no `--status` reads every stage of every board in
+  one call, paged, sorted and counted by Bookipi, instead of one call per
+  stage. It is quicker, `--sort` now holds across stages, and deep paging is
+  no longer refused. `statusCounts` is left out of its `--json` output.
+- The MCP `list_deals` tool gives each deal's `boardId` and `boardName`: the
+  added board it is on, both null on the default board.
+  Its `status` filter, and `create_deal`, `update_deal` and `advance_deal`,
+  take an added board's stages too; an unknown stage is refused with every
+  board's stages named.
+- After creating a payment link, the connector no longer offers to check later
+  whether it was paid, and the morning brief no longer runs a paid check per
+  link: Bookipay reports no per-link payments on staging or production, so
+  both could only say "unknown". The skill says so where it shows the check.
+- `invoice remind` / `invoice collections --customer-contains` say which
+  customers the run will reach ("will reach 2 customers: …"; `reachedCustomers`
+  in `--json`), counted by customer, so two customers with the same name are two.
+- `report suggest`: the reminder prompt names the days its command covers (7 to
+  89), and the follow-up for the biggest debtor says their invoices are also
+  in the overdue suggestions, so the user picks one.
+- The skill says a percentage deposit is worked out and rounded by Bookipi, so
+  an agent quotes the amount from the command's output, not its own arithmetic.
+- `invoice list` and `invoice count` `--from/--to` say in `--help` and the
+  skill that they match the date an invoice was created, not the date on it;
+  the skill no longer suggests estimates are numbered `EST-…`.
+- `report suggest` says when the account has more unpaid invoices than one
+  read covers (a ⚠️ line; `partial` and `note` in `--json` and the connector),
+  instead of looking complete.
+- `website publish` and the website status now give a published site's real
+  address, `builder.bookipi.com/pages/<slug>`; the address they gave before
+  answered Page not found. The address comes from the new `AIWB_PAGES_URL`.
+- The website commands reach the website builder with a session from
+  Bookipi's `generateWebBuilderToken`, sent as a bearer token, instead of the
+  token that used to ride in the builder link. `website status`, `content`,
+  `analytics`, `generate`, `add-page`, `ask` and `publish` work again where the
+  builder link carries a one-time hand-off code. The builder's address is the
+  new `AIWB_URL` setting.
+- `deal update --key`, `deal create --key` and `deal list --status` take any
+  stage the company has, custom ones included, and name the company's stages
+  when given one it lacks. `deal list` without `--status` includes deals on
+  custom stages.
+- `--advance-deal` moves a deal forward by the company's own board order, so a
+  deal on a custom stage before Proposal now moves on. Companies on the
+  default stages see no change.
+- The `invoice list` header says "15 of 342" when more match than the page
+  shows, instead of calling the page size the total. `--json` is unchanged.
+
+### Fixed
+- `bookipi website generate` (and the connector's `generate_website`) made a
+  draft that opened in the website builder with no styling, header or footer.
+  It now starts the site the way the builder's own app does, and fails with
+  the draft's id instead of reporting success when a finished draft comes back
+  with no stylesheet or can't be read. A generation job the builder cancels
+  now fails too, instead of reporting the site ready.
+- Publishing a website for the first time named its address after the website
+  record (connector) or after nothing when the draft had no business details
+  (CLI), so a rebuilt site could go live at `/pages/<old name>`. Both now use
+  the site's own business name, then the record's, then the company's; a site
+  already live keeps its address.
+- `website status` and the connector's `website_status` named the business
+  from the website record, which keeps whatever the site was first created as:
+  a site rebuilt as a cleaning business still read "Proposal AI". They now use
+  the v4 site's own name and description, and say when the record differs.
+- Copying an invoice within a company that isn't the active one (the
+  connector's `copy_invoice` with `company_id`) read, duplicated, renumbered and
+  updated it in the active company, so it failed or took the wrong number
+  sequence. Every step now runs in the source's company.
+- Copying into another company, a customer near-match now says it was looked
+  for in the company being copied into; the user may never have typed that name.
+- A proposal item given by a name that isn't exact ("Consulting") took the first
+  search hit, such as "Consulting (monthly)", at that item's price, and two
+  items with the same name were picked between silently. `proposal generate
+  --item` and the connector's `draft_proposal` now follow the invoice rule: an
+  exact name is used, any other stops with the similar names, and a shared name
+  stops with the ids.
+- "Remind Acme" could email Acme Holdings too: `invoice remind --customer` and
+  `invoice collections --customer` reminded every customer whose name or email
+  contained the text. They now take ONE customer (exact name, @handle or id; a
+  name that isn't exact stops with the matches), and so does the connector's
+  `remind_invoice` `customer` (name, email or id). **A script that relied on the
+  substring match must switch to `--customer-contains`**, which keeps it.
+  `report suggest`'s follow-up targets the customer by id.
+- A customer name that matched nobody exactly but one customer closely ("Acme"
+  for Acme Plumbing) was taken as that customer, so an invoice, email or
+  payment link could go to the wrong one. It now stops with "Did you mean …?"
+  and the customer's id, for `invoice create`, `invoice duplicate`,
+  `customer send-email`, `paylink send`, `proposal generate` and `update`,
+  `deal create`, `invoice list --customer` and `customer emails`.
+- When a command timed out, the hint said to try it again — for a create or a
+  send that can make a second real invoice or email, since it may have gone
+  through. The hint, and the skill, now say to check before retrying a write.
+- The hosted connector no longer goes down for every connected user when one
+  request fails in a way nothing caught. That failure is logged and the server
+  keeps serving; the CLI still exits on it, as before.
+- `bookipi invoice remind --invoice` for an invoice not yet due said
+  "-4d overdue"; it now says "not yet due — due in 4d" (or "due today"). The
+  email was already right. In `--json` and the connector, `daysOverdue` stays
+  negative for these, and the skill and tool description say what it means.
+- `report suggest` offered two actions for an invoice exactly a week overdue
+  (a quick win and a reminder); quick wins now cover days 1–6 and reminders
+  day 7 on, from a single overdue invoice up.
+- `invoice create --company`, `invoice update` on another company's invoice and
+  `invoice copy` into another company looked a customer or item given by id up
+  in the active company, so they missed a record that exists (an item id
+  failed with "not found"). It is now looked up in the company being written to.
+- `receptionist draft save` stopped on an account whose receptionist draft was
+  a restaurant one. The save now starts a new general draft in its place and
+  says so; the published receptionist is untouched until you publish.
+
+## 0.57.0 — 2026-11-27
+
+### Added
+- `bookipi report invoices` and the connector's `report_invoices` rank single
+  invoices by total over a date range, highest first: "what is my biggest
+  invoice" in one call. Until now the only way was to page the whole invoice
+  list and compare totals. Sent invoices only, by invoice date, like the
+  customer and item rankings. `--type` (connector: `document_type`) ranks
+  estimates, credit notes, delivery notes or purchase orders the same way.
+- `bookipi report proposals` and the connector's `report_proposals` rank
+  proposals by value over a date range: sent proposals only, by the day they
+  were created.
+- `report invoices` also answers "my smallest invoice" (`--smallest`),
+  "invoices between 1,000 and 5,000" (`--min`, `--max`) and "which invoices
+  include X" (`--item`). Connector: `order`, `min_total`, `max_total`, `item`.
+- `bookipi report owed` and the connector's `report_owed`: who owes the most
+  right now, ranked by customer, or unpaid invoices soonest due first with a
+  due-date window ("what is due next week").
+- `bookipi report payments` and the connector's `report_payments`: payments
+  received across every customer over a date range, with the split by method
+  and a `--method` filter ("which invoices were paid by card").
+- `item list --sort` takes `price-high`, `price-low`, `name`, `newest` and
+  `oldest`, and the connector's `list_items` has the same `sort`. "My most
+  expensive item" and "items with no price" are the first page.
+
+### Changed
+- `item list --sort price_desc` and `--sort name_asc` were accepted and sorted
+  nothing: the backend sorts on its stored field names. They now sort, and the
+  named orders above are the documented way.
+- Reports name each customer as stored on the invoice. They used to look the
+  customer up again for every invoice read, which was slow on large accounts;
+  a customer renamed since shows under the name they were invoiced as.
+
+### Fixed
+- `bookipi report customers` and `report items` numbered their rows from 1 on
+  every page; page 2 now carries on from where page 1 stopped.
+
+## 0.56.0 — 2026-11-26
+
+### Added
+- Connector: `list_invoices` filters by customer (`customer_id`) and by date
+  range (`created_from`, `created_to`), and can return each invoice's line items and payments
+  in the same call (`include`). Questions about one customer, one period or
+  what was sold no longer need a call per invoice.
+- Connector: `list_proposals` takes the same customer and date filters, and a
+  text `search`.
+
+### Changed
+- Paging to page 3 or beyond of invoices, customers or items with no filter now
+  prints a one-line note on how to search instead, on the CLI (stderr, so
+  `--json` output is unchanged) and as a `hint` on the connector's result.
+- When Bookipi rate-limits a call and says how long to wait, the error now
+  gives that time in place of a fixed "about 30 seconds".
+- Connector: `list_invoices` asks Bookipi only for the fields it returns, not
+  the whole invoice for every row, so a page loads with far less data.
+- Usage analytics for a CLI command or a connector tool call now include the
+  page number and page size asked for, the document type, status, sort and
+  period chosen, how long it took and how much it returned. Search text,
+  customer names, ids, dates, amounts and every other value are still not sent.
+- Usage analytics and the connector's failure log now say what kind of
+  failure a tool call was: the tool declining the request, a sign-in problem,
+  the Bookipi API being unreachable, slow or throttled, a record that does not
+  exist, or a rejected value. Every failure used to be reported as "refused".
+- The hosted connector logs one line for every tool call, with the same
+  details plus the caller's hashed user id, sign-in type and forwarded
+  address. A failed call's line now carries them too.
+
+### Fixed
+- Duplicating a repeating invoice on a free plan no longer starts a second
+  repeating series. The copy is a one-off, the same as a duplicate made in the
+  web app. On a paid plan the copy keeps repeating, as before.
+
 ## 0.55.1 — 2026-11-25
 
 ### Fixed

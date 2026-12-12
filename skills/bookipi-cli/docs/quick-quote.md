@@ -202,10 +202,8 @@ User: "draft a proposal for Maria for ₱75k SEO retainer"
    bookipi deal list --search "Maria" --status leads --json     [AUTO]
    → (issue these as a SINGLE BATCH, not sequentially)
 
-   Why --status? Without a --status filter, `deal list` fans out across
-   ALL 7 stages internally (7 parallel API calls, ~2.7s wall-clock). When
-   you're looking for a deal at a specific stage, pass --status to do a
-   single call (~0.8s). Default Path A is "is there an open deal in early
+   Why --status? It narrows the page to the stage you are looking at, so
+   the match is in the first page instead of among every deal. Default Path A is "is there an open deal in early
    stages" — try `--status leads` first, fall back to `qualified` or
    `meeting` only if no match. If the user said "the deal we discussed
    last week" you might already know the stage.
@@ -238,6 +236,10 @@ User: "draft a proposal for Maria for ₱75k SEO retainer"
      --item '{"name":"SEO retainer","price":75000,"quantity":1}' \
      --expires-in 30                                 [AUTO ~15s]
    → @p15 created, status=draft, attached to @d78.
+   An `--item` given by name must be the item's exact name. A name that isn't
+   exact stops with the similar item names, and two items with the same name
+   stop with their ids: ask the user which one (or whether it is a new line),
+   then pass the exact name, the item's id, or the priced JSON line.
 
 4. Show the draft to the user — use the **summary + clickable-link** pattern.
 

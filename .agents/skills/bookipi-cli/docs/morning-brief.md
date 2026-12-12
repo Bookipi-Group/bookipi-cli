@@ -79,7 +79,7 @@ bookipi deal list --status contract --limit 50 --json
 # Money to chase
 bookipi invoice list --status overdue,partialPaid --json
 
-# Active payment links (then `paylink status <id>` on active ones to see which are still unpaid)
+# Active payment links (Bookipay currently reports no per-link payments; see below)
 bookipi paylink list --json
 
 # Contracts awaiting action
@@ -172,13 +172,12 @@ Pull `invoice list --status overdue,partialPaid --json`. Summarize:
 
 Don't list every overdue invoice if there are 20 — top 3 plus the total tells the same story.
 
-**Unpaid payment links.** Also pull `paylink list --json`. For the **active** links
-(cap ~10), run `paylink status <id>` to find ones still **awaiting payment**; surface
-those (title, amount, age). Skip links already paid. If a link has partial/failed
-attempts, note it. If status says **"Collected: unknown"**, Bookipay did not
-report payments — don't count that link as awaiting payment; at most add one line
-that payment-link status couldn't be checked. Keep it to a short list — this is
-"what's still owed", not a ledger.
+**Payment links.** Bookipay currently reports no payments for any payment link
+(`paylink status` says **"Collected: unknown"**), so don't run it per link here and
+don't list links as awaiting payment. At most add one line: how many links are
+active, and that whether they've been paid can't be checked from here. If
+`paylink status` ever returns a real total again, use it: surface active links with
+no successful payment yet (title, amount, age), cap ~10.
 
 ### 4. Awaiting action
 

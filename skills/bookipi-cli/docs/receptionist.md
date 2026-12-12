@@ -57,8 +57,12 @@ bookipi receptionist draft save --from-file sections.json      # whole sections:
   business name, description, days, hours, voice or assistant name.
 - Flags win over `--from-file`. A save changes only the draft, so show the
   user the result and let them try it before going live.
-- A restaurant receptionist and per-day hours are edited in the Bookipi web app.
-  The command says so rather than overwriting them.
+- Per-day hours are edited in the Bookipi web app; the command says so rather
+  than overwriting them.
+- A saved restaurant draft (menus, orders, reservations) cannot be edited
+  here: a save replaces it with a new general draft, so it needs the first
+  draft's flags. Tell the user before saving over one. The published
+  receptionist stays as it is until a publish.
 
 ## Testing and publishing
 

@@ -102,6 +102,8 @@ bookipi invoice update @i1 --remove-due-date       # no due date at all
 bookipi invoice create --customer @c1 --date 2026-06-10 --item @t1 --deposit 10%   # 10% of the total
 bookipi invoice update @i1 --deposit 50 --deposit-due 2026-06-20                   # fixed ₱50, due June 20
 bookipi invoice update @i1 --deposit-due 2026-06-25                                # retarget an existing deposit
+# Bookipi works out a percentage deposit itself and keeps its own unrounded
+# figure: quote the deposit from the command's output, not your own arithmetic.
 bookipi invoice update @i1 --remove-deposit                                        # withdraw the request
 
 # Edit line items — totals (subtotal/total/amountDue) recompute automatically
@@ -181,7 +183,8 @@ Send reminder emails to overdue invoice customers in bulk. **This command is des
 bookipi invoice remind                                 # preview all overdue (dry-run)
 bookipi invoice remind --min-days 7                    # only 7+ days overdue
 bookipi invoice remind --min-days 7 --max-days 90      # window: skip ancient write-offs
-bookipi invoice remind --customer "Acme"               # match customer by name/email substring
+bookipi invoice remind --customer "Acme"               # ONE customer: exact name, @c1 or id (a near name stops: ask which)
+bookipi invoice remind --customer-contains "acme.com"  # every customer whose name/email contains it — only when the user means all of them
 bookipi invoice remind --invoice @i3                   # remind ONE specific invoice (even if not overdue yet)
 bookipi invoice remind --send --invoice @i3            # ...and actually send it
 bookipi invoice remind --limit 10                      # cap per run (default 50)
@@ -201,7 +204,7 @@ Key flags:
 
 - `--min-days <n>` / `--max-days <n>` — overdue window (recommend `--min-days 7` so you don't nag on invoices that just became overdue yesterday)
 - `--customer <substring>` — target a single customer
-- `--invoice <id|@handle>` — remind **one specific invoice** ("remind them about INV-203"). Bypasses the overdue scan + day/customer filters, so it works even on an unpaid invoice that isn't overdue yet (it uses gentler "outstanding" wording in that case). A paid invoice is skipped ("no amount due").
+- `--invoice <id|@handle>` — remind **one specific invoice** ("remind them about INV-203"). Bypasses the overdue scan + day/customer filters, so it works even on an unpaid invoice that isn't overdue yet (it uses gentler "outstanding" wording in that case). A paid invoice is skipped ("no amount due"). Its line says "not yet due — due in Nd" or "due today", and in `--json` its `daysOverdue` is negative: -4 means due in 4 days, not overdue. Tell the user it is a courtesy reminder, not a late notice.
 - **Drafts are never reminded**, in the scan or with `--invoice`: the customer hasn't received a draft, so it is skipped ("Draft: never sent to the customer, send it first"). Send it first with `bookipi invoice send`.
 - `--json` — programmatic output. `plan` lists only what is sent or would be; skips are counted by reason in `skippedBecause`. `partial: true` means more than 3,000 invoices are past due and the oldest were not read: say so to the user.
 - `--limit <n>` — cap sends per run (default 50)
@@ -252,10 +255,19 @@ Run `invoice list` with the filters that match the request — they **compose**:
 - `--status sent,overdue,paid,…` — payment/send state
 - `--type estimate|credit-note|…` — document type (default invoice)
 - `--customer <name|@c1|id>` — one customer (resolved to its ID)
-- `--from <date> --to <date>` — date range (YYYY-MM-DD or ISO; bounds are inclusive)
+- `--from <date> --to <date>` — range of the **created date** (when the document was entered in Bookipi), not the date printed on it: a backdated invoice falls in the period it was entered. YYYY-MM-DD or ISO; bounds are inclusive. For revenue by invoice date use `report summary`.
 - `--search <text>` — free-text on number / customer name
 
-E.g. *"Acme's paid invoices this year"* → `invoice list --customer "Acme" --status paid --from 2026-01-01`. Add `--json` and extract when the user wants specific data points. (Note: the formatted header shows the returned page's item count, not the grand total — raise `--limit` if you need more than 15 in one page.)
+E.g. *"Acme's paid invoices this year"* → `invoice list --customer "Acme" --status paid --from 2026-01-01`. Add `--json` and extract when the user wants specific data points. The formatted header reads "15 of 342" when more match than the page shows; `--json` prints only the page's array.
+
+### "How many invoices…?" / "How many unpaid / overdue / this month?"
+
+Use `invoice count` with the same filters as `invoice list`. One call, no paging, never count list rows:
+
+```bash
+bookipi invoice count --status overdue
+bookipi invoice count --type estimate --from 2026-01-01 --json   # { "count": 12 }
+```
 
 ### "Give me the link to invoice X" / "Open / share invoice X" / "Where can I view or edit it?"
 

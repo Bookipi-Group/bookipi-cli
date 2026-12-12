@@ -2,6 +2,55 @@
 import { createRequire as __bookipiCreateRequire } from 'node:module';
 const require = __bookipiCreateRequire(import.meta.url);
 import {
+  ADDRESS_PARTS,
+  BUSINESS_TYPES,
+  DEFAULT_DEAL_STAGES,
+  ValidationError,
+  beginCommand,
+  commandCompleted,
+  companyChangesRecord,
+  describeDealBoardPlan,
+  describeDealStagesPlan,
+  emitError,
+  envFlagOn,
+  estTokens,
+  failWith,
+  formatError,
+  getCompanyDetails,
+  getCompanyRenderContext,
+  getDealBoards,
+  getDealStages,
+  hashEmail,
+  installDetected,
+  invocationShape,
+  isClosedStage,
+  isInternalUser,
+  isWonStage,
+  loginCompleted,
+  markMcpSurface,
+  mcpCapabilityProps,
+  mcpClientProps,
+  parseStageSpec,
+  planDealBoard,
+  planDealStages,
+  readDealBoards,
+  requireBoardStage,
+  requireCompanyRenderContext,
+  requireDealBoard,
+  requireDealStage,
+  saveDealBoard,
+  setDealStages,
+  toolCallShape,
+  track,
+  updateCompany,
+  updateCompanyRecord
+} from "./chunks/chunk-6RPSVOMF.js";
+import {
+  parsePresignFields,
+  postToS3,
+  uploadItemImage
+} from "./chunks/chunk-GAACXZQM.js";
+import {
   AxiosError,
   BUILD_ENV,
   BUILD_STAMP,
@@ -10,7 +59,6 @@ import {
   axios_default,
   bookipiGraphql,
   canWrite,
-  claimFirstRun,
   clearAllCredentials,
   clearPendingRelaySession,
   config,
@@ -19,23 +67,18 @@ import {
   ensureConfigDir,
   exchangeTokenWithExpiry,
   forwardedIpHeaders,
-  getAnalyticsUserId,
   getBookipiConfigDir,
   getCurrentCurrency,
   getDefaultCompany,
-  getInternalTesterEmail,
   getMeetAppTokenCached,
   getOidcTokens,
   getPendingRelaySession,
-  getReferral,
   getSignitTokenCached,
   getToken,
   graphqlRequest,
   knownCurrency,
   nativeConfigDir,
   normaliseExpiry,
-  parsePresignFields,
-  postToS3,
   refreshOidcToken,
   refreshOidcTokenWith,
   rememberReferral,
@@ -50,11 +93,10 @@ import {
   savePendingRelaySession,
   saveSignitToken,
   saveToken,
-  uploadItemImage,
   useConfigDir,
   wasBookipiTokenRejected,
   whereSignedIn
-} from "./chunks/chunk-CXKYWNVK.js";
+} from "./chunks/chunk-23ZQXUT2.js";
 import {
   __commonJS,
   __export,
@@ -793,8 +835,8 @@ ${itemIndentStr}`);
         const rawLines = str.split(/\r\n|\n/);
         const chunkPattern = /[\s]*[^\s]+/g;
         const wrappedLines = [];
-        rawLines.forEach((line) => {
-          const chunks = line.match(chunkPattern);
+        rawLines.forEach((line2) => {
+          const chunks = line2.match(chunkPattern);
           if (chunks === null) {
             wrappedLines.push("");
             return;
@@ -17303,8 +17345,8 @@ var require_snapshot_utils = __commonJS({
         match: new Set(matchHeaders.map((header) => caseSensitive ? header : header.toLowerCase()))
       };
     }
-    var crypto8 = runtimeFeatures.has("crypto") ? __require("node:crypto") : null;
-    var hashId = crypto8?.hash ? (value) => crypto8.hash("sha256", value, "base64url") : (value) => Buffer.from(value).toString("base64url");
+    var crypto7 = runtimeFeatures.has("crypto") ? __require("node:crypto") : null;
+    var hashId = crypto7?.hash ? (value) => crypto7.hash("sha256", value, "base64url") : (value) => Buffer.from(value).toString("base64url");
     function isUndiciHeaders(headers) {
       return Array.isArray(headers) && (headers.length & 1) === 0;
     }
@@ -24172,10 +24214,10 @@ var require_subresource_integrity = __commonJS({
     var { runtimeFeatures } = require_runtime_features();
     var { asciiLowercase } = require_infra();
     var validSRIHashAlgorithmTokenSet = /* @__PURE__ */ new Map([["sha256", 0], ["sha384", 1], ["sha512", 2]]);
-    var crypto8;
+    var crypto7;
     if (runtimeFeatures.has("crypto")) {
-      crypto8 = __require("node:crypto");
-      const cryptoHashes = crypto8.getHashes();
+      crypto7 = __require("node:crypto");
+      const cryptoHashes = crypto7.getHashes();
       if (cryptoHashes.length === 0) {
         validSRIHashAlgorithmTokenSet.clear();
       }
@@ -24263,7 +24305,7 @@ var require_subresource_integrity = __commonJS({
       return result;
     }
     var applyAlgorithmToBytes = (algorithm, bytes) => {
-      return crypto8.hash(algorithm, bytes, "base64");
+      return crypto7.hash(algorithm, bytes, "base64");
     };
     function caseSensitiveMatch(actualValue, expectedValue) {
       let actualValueLength = actualValue.length;
@@ -27251,7 +27293,7 @@ var require_connection = __commonJS({
     var { WebsocketFrameSend } = require_frame();
     var assert2 = __require("node:assert");
     var { runtimeFeatures } = require_runtime_features();
-    var crypto8 = runtimeFeatures.has("crypto") ? __require("node:crypto") : null;
+    var crypto7 = runtimeFeatures.has("crypto") ? __require("node:crypto") : null;
     var warningEmitted = false;
     function establishWebSocketConnection(url2, protocols, client, handler, options) {
       const requestURL = url2;
@@ -27271,7 +27313,7 @@ var require_connection = __commonJS({
         const headersList = getHeadersList(new Headers2(options.headers));
         request.headersList = headersList;
       }
-      const keyValue = crypto8.randomBytes(16).toString("base64");
+      const keyValue = crypto7.randomBytes(16).toString("base64");
       request.headersList.append("sec-websocket-key", keyValue, true);
       request.headersList.append("sec-websocket-version", "13", true);
       for (const protocol of protocols) {
@@ -27311,7 +27353,7 @@ var require_connection = __commonJS({
             return;
           }
           const secWSAccept = response.headersList.get("Sec-WebSocket-Accept");
-          const digest = crypto8.hash("sha1", keyValue + uid, "base64");
+          const digest = crypto7.hash("sha1", keyValue + uid, "base64");
           if (secWSAccept !== digest) {
             failHandshake(handler, response, 1002, "Incorrect hash received in Sec-WebSocket-Accept header.");
             return;
@@ -28878,12 +28920,12 @@ var require_eventsource_stream = __commonJS({
       }
       return true;
     }
-    function isFieldName(line, length, field) {
+    function isFieldName(line2, length, field) {
       if (length !== field.length) {
         return false;
       }
       for (let i = 0; i < length; i++) {
-        if (line[i] !== field[i]) {
+        if (line2[i] !== field[i]) {
           return false;
         }
       }
@@ -29030,31 +29072,31 @@ var require_eventsource_stream = __commonJS({
        * @param {Buffer} line
        * @param {EventSourceStreamEvent} event
        */
-      parseLine(line, event) {
-        if (line.length === 0) {
+      parseLine(line2, event) {
+        if (line2.length === 0) {
           return;
         }
-        const colonPosition = line.indexOf(COLON);
+        const colonPosition = line2.indexOf(COLON);
         if (colonPosition === 0) {
           return;
         }
-        let fieldLength = line.length;
-        let valueStart = line.length;
+        let fieldLength = line2.length;
+        let valueStart = line2.length;
         if (colonPosition !== -1) {
           fieldLength = colonPosition;
           valueStart = colonPosition + 1;
-          if (line[valueStart] === SPACE) {
+          if (line2[valueStart] === SPACE) {
             ++valueStart;
           }
         }
-        if (isFieldName(line, fieldLength, DATA)) {
+        if (isFieldName(line2, fieldLength, DATA)) {
           if (this.maxEventSize > 0 && this.dataLineCount >= this.maxDataLines) {
             throw createMaxEventSizeExceededError();
           }
-          const valueBytes = line.length - valueStart;
+          const valueBytes = line2.length - valueStart;
           const dataSize = this.eventFieldSizes.data + (event.data === void 0 ? 0 : 1) + valueBytes;
           this.setEventFieldSize("data", dataSize);
-          const value = line.toString("utf8", valueStart);
+          const value = line2.toString("utf8", valueStart);
           if (event.data === void 0) {
             event.data = value;
           } else {
@@ -29064,24 +29106,24 @@ ${value}`;
           this.dataLineCount++;
           return;
         }
-        if (isFieldName(line, fieldLength, RETRY)) {
-          if (isASCIINumberBytes(line, valueStart)) {
-            this.setEventFieldSize("retry", line.length - valueStart);
-            event.retry = line.toString("utf8", valueStart);
+        if (isFieldName(line2, fieldLength, RETRY)) {
+          if (isASCIINumberBytes(line2, valueStart)) {
+            this.setEventFieldSize("retry", line2.length - valueStart);
+            event.retry = line2.toString("utf8", valueStart);
           }
           return;
         }
-        if (isFieldName(line, fieldLength, ID)) {
-          if (isValidLastEventIdBytes(line, valueStart)) {
-            this.setEventFieldSize("id", line.length - valueStart);
-            event.id = line.toString("utf8", valueStart);
+        if (isFieldName(line2, fieldLength, ID)) {
+          if (isValidLastEventIdBytes(line2, valueStart)) {
+            this.setEventFieldSize("id", line2.length - valueStart);
+            event.id = line2.toString("utf8", valueStart);
           }
           return;
         }
-        if (isFieldName(line, fieldLength, EVENT)) {
-          if (valueStart < line.length) {
-            this.setEventFieldSize("event", line.length - valueStart);
-            event.event = line.toString("utf8", valueStart);
+        if (isFieldName(line2, fieldLength, EVENT)) {
+          if (valueStart < line2.length) {
+            this.setEventFieldSize("event", line2.length - valueStart);
+            event.event = line2.toString("utf8", valueStart);
           }
         }
       }
@@ -29973,13 +30015,13 @@ var require_scope = __commonJS({
       }
     };
     exports.ValueScopeName = ValueScopeName;
-    var line = (0, code_1._)`\n`;
+    var line2 = (0, code_1._)`\n`;
     var ValueScope = class extends Scope {
       constructor(opts) {
         super(opts);
         this._values = {};
         this._scope = opts.scope;
-        this.opts = { ...opts, _n: opts.lines ? line : code_1.nil };
+        this.opts = { ...opts, _n: opts.lines ? line2 : code_1.nil };
       }
       get() {
         return this._scope;
@@ -37377,375 +37419,6 @@ function pickCompanyCurrencies(me) {
   return map2;
 }
 
-// src/core/analytics.ts
-import crypto4 from "node:crypto";
-import os from "node:os";
-
-// src/core/clientPlatform.ts
-function asDimension(value) {
-  return value.trim().slice(0, 60);
-}
-function normalizeName(raw) {
-  const s = raw.toLowerCase();
-  if (s.includes("claude-code") || s.includes("claudecode")) return "claude-code";
-  if (s.includes("claude") && s.includes("desktop")) return "claude-desktop";
-  if (s.includes("claude.ai") || s.includes("claude-ai") || s.includes("claudeai")) {
-    return "claude-ai";
-  }
-  if (s.includes("cowork")) return "claude-cowork";
-  if (s.includes("claude")) return "claude";
-  if (s.includes("cursor")) return "cursor";
-  if (s.includes("windsurf")) return "windsurf";
-  if (s.includes("cline")) return "cline";
-  if (s.includes("continue")) return "continue";
-  if (s.includes("copilot")) return "copilot";
-  if (s.includes("codex")) return "codex";
-  if (s.includes("gemini")) return "gemini";
-  if (s.includes("zed")) return "zed";
-  if (s.includes("witsy")) return "witsy";
-  if (s.includes("librechat")) return "librechat";
-  if (s.includes("openai")) return "openai";
-  if (s.includes("vscode") || s.includes("visual studio code")) return "vscode";
-  if (s.includes("jetbrains") || s.includes("intellij")) return "jetbrains";
-  if (s.includes("mcp-inspector") || s.includes("inspector")) return "mcp-inspector";
-  return "other";
-}
-function mcpClientProps(info) {
-  const name = typeof info?.name === "string" ? info.name : "";
-  const version2 = typeof info?.version === "string" ? info.version : void 0;
-  if (!name) return { client_platform: "unknown" };
-  return {
-    client_platform: normalizeName(name),
-    client_name: asDimension(name),
-    ...version2 ? { client_version: asDimension(version2) } : {}
-  };
-}
-function mcpCapabilityProps(caps) {
-  if (!caps) return {};
-  const offered = Object.keys(caps).filter((k) => caps[k] !== void 0 && caps[k] !== null).sort();
-  if (offered.length === 0) return {};
-  return { client_capabilities: asDimension(offered.join(",")) };
-}
-function detectCliPlatform(io = {
-  interactive: process.stdin.isTTY === true,
-  os: process.platform
-}) {
-  const env = process.env;
-  const forced = env["BOOKIPI_CLIENT_PLATFORM"];
-  if (forced && forced.trim()) {
-    return {
-      client_platform: normalizeName(forced),
-      client_name: asDimension(forced)
-    };
-  }
-  if (env["CLAUDE_CODE_IS_COWORK"] === "1") {
-    const host = env["CLAUDE_CODE_ENTRYPOINT"];
-    return {
-      client_platform: "claude-cowork",
-      client_name: "claude-cowork",
-      ...agentVersion(env["AI_AGENT"]) ?? (env["CLAUDE_AGENT_SDK_VERSION"] ? { client_version: asDimension(env["CLAUDE_AGENT_SDK_VERSION"]) } : {}),
-      ...host ? { client_host: asDimension(host) } : {}
-    };
-  }
-  if (env["CLAUDECODE"] === "1" || env["CLAUDE_CODE_ENTRYPOINT"]) {
-    const host = env["CLAUDE_CODE_ENTRYPOINT"];
-    return {
-      client_platform: "claude-code",
-      client_name: "claude-code",
-      ...agentVersion(env["AI_AGENT"]) ?? (env["CLAUDE_AGENT_SDK_VERSION"] ? { client_version: asDimension(env["CLAUDE_AGENT_SDK_VERSION"]) } : {}),
-      ...host ? { client_host: asDimension(host) } : {}
-    };
-  }
-  const aiAgent = env["AI_AGENT"];
-  if (aiAgent && aiAgent.trim()) {
-    const name = aiAgent.split("_")[0] ?? aiAgent;
-    return {
-      client_platform: normalizeName(name),
-      client_name: asDimension(name),
-      ...agentVersion(aiAgent) ?? {}
-    };
-  }
-  if (env["CURSOR_TRACE_ID"] || env["CURSOR_AGENT"]) {
-    return { client_platform: "cursor", client_name: "cursor" };
-  }
-  if (env["GEMINI_CLI"]) {
-    return { client_platform: "gemini", client_name: "gemini-cli" };
-  }
-  if (env["CODEX_SANDBOX"] || env["CODEX_HOME"]) {
-    return { client_platform: "codex", client_name: "codex" };
-  }
-  if (env["GITHUB_COPILOT_CLI"] || env["COPILOT_AGENT"]) {
-    return { client_platform: "copilot", client_name: "copilot" };
-  }
-  const term = env["TERM_PROGRAM"];
-  if (term && term.trim()) {
-    const normalized = normalizeName(term);
-    return {
-      // vscode/jetbrains are real answers; anything else is a terminal app, and
-      // which one it is belongs in client_name, not in the grouping dimension.
-      client_platform: normalized === "other" ? "terminal" : normalized,
-      client_name: asDimension(term)
-    };
-  }
-  if (env["CI"]) return { client_platform: "ci" };
-  if (io.interactive) {
-    if (io.os === "win32") {
-      return {
-        client_platform: "terminal",
-        // Windows Terminal exports WT_SESSION; the classic console host doesn't.
-        client_name: env["WT_SESSION"] ? "windows-terminal" : "windows-console"
-      };
-    }
-    const term2 = env["TERM"];
-    if (term2 && term2.trim() && term2 !== "dumb") {
-      return { client_platform: "terminal", client_name: asDimension(term2) };
-    }
-  }
-  return { client_platform: "unknown" };
-}
-function agentVersion(value) {
-  if (!value) return void 0;
-  const parts2 = value.split("_");
-  if (parts2.length < 2) return void 0;
-  const raw = parts2[1];
-  if (!raw || !/^[0-9]+(-[0-9]+)*$/.test(raw)) return void 0;
-  return { client_version: raw.replace(/-/g, ".") };
-}
-
-// src/core/analytics.ts
-var ANALYTICS_TIMEOUT_MS = 3e3;
-function hashEmail(email3) {
-  return crypto4.createHash("sha1").update(email3.trim().toLowerCase()).digest("hex");
-}
-function isInternalUser(email3) {
-  if (!email3) {
-    return false;
-  }
-  return /^(wrtdw\..*@inbox.testmail.app|[a-zA-Z0-9\.+-_]*@bookipi.com)$/.test(
-    email3.trim().toLowerCase()
-  );
-}
-var cachedDeviceId;
-function deviceId() {
-  if (cachedDeviceId) return cachedDeviceId;
-  let seed = "bookipi-cli";
-  try {
-    seed += `:${os.hostname()}:${os.userInfo().username}:${os.homedir()}`;
-  } catch {
-  }
-  cachedDeviceId = crypto4.createHash("sha256").update(seed).digest("hex").slice(0, 32);
-  return cachedDeviceId;
-}
-function analyticsOptedOut() {
-  return envFlagOn("BOOKIPI_NO_ANALYTICS") || envFlagOn("DO_NOT_TRACK");
-}
-function envFlagOn(key2, env = process.env) {
-  const value = env[key2]?.trim().toLowerCase();
-  return value !== void 0 && value !== "" && value !== "0" && value !== "false";
-}
-var surface = "cli";
-var mcpTransport;
-function markMcpSurface(transport) {
-  surface = "mcp";
-  if (transport) mcpTransport = transport;
-}
-function analyticsSourceApp() {
-  return process.env["BOOKIPI_SOURCE_APP"] || (surface === "mcp" ? "bookipi-cli-mcp" : "bookipi-cli");
-}
-function osName() {
-  switch (process.platform) {
-    case "darwin":
-      return "macOS";
-    case "win32":
-      return "Windows";
-    case "linux":
-      return "Linux";
-    default:
-      return process.platform;
-  }
-}
-async function track(event, properties = {}) {
-  if (analyticsOptedOut()) return;
-  const apiKey = config.AMPLITUDE_API_KEY;
-  if (!apiKey) return;
-  const userId = getAnalyticsUserId();
-  const cliPlatform = surface === "cli" ? detectCliPlatform() : {};
-  const clientPlatform = (typeof properties["client_platform"] === "string" ? properties["client_platform"] : void 0) ?? cliPlatform.client_platform ?? "unknown";
-  const referral = getReferral();
-  const internalEmail = getInternalTesterEmail();
-  const internal = internalEmail ? { internal_tester: true, internal_tester_email: internalEmail } : {};
-  const payload = {
-    api_key: apiKey,
-    events: [
-      {
-        ...userId ? { user_id: userId } : {},
-        device_id: deviceId(),
-        event_type: event,
-        time: Date.now(),
-        // Amplitude dedupes identical insert_ids for 7 days, so a retried or
-        // double-sent event can't inflate the numbers.
-        insert_id: crypto4.randomUUID(),
-        // No `ip` field on the user's own machine (CLI, local stdio MCP), so
-        // Amplitude records the request's real source IP and geolocates from
-        // it. The old `0.0.0.0` scrub never stopped geolocation anyway (see
-        // docs/analytics.md).
-        //
-        // A HOSTED request is the exception: the POST leaves from the Railway
-        // container, so the source IP is the server's, not the caller's, and
-        // would stamp every connector user with the datacenter's location.
-        // `0.0.0.0` stays there until the caller's forwarded IP is threaded
-        // through the request context.
-        ...currentRequestAuth() ? { ip: "0.0.0.0" } : {},
-        app_version: CLI_VERSION,
-        // WHICH LLM PLATFORM, not which operating system.
-        //
-        // This was `process.platform`, so Amplitude's built-in Platform column —
-        // one of four it shows by default — read `darwin`. Three problems with
-        // that: it is a raw Node identifier rather than a name anyone would
-        // choose, the OS is the least decision-relevant thing about a call, and
-        // the column was spending the most prominent slot in the UI on it.
-        //
-        // `platform` is a free-form reserved field, and "which platform is this
-        // usage on" is exactly the question the connector work turns on, so the
-        // client platform goes here. It duplicates the `client_platform` event
-        // property deliberately: the property is what queries group by, and this
-        // is what makes Amplitude's default charts and tables legible without
-        // configuring anything.
-        //
-        // NOT the CLI/MCP surface, which was the other candidate. That is
-        // already in `source_app`, and the event NAMES already carry it — "CLI
-        // Command Completed" versus "MCP Tool Completed" — so putting it here
-        // would have been the third copy of a fact and the OS would still have
-        // had nowhere to go.
-        platform: clientPlatform,
-        // The OS moves to the reserved field that means it, and gets the name a
-        // person would use rather than Node's. Nothing is lost — an
-        // OS-specific bug is still segmentable, just not from the column that
-        // matters least.
-        os_name: osName(),
-        os_version: os.release(),
-        currency: getCurrentCurrency(),
-        // $setOnce, so the user keeps the FIRST code on every surface —
-        // affiliate payouts group users by this, not by one event's property.
-        // $set for the tester flag (like the backend's), $setOnce for the
-        // referral code (first touch). Amplitude rejects plain keys mixed with
-        // operators, so both go through operators.
-        ...referral || internalEmail ? {
-          user_properties: {
-            ...internalEmail ? { $set: internal } : {},
-            ...referral ? { $setOnce: { referral_code: referral } } : {}
-          }
-        } : {},
-        event_properties: {
-          // Which LLM platform is driving. ONLY on the CLI surface: there the
-          // environment belongs to the harness that invoked us, so inference is
-          // the only evidence available. On MCP the environment describes the
-          // container the server runs in — on the hosted transport, Railway —
-          // and would label every connector user with the deploy. The MCP path
-          // passes the client's own `initialize` clientInfo per session instead
-          // (server.ts), which is authoritative, so it arrives in `properties`.
-          ...cliPlatform,
-          ...mcpTransport ? { mcp_transport: mcpTransport } : {},
-          // How the caller authenticated, read from the per-request context so
-          // concurrent callers cannot be attributed to each other. Undefined on
-          // stdio and on the CLI, where there is no request context at all.
-          ...currentRequestAuth()?.authMode ? { auth_mode: currentRequestAuth()?.authMode } : {},
-          ...properties,
-          ...referral ? { referral_code: referral } : {},
-          ...internal,
-          // Ambient, and last so a call site cannot accidentally shadow them.
-          environment: BUILD_ENV,
-          source_app: analyticsSourceApp()
-        }
-      }
-    ]
-  };
-  const debug = process.env.BOOKIPI_DEBUG === "1";
-  try {
-    const res = await fetch(config.AMPLITUDE_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(ANALYTICS_TIMEOUT_MS)
-    });
-    if (debug) {
-      console.error(
-        `[analytics] ${event} \u2192 HTTP ${res.status} ${await res.text().catch(() => "")}`.trim()
-      );
-    }
-  } catch (err2) {
-    if (debug) {
-      console.error(
-        `[analytics] ${event} \u2192 FAILED: ${err2 instanceof Error ? err2.message : String(err2)}`
-      );
-    }
-  }
-}
-var inFlightCommand;
-var HANDLE = /^@[a-z]+\d+$/i;
-function commandShape(flagNames, values) {
-  const flags = [...new Set(flagNames)].sort().join(",");
-  const usesHandle = values.some(
-    (v) => typeof v === "string" && HANDLE.test(v.trim()) || Array.isArray(v) && v.some((x) => typeof x === "string" && HANDLE.test(x.trim()))
-  );
-  return {
-    ...flags ? { flags: flags.slice(0, 200) } : {},
-    ...usesHandle ? { uses_handle: true } : {}
-  };
-}
-function invocationShape(cmd) {
-  const flagNames = [];
-  const values = [...cmd.args];
-  for (let c = cmd; c; c = c.parent) {
-    for (const opt of c.options) {
-      const key2 = opt.attributeName();
-      if (c.getOptionValueSource(key2) !== "cli") continue;
-      flagNames.push(opt.long ? opt.long.replace(/^--/, "") : key2);
-      values.push(c.getOptionValue(key2));
-    }
-  }
-  return commandShape(flagNames, values);
-}
-function beginCommand(command, shape = {}) {
-  inFlightCommand = { command, startedAt: Date.now(), shape };
-}
-function endCommand() {
-  if (!inFlightCommand) return void 0;
-  const { command, startedAt, shape } = inFlightCommand;
-  inFlightCommand = void 0;
-  return { command, duration_ms: Date.now() - startedAt, ...shape };
-}
-function commandCompleted() {
-  const run = endCommand();
-  if (!run) return;
-  if (surface === "mcp") {
-    void track("MCP Server Started", { boot_ms: run.duration_ms });
-    return;
-  }
-  void track("CLI Command Completed", run);
-}
-async function installDetected(command, opts = {}) {
-  if (opts.hostedServer || analyticsOptedOut()) return;
-  if (!claimFirstRun()) return;
-  if (getToken()) return;
-  await track("CLI Install Detected", { command });
-}
-async function loginCompleted(properties) {
-  await track(
-    surface === "mcp" ? "MCP Login Completed" : "CLI Login Completed",
-    properties
-  );
-}
-function commandFailed(reason) {
-  const run = endCommand();
-  if (!run) return;
-  if (surface === "mcp") {
-    void track("MCP Server Failed", { boot_ms: run.duration_ms, reason });
-    return;
-  }
-  void track("CLI Command Failed", { ...run, reason });
-}
-
 // src/usecases/auth/persistLoginProfile.ts
 async function persistLoginProfile(prefetched) {
   try {
@@ -37784,126 +37457,11 @@ async function persistLoginProfile(prefetched) {
   }
 }
 
-// src/core/errors/formatError.ts
-var ValidationError = class extends Error {
-};
-function formatError(err2, opts = {}) {
-  const raw = err2 instanceof Error ? err2.message : String(err2);
-  const lower = raw.toLowerCase();
-  const debug = process.env.BOOKIPI_DEBUG === "1";
-  let friendly = raw;
-  let hint;
-  const isValidation = err2 instanceof ValidationError;
-  let code = opts.code ?? (isValidation ? "validation" : "unknown");
-  let exitCode = opts.exitCode ?? (isValidation ? 3 : 1);
-  const autoDetect = !opts.code && !isValidation;
-  if (autoDetect) {
-    if (lower.includes("not logged in") || lower.includes("invalid token") || lower.includes("token expired") || lower.includes("unauthorized") || /\b401\b/.test(lower)) {
-      friendly = "Your Bookipi session expired (or you're not logged in).";
-      hint = "Run `bookipi setup` to sign in again, then retry the command.";
-      code = "auth";
-      exitCode = 2;
-    } else if (lower.includes("no default company") || lower.includes("no company")) {
-      friendly = "No company is set as your default.";
-      hint = "Run `bookipi setup`: it refreshes the default company, or says how to create one.";
-      code = "no-company";
-      exitCode = 2;
-    } else if (lower.includes("enotfound") || lower.includes("econnrefused") || lower.includes("eai_again") || lower.includes("getaddrinfo") || lower.includes("network error")) {
-      friendly = "Couldn't reach Bookipi (network issue).";
-      hint = "Check your connection and try again in a moment.";
-      code = "network";
-    } else if (lower.includes("timeout") || lower.includes("etimedout") || lower.includes("timed out")) {
-      friendly = "Request timed out.";
-      hint = "The service might be slow \u2014 try the command again.";
-      code = "timeout";
-    } else if (
-      // Word-bounded like 401 above: a bare substring matched record ids, so
-      // "Customer not found: 64f4291a…" was reported as a rate limit.
-      /\b429\b/.test(lower) || lower.includes("rate limit") || lower.includes("rate-limiting")
-    ) {
-      if (lower.includes("website builder")) {
-        friendly = raw;
-      } else {
-        friendly = "Hit Bookipi's rate limit.";
-        hint = "Wait ~30s and retry.";
-      }
-      code = "rate-limit";
-    } else if (lower.startsWith("file not found")) {
-      friendly = raw;
-      hint = "Check the path \u2014 it must point to a file on this machine.";
-      code = "validation";
-      exitCode = 3;
-    } else if (lower.includes("handle ") && lower.includes("not found")) {
-      const match = raw.match(/Handle (@\w+\d*)/i);
-      const handle = match ? match[1] : "the handle";
-      friendly = `Handle ${handle} isn't registered.`;
-      hint = "Run the matching `list` command (e.g. `bookipi invoice list`) to register handles in this session.";
-      code = "handle-not-found";
-      exitCode = 3;
-    } else if (lower.includes("cannot return null") || lower.includes("non-nullable") || lower.includes("not found")) {
-      friendly = "Record not found (it may have been deleted, or the ID is wrong).";
-      hint = "Run the appropriate `list` command to find a valid ID/handle.";
-      code = "not-found";
-      exitCode = 3;
-    } else if (lower.includes("graphql error") || lower.includes("graphql:")) {
-      friendly = raw.replace(/^GraphQL Error:?\s*/i, "").trim();
-      code = "graphql";
-      exitCode = 3;
-    } else if (lower.startsWith("invalid ") || lower.includes("required") || lower.includes("must be ") || lower.includes("is required") || lower.includes("missing ")) {
-      friendly = raw;
-      code = "validation";
-      exitCode = 3;
-    } else if (lower.includes("malformedpost") || lower.includes("s3") || lower.includes("upload failed")) {
-      friendly = "File upload failed.";
-      hint = "Retry the command. If it keeps failing, the file might be too large or the network unstable.";
-      code = "upload";
-    }
-  }
-  let markdown = `\u274C ${friendly}`;
-  if (hint) markdown += `
-
-\u{1F4A1} ${hint}`;
-  if (debug && friendly !== raw) {
-    markdown += `
-
-_(Debug: ${raw})_`;
-  } else if (!debug && code === "unknown") {
-    markdown += `
-
-_(Set BOOKIPI_DEBUG=1 to see the raw error.)_`;
-  }
-  if (debug && opts.command) {
-    markdown += `
-_(Command: ${opts.command})_`;
-  }
-  return {
-    markdown,
-    json: {
-      success: false,
-      error: friendly,
-      code,
-      ...hint && { hint },
-      ...debug && friendly !== raw && { raw }
-    },
-    exitCode
-  };
-}
-function emitError(err2, opts = {}) {
-  const f = formatError(err2, opts);
-  commandFailed(f.json.code);
-  if (opts.json) {
-    console.error(JSON.stringify(f.json));
-  } else {
-    console.error(f.markdown);
-  }
-  process.exit(f.exitCode);
-}
-function failWith(message, opts = {}) {
-  emitError(new Error(message), {
-    code: "validation",
-    exitCode: 3,
-    ...opts
-  });
+// src/core/pagingHint.ts
+var DEEP_PAGE = 3;
+function pagingHint(opts) {
+  if (opts.filtered || !opts.page || opts.page < DEEP_PAGE) return void 0;
+  return `Page ${opts.page} with no filter. To find a record, use ${opts.narrowWith} instead of paging: it is one call. To copy the whole list, a larger ${opts.pageSize} means fewer calls.`;
 }
 
 // src/usecases/missingRecords.ts
@@ -37914,6 +37472,8 @@ var RecordsNotFound = class extends Error {
     this.name = "RecordsNotFound";
   }
   records;
+  /** Read by formatError, so analytics and the failure log say "not-found". */
+  errorCode = "not-found";
 };
 function describe(r) {
   const similar = r.similar?.length ? ` (similar existing: ${r.similar.map((s) => `"${s}"`).join(", ")})` : "";
@@ -38012,6 +37572,11 @@ function checked(check2, json3) {
   } catch (err2) {
     return failWith(err2 instanceof Error ? err2.message : String(err2), { json: json3 === true });
   }
+}
+function noteDeepPaging(page, filtered, flags) {
+  const hint = pagingHint({ page, filtered, narrowWith: flags, pageSize: "--limit" });
+  if (hint) process.stderr.write(`\u2139\uFE0F ${hint}
+`);
 }
 function parsePaging(opts) {
   const page = parseInt(opts.page, 10);
@@ -38250,7 +37815,7 @@ var logoutCommand = new Command("logout").description(
 );
 
 // src/commands/auth/whoami.ts
-var whoamiCommand = new Command("whoami").description("Get current user").action(
+var whoamiCommand = new Command("whoami").description("Get current user (prints JSON with or without --json)").option("--json", "Output raw JSON (the default output is already JSON)").action(
   withErrors(async () => {
     const data = await whoami();
     await persistLoginProfile(data);
@@ -38380,8 +37945,8 @@ function updateGitignore(gitignorePath) {
   }
   const existing = fs.readFileSync(gitignorePath, "utf-8");
   const lines = existing.split("\n");
-  const alreadyPresent = lines.some((line) => {
-    const trimmed = line.trim();
+  const alreadyPresent = lines.some((line2) => {
+    const trimmed = line2.trim();
     if (trimmed.startsWith("#")) return false;
     return trimmed === ".bookipi/" || trimmed === ".bookipi";
   });
@@ -38993,9 +38558,48 @@ var INVOICE_CORE_FIELDS = `
   }
   proposalId
 `;
+var INVOICE_SUMMARY_CUSTOMER_FIELDS = `
+    _id
+    firstName
+    lastName
+    companyName
+    individualCompanyName
+    email
+`;
+var INVOICE_SUMMARY_FIELDS = `
+  _id
+  no
+  status
+  computedStatus
+  paymentStatus
+  recipientEmail
+  date
+  dueDate
+  total
+  amountDue
+  schedule {
+    interval
+    nextRunDateUtc
+    endDate
+  }
+  customer {${INVOICE_SUMMARY_CUSTOMER_FIELDS}  }
+  customerReference {${INVOICE_SUMMARY_CUSTOMER_FIELDS}  }
+  items {
+    name
+    productCode
+    quantity
+    price
+    total
+  }
+  payments {
+    amount
+    date
+    method
+  }
+`;
 
 // src/usecases/invoice/listInvoices.ts
-var VALID_STATUSES = [
+var INVOICE_STATUSES = [
   "saved",
   "sent",
   "read",
@@ -39020,9 +38624,24 @@ var SEARCH_INVOICES_QUERY = `
     }
   }
 `;
+var SEARCH_INVOICE_SUMMARIES_QUERY = `
+  query SearchInvoices($docType: Int, $filter: SearchFilterInput!, $paginate: SearchPaginateInput, $sort: String) {
+    searchInvoices(
+      docType: $docType
+      filter: $filter
+      paginate: $paginate
+      sort: $sort
+    ) {
+      items {
+        ${INVOICE_SUMMARY_FIELDS}
+      }
+      pageInfo {${PAGE_INFO_FIELDS}      }
+    }
+  }
+`;
 async function listInvoices(options = {}) {
   const {
-    status = [...VALID_STATUSES],
+    status = [...INVOICE_STATUSES],
     docType = 1,
     customerId,
     start,
@@ -39031,7 +38650,8 @@ async function listInvoices(options = {}) {
     page = 1,
     perPage = 15,
     sort = "createdAt_desc",
-    companyId
+    companyId,
+    summary
   } = options;
   const variables = {
     docType,
@@ -39050,70 +38670,24 @@ async function listInvoices(options = {}) {
     sort
   };
   return bookipiGraphql({
-    query: SEARCH_INVOICES_QUERY,
+    query: summary ? SEARCH_INVOICE_SUMMARIES_QUERY : SEARCH_INVOICES_QUERY,
     variables,
     ...companyId ? { companyId } : {}
   });
 }
-
-// src/usecases/invoice/documentTypes.ts
-var DOCUMENT_TYPES = [
-  { code: 0, name: "estimate", label: "Estimate", prefix: "EST" },
-  { code: 1, name: "invoice", label: "Invoice", prefix: "INV" },
-  { code: 2, name: "credit-note", label: "Credit Note", prefix: "CN" },
-  { code: 3, name: "delivery-note", label: "Delivery Note", prefix: "DN" },
-  { code: 4, name: "purchase-order", label: "Purchase Order", prefix: "PO" }
-];
-var DOCUMENT_TYPE_NAMES = DOCUMENT_TYPES.map((d) => d.name);
-var DOCUMENT_TYPE_ARGS = DOCUMENT_TYPE_NAMES.map(toArg);
-function toArg(name) {
-  return name.replace(/-/g, "_");
-}
-function documentTypeArg(code) {
-  return toArg(documentTypeByCode(code).name);
-}
-var ALIASES = {
-  quote: "estimate",
-  quotation: "estimate",
-  creditnote: "credit-note",
-  credit_note: "credit-note",
-  deliverynote: "delivery-note",
-  delivery_note: "delivery-note",
-  purchaseorder: "purchase-order",
-  purchase_order: "purchase-order",
-  po: "purchase-order"
-};
-function resolveDocumentType(input2) {
-  if (typeof input2 === "number" || /^\d+$/.test(String(input2).trim())) {
-    const code = Number(input2);
-    const byCode = DOCUMENT_TYPES.find((d) => d.code === code);
-    if (!byCode) {
-      throw new Error(
-        `Invalid document type code ${code}. Valid: ${DOCUMENT_TYPES.map((d) => `${d.code}=${d.name}`).join(", ")}`
-      );
-    }
-    return byCode;
-  }
-  const key2 = String(input2).trim().toLowerCase().replace(/\s+/g, "-");
-  const canonical = ALIASES[key2] ?? ALIASES[key2.replace(/-/g, "")] ?? key2;
-  const byName = DOCUMENT_TYPES.find((d) => d.name === canonical);
-  if (!byName) {
-    throw new Error(
-      `Unknown document type '${input2}'. Valid types: ${DOCUMENT_TYPE_NAMES.join(", ")}.`
-    );
-  }
-  return byName;
-}
-function documentTypeByCode(code) {
-  return DOCUMENT_TYPES.find((d) => d.code === code) ?? DOCUMENT_TYPES.find((d) => d.code === 1);
+async function countInvoices(options = {}) {
+  const data = await listInvoices({ ...options, page: 1, perPage: 1, summary: true });
+  const count = data?.searchInvoices?.pageInfo?.itemCount;
+  if (typeof count !== "number") throw new Error("Bookipi did not return a count for this search.");
+  return count;
 }
 
 // src/core/handles/HandleRegistry.ts
 import fs4 from "fs";
-import os2 from "os";
+import os from "os";
 import path5 from "path";
 var HANDLES_FILE = "handles.json";
-var LEGACY_HANDLES_PATH = path5.join(os2.homedir(), ".bookipi-handles.json");
+var LEGACY_HANDLES_PATH = path5.join(os.homedir(), ".bookipi-handles.json");
 function getHandlesPath() {
   const configDir = getBookipiConfigDir();
   return configDir ? path5.join(configDir, HANDLES_FILE) : LEGACY_HANDLES_PATH;
@@ -39237,188 +38811,6 @@ var HandleRegistry = class _HandleRegistry {
   }
 };
 
-// src/usecases/customer/fragments.ts
-var CUSTOMER_CORE_FIELDS = `
-  _id
-  companyName
-  firstName
-  lastName
-  email
-  additionalInfo
-  mobile
-  phone
-  fax
-  businessNumber
-  isTrashed
-  trashedDate
-  company
-  createdAt
-  updatedAt
-  documentCount
-  notes
-  address {
-    address1
-    address2
-    address3
-    state
-    city
-    country
-    zip
-  }
-  shippingAddress {
-    address1
-    address2
-    address3
-    state
-    city
-    country
-    zip
-  }
-  pipelineStatus
-  photoUrl
-  linkedInUrl
-  jobTitle
-  individualCompanyName
-  enrichmentData
-  enrichmentAttempted
-  country
-  customFields
-`;
-
-// src/usecases/customer/getCustomer.ts
-var CUSTOMERS_ONE_QUERY = `
-  query customersOne($filter: FilterFindOnecustomersInput) {
-    customersOne(filter: $filter) {
-      ${CUSTOMER_CORE_FIELDS}
-      cc
-      bcc
-      latestEmails {
-        to
-        cc
-        bcc
-      }
-    }
-  }
-`;
-async function getCustomer(id, companyId) {
-  const data = await bookipiGraphql({
-    query: CUSTOMERS_ONE_QUERY,
-    variables: { filter: { _id: id } },
-    // See getInvoice: per-call company, not a mutated shared default.
-    ...companyId ? { companyId } : {}
-  });
-  const customer = data.customersOne;
-  if (!customer) throw new Error(`Customer not found: ${id}`);
-  return customer;
-}
-async function getCustomerById(id) {
-  const data = await bookipiGraphql({
-    query: CUSTOMERS_ONE_QUERY,
-    variables: { filter: { _id: id } }
-  });
-  return data.customersOne ?? null;
-}
-
-// src/usecases/customer/listCustomers.ts
-var SEARCH_CUSTOMERS_QUERY = `
-  query SearchCustomers($filter: SearchFilterInput!, $paginate: SearchPaginateInput, $pipelineStatus: String, $sort: String, $autoComplete: Boolean) {
-    searchCustomers(
-      filter: $filter
-      paginate: $paginate
-      sort: $sort
-      pipelineStatus: $pipelineStatus
-      autoComplete: $autoComplete
-    ) {
-      items {
-        ${CUSTOMER_CORE_FIELDS}
-        __typename
-        quickbooksId
-        amountDue
-        total
-        projectCount
-        tags {
-          _id
-          color
-          name
-          companyId
-        }
-      }
-      pageInfo {${PAGE_INFO_FIELDS}      }
-    }
-  }
-`;
-async function listCustomers(options = {}) {
-  const {
-    search = "",
-    page = 1,
-    perPage = 15,
-    sort = "createdAt_desc",
-    companyId
-  } = options;
-  const variables = {
-    autoComplete: false,
-    filter: {
-      search: search || ""
-    },
-    paginate: {
-      fetchAll: false,
-      page,
-      perPage
-    },
-    sort
-  };
-  return bookipiGraphql({
-    query: SEARCH_CUSTOMERS_QUERY,
-    variables,
-    ...companyId ? { companyId } : {}
-  });
-}
-
-// src/usecases/customer/resolveCustomer.ts
-async function resolveCustomerId(value) {
-  const registry3 = HandleRegistry.getInstance();
-  if (value.startsWith("@")) {
-    return registry3.resolve(value);
-  }
-  if (/^[a-f0-9]{24}$/i.test(value)) {
-    return value;
-  }
-  const data = await listCustomers({ search: value, perPage: 10 });
-  const customers = data.searchCustomers?.items || [];
-  if (customers.length === 0) {
-    throw new Error(
-      `No customer found matching "${value}". Pass a handle (@c1), a customer ID, or create one first via 'bookipi customer create'.`
-    );
-  }
-  const normalized = value.trim().toLowerCase();
-  const exactMatches = customers.filter((c) => {
-    const fullName = [c.firstName, c.lastName].filter(Boolean).join(" ").trim().toLowerCase();
-    return (c.companyName ?? "").toLowerCase() === normalized || (c.individualCompanyName ?? "").toLowerCase() === normalized || fullName === normalized || (c.email ?? "").toLowerCase() === normalized;
-  });
-  if (exactMatches.length === 1) {
-    return exactMatches[0]._id;
-  }
-  if (exactMatches.length > 1) {
-    const list3 = exactMatches.map((c) => `  - ${customerLabel(c)} (${c._id})`).join("\n");
-    throw new Error(
-      `Multiple customers exactly match "${value}". Specify by handle or ID:
-${list3}`
-    );
-  }
-  if (customers.length === 1) {
-    return customers[0]._id;
-  }
-  const list2 = customers.slice(0, 5).map((c) => `  - ${customerLabel(c)} (${c._id})`).join("\n");
-  throw new Error(
-    `Multiple customers match "${value}" but none exactly. Specify by handle or ID:
-${list2}`
-  );
-}
-function customerLabel(c) {
-  const fullName = [c.firstName, c.lastName].filter(Boolean).join(" ").trim();
-  return c.companyName || fullName || c.email || "(unnamed)";
-}
-
 // src/core/format/currency.ts
 var FORMAT_LOCALE = "en-US";
 var currencyResolver = getCurrentCurrency;
@@ -39456,6 +38848,12 @@ function daysBetween(from, to = /* @__PURE__ */ new Date()) {
 }
 function daysOverdue(dueDate, now2 = /* @__PURE__ */ new Date()) {
   return Math.max(0, daysBetween(dueDate, now2));
+}
+function dueTiming(signedDays, dueOn) {
+  if (dueOn === null) return "no due date";
+  if (signedDays > 0) return `${signedDays}d overdue, due ${dueOn}`;
+  if (signedDays === 0) return `due today, ${dueOn}`;
+  return `not yet due \u2014 due in ${-signedDays}d, ${dueOn}`;
 }
 function daysSince(date5, now2 = /* @__PURE__ */ new Date()) {
   return Math.max(0, daysBetween(date5, now2));
@@ -39543,6 +38941,19 @@ function calendarDayBounds(startDay, endDay) {
     end: new Date(Date.parse(endDay) + half - 1).toISOString()
   };
 }
+function dayBound(input2, end) {
+  if (!input2) return void 0;
+  const v = input2.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+    return end ? `${v}T23:59:59.999Z` : `${v}T00:00:00.000Z`;
+  }
+  return v;
+}
+function withCalendarDays(doc) {
+  const day = (value) => typeof value === "string" || value instanceof Date ? calendarDate(value) : null;
+  const dateDay = day(doc.date), dueDay = day(doc.dueDate);
+  return { ...doc, ...dateDay ? { dateDay } : {}, ...dueDay ? { dueDay } : {} };
+}
 
 // src/core/formatters/BaseFormatter.ts
 var DASH = "\u2014";
@@ -39629,6 +39040,58 @@ ${"#".repeat(level)} ${title}
     return output2;
   }
 };
+
+// src/usecases/invoice/documentTypes.ts
+var DOCUMENT_TYPES = [
+  { code: 0, name: "estimate", label: "Estimate", prefix: "EST" },
+  { code: 1, name: "invoice", label: "Invoice", prefix: "INV" },
+  { code: 2, name: "credit-note", label: "Credit Note", prefix: "CN" },
+  { code: 3, name: "delivery-note", label: "Delivery Note", prefix: "DN" },
+  { code: 4, name: "purchase-order", label: "Purchase Order", prefix: "PO" }
+];
+var DOCUMENT_TYPE_NAMES = DOCUMENT_TYPES.map((d) => d.name);
+var DOCUMENT_TYPE_ARGS = DOCUMENT_TYPE_NAMES.map(toArg);
+function toArg(name) {
+  return name.replace(/-/g, "_");
+}
+function documentTypeArg(code) {
+  return toArg(documentTypeByCode(code).name);
+}
+var ALIASES = {
+  quote: "estimate",
+  quotation: "estimate",
+  creditnote: "credit-note",
+  credit_note: "credit-note",
+  deliverynote: "delivery-note",
+  delivery_note: "delivery-note",
+  purchaseorder: "purchase-order",
+  purchase_order: "purchase-order",
+  po: "purchase-order"
+};
+function resolveDocumentType(input2) {
+  if (typeof input2 === "number" || /^\d+$/.test(String(input2).trim())) {
+    const code = Number(input2);
+    const byCode = DOCUMENT_TYPES.find((d) => d.code === code);
+    if (!byCode) {
+      throw new Error(
+        `Invalid document type code ${code}. Valid: ${DOCUMENT_TYPES.map((d) => `${d.code}=${d.name}`).join(", ")}`
+      );
+    }
+    return byCode;
+  }
+  const key2 = String(input2).trim().toLowerCase().replace(/\s+/g, "-");
+  const canonical = ALIASES[key2] ?? ALIASES[key2.replace(/-/g, "")] ?? key2;
+  const byName = DOCUMENT_TYPES.find((d) => d.name === canonical);
+  if (!byName) {
+    throw new Error(
+      `Unknown document type '${input2}'. Valid types: ${DOCUMENT_TYPE_NAMES.join(", ")}.`
+    );
+  }
+  return byName;
+}
+function documentTypeByCode(code) {
+  return DOCUMENT_TYPES.find((d) => d.code === code) ?? DOCUMENT_TYPES.find((d) => d.code === 1);
+}
 
 // src/usecases/invoice/invoiceStatus.ts
 var LIFECYCLE_LABELS = {
@@ -40064,9 +39527,11 @@ var InvoiceFormatter = class extends BaseFormatter {
     output2 += this.nextActions("Next actions", actions);
     return output2;
   }
-  formatList(invoices, _meta) {
+  formatList(invoices, pageInfo) {
     const headerLabel = invoices.length > 0 ? `${documentTypeByCode(invoices[0]?.type).label}s` : "Invoices";
-    let output2 = `# ${headerLabel} (${invoices.length} total)
+    const total = pageInfo?.itemCount;
+    const shown3 = typeof total === "number" && total > invoices.length ? `${invoices.length} of ${total}` : `${invoices.length} total`;
+    let output2 = `# ${headerLabel} (${shown3})
 `;
     if (invoices.length === 0) {
       output2 += "\nNo invoices found.\n";
@@ -40146,63 +39611,227 @@ var InvoiceFormatter = class extends BaseFormatter {
   }
 };
 
-// src/commands/invoice/list.ts
-function toBound(input2, end) {
-  if (!input2) return void 0;
-  const v = input2.trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
-    return end ? `${v}T23:59:59.999Z` : `${v}T00:00:00.000Z`;
+// src/usecases/customer/fragments.ts
+var CUSTOMER_CORE_FIELDS = `
+  _id
+  companyName
+  firstName
+  lastName
+  email
+  additionalInfo
+  mobile
+  phone
+  fax
+  businessNumber
+  isTrashed
+  trashedDate
+  company
+  createdAt
+  updatedAt
+  documentCount
+  notes
+  address {
+    address1
+    address2
+    address3
+    state
+    city
+    country
+    zip
   }
-  return v;
+  shippingAddress {
+    address1
+    address2
+    address3
+    state
+    city
+    country
+    zip
+  }
+  pipelineStatus
+  photoUrl
+  linkedInUrl
+  jobTitle
+  individualCompanyName
+  enrichmentData
+  enrichmentAttempted
+  country
+  customFields
+`;
+
+// src/usecases/customer/listCustomers.ts
+var SEARCH_CUSTOMERS_QUERY = `
+  query SearchCustomers($filter: SearchFilterInput!, $paginate: SearchPaginateInput, $pipelineStatus: String, $sort: String, $autoComplete: Boolean) {
+    searchCustomers(
+      filter: $filter
+      paginate: $paginate
+      sort: $sort
+      pipelineStatus: $pipelineStatus
+      autoComplete: $autoComplete
+    ) {
+      items {
+        ${CUSTOMER_CORE_FIELDS}
+        __typename
+        quickbooksId
+        amountDue
+        total
+        projectCount
+        tags {
+          _id
+          color
+          name
+          companyId
+        }
+      }
+      pageInfo {${PAGE_INFO_FIELDS}      }
+    }
+  }
+`;
+async function listCustomers(options = {}) {
+  const {
+    search = "",
+    page = 1,
+    perPage = 15,
+    sort = "createdAt_desc",
+    companyId
+  } = options;
+  const variables = {
+    autoComplete: false,
+    filter: {
+      search: search || ""
+    },
+    paginate: {
+      fetchAll: false,
+      page,
+      perPage
+    },
+    sort
+  };
+  return bookipiGraphql({
+    query: SEARCH_CUSTOMERS_QUERY,
+    variables,
+    ...companyId ? { companyId } : {}
+  });
 }
-var VALID_STATUSES2 = [
-  "saved",
-  "sent",
-  "read",
-  "partialPaid",
-  "overdue",
-  "undelivered",
-  "paid"
-];
-var listCommand = new Command("list").description("List invoices").option(
-  "-s, --status <statuses>",
-  `Comma-separated list of statuses to filter by (${VALID_STATUSES2.join(", ")})`
-).option(
-  "--type <type>",
-  `Document type to list: ${DOCUMENT_TYPE_NAMES.join(", ")} (default: invoice)`
-).option("--customer <value>", "Filter by customer \u2014 name, handle (@c1), or ID").option("--from <date>", "Only documents on/after this date (YYYY-MM-DD or ISO)").option("--to <date>", "Only documents on/before this date (YYYY-MM-DD or ISO)").option("--search <text>", "Free-text search (number, customer name, etc.)").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "15").option("--sort <field>", "Sort order", "createdAt_desc").option("--json", "Output raw JSON instead of formatted").action(
+
+// src/usecases/customer/matchCustomer.ts
+function displayName(c) {
+  const full = [c["firstName"], c["lastName"]].filter(Boolean).join(" ").trim();
+  return c["companyName"] || c["individualCompanyName"] || full || c["email"] || "(unnamed)";
+}
+function candidateNames(c) {
+  const full = [c["firstName"], c["lastName"]].filter(Boolean).join(" ").trim().toLowerCase();
+  return [
+    String(c["companyName"] ?? "").toLowerCase(),
+    String(c["individualCompanyName"] ?? "").toLowerCase(),
+    full,
+    String(c["email"] ?? "").toLowerCase()
+  ].filter(Boolean);
+}
+function ambiguous(value, rows, exact, pass) {
+  const list2 = rows.slice(0, 5).map((c) => `  - ${displayName(c)} (${String(c["_id"])})`).join("\n");
+  return new ValidationError(
+    exact ? `Multiple customers exactly match "${value}". Please specify by ${pass}:
+${list2}` : `Multiple customers match "${value}" but none exactly. Please specify by ${pass}:
+${list2}`
+  );
+}
+function requireExactCustomer(value, rows, pass) {
+  if (rows.length === 0) return null;
+  const normalized = value.trim().toLowerCase();
+  const exact = rows.filter((c) => candidateNames(c).includes(normalized));
+  if (exact.length === 1) return exact[0];
+  if (exact.length > 1) throw ambiguous(value, exact, true, pass);
+  if (rows.length === 1) throw nearMatchOnly(value, rows[0], pass);
+  throw ambiguous(value, rows, false, pass);
+}
+function nearMatchOnly(value, near, pass) {
+  return new ValidationError(
+    `No customer is named "${value}". Did you mean ${displayName(near)} (${String(near["_id"])})? To use them, pass their ${pass}.`
+  );
+}
+
+// src/usecases/customer/resolveCustomer.ts
+async function resolveCustomerId(value) {
+  const registry3 = HandleRegistry.getInstance();
+  if (value.startsWith("@")) {
+    return registry3.resolve(value);
+  }
+  if (/^[a-f0-9]{24}$/i.test(value)) {
+    return value;
+  }
+  const data = await listCustomers({ search: value, perPage: 10 });
+  const customers = data.searchCustomers?.items || [];
+  if (customers.length === 0) {
+    throw new Error(
+      `No customer found matching "${value}". Pass a handle (@c1), a customer ID, or create one first via 'bookipi customer create'.`
+    );
+  }
+  return String(requireExactCustomer(value, customers, "handle or id")["_id"]);
+}
+
+// src/commands/invoice/listFilters.ts
+function addInvoiceFilterOptions(command) {
+  return command.option(
+    "-s, --status <statuses>",
+    `Comma-separated list of statuses to filter by (${INVOICE_STATUSES.join(", ")})`
+  ).option(
+    "--type <type>",
+    `Document type: ${DOCUMENT_TYPE_NAMES.join(", ")} (default: invoice)`
+  ).option("--customer <value>", "Filter by customer \u2014 name, handle (@c1), or ID").option("--from <date>", "Only documents created on/after this date \u2014 when entered, not the date on them (YYYY-MM-DD or ISO)").option("--to <date>", "Only documents created on/before this date \u2014 when entered, not the date on them (YYYY-MM-DD or ISO)").option("--search <text>", "Free-text search (number, customer name, etc.)");
+}
+async function invoiceFilters(opts) {
+  const status = opts.status ? checkKeys("--status", opts.status.split(",").map((s) => s.trim()), INVOICE_STATUSES, opts.json === true) : void 0;
+  const docType = resolveDocumentType(opts.type ?? "invoice").code;
+  const customerId = opts.customer ? await resolveCustomerId(opts.customer) : void 0;
+  const start = dayBound(opts.from, false);
+  const end = dayBound(opts.to, true);
+  return {
+    docType,
+    ...status && { status },
+    ...customerId ? { customerId } : {},
+    ...start ? { start } : {},
+    ...end ? { end } : {},
+    ...opts.search ? { search: opts.search } : {}
+  };
+}
+
+// src/commands/invoice/list.ts
+var listCommand = addInvoiceFilterOptions(
+  new Command("list").description("List invoices")
+).option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "15").option("--sort <field>", "Sort order", "createdAt_desc").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const { page, perPage } = parsePaging(opts);
-    let status;
-    if (opts.status) {
-      const requested = opts.status.split(",").map((s) => s.trim());
-      const invalid = requested.filter(
-        (s) => !VALID_STATUSES2.includes(s)
-      );
-      if (invalid.length > 0) {
-        failWith(`Invalid status value(s): ${invalid.join(", ")}. Valid values: ${VALID_STATUSES2.join(", ")}`, { json: opts?.json });
-      }
-      status = requested;
-    }
-    const docType = resolveDocumentType(opts.type ?? "invoice").code;
-    const customerId = opts.customer ? await resolveCustomerId(opts.customer) : void 0;
-    const start = toBound(opts.from, false);
-    const end = toBound(opts.to, true);
-    const invoiceOptions = {
+    const filters = await invoiceFilters(opts);
+    const data = await listInvoices({ ...filters, page, perPage, sort: opts.sort });
+    noteDeepPaging(
       page,
-      perPage,
-      sort: opts.sort,
-      docType,
-      ...status !== void 0 && { status },
-      ...customerId ? { customerId } : {},
-      ...start ? { start } : {},
-      ...end ? { end } : {},
-      ...opts.search ? { search: opts.search } : {}
-    };
-    const data = await listInvoices(invoiceOptions);
+      Object.keys(filters).length > 1,
+      "--search, --customer, --status or --from/--to"
+    );
+    const items = data.searchInvoices?.items || [];
     const formatter = new InvoiceFormatter();
-    const output2 = formatter.format(data.searchInvoices?.items || [], opts);
-    console.log(output2);
+    console.log(
+      opts.json ? formatter.format(items.map(withCalendarDays), opts) : formatter.formatList(items, data.searchInvoices?.pageInfo)
+    );
+  })
+);
+
+// src/commands/invoice/count.ts
+var countCommand = addInvoiceFilterOptions(
+  new Command("count").description(
+    "Count the invoices (or other documents) matching the same filters as `invoice list`, without listing them"
+  )
+).option("--json", 'Output { "count": n }').action(
+  withErrors(async (opts) => {
+    const filters = await invoiceFilters(opts);
+    const count = await countInvoices(filters);
+    if (opts.json) {
+      console.log(JSON.stringify({ count }, null, 2));
+      return;
+    }
+    const label = documentTypeByCode(filters.docType).label.toLowerCase();
+    console.log(`${count} ${label}${count === 1 ? "" : "s"}`);
   })
 );
 
@@ -40310,7 +39939,7 @@ var getCommand = new Command("get").description("Get a single invoice by ID or h
     const data = await getInvoice(resolvedId);
     const link = await invoiceWebUrl(data, resolvedId);
     if (opts.json) {
-      console.log(JSON.stringify({ ...data, webUrl: link }, null, 2));
+      console.log(JSON.stringify({ ...withCalendarDays(data), webUrl: link }, null, 2));
       return;
     }
     const formatter = new InvoiceFormatter();
@@ -40377,82 +40006,6 @@ async function renderInvoiceHtml(invoiceDoc, company) {
     t: passthroughT
   });
   return stripEmptyTaxRows(html);
-}
-
-// src/usecases/company/getCompanyRenderContext.ts
-var COMPANY_RENDER_QUERY = `
-  query companiesOne($id: MongoID!) {
-    companiesOne(filter: { _id: $id }) {
-      _id
-      name
-      currency
-      language
-      country
-      shouldUseDocumentCustomization
-      documentCustomizationSettings {
-        color
-        font {
-          name
-          size
-        }
-      }
-      email
-      displayEmail
-      phoneNumber
-      additionalInfo
-      website
-      contactName
-      fax
-      businessNumber
-      abbrBusinessNumber
-      a1
-      a2
-      a3
-      address {
-        address1
-        address2
-        address3
-        city
-        state
-        zip
-        country
-      }
-      hasPaymentInstruction
-      paymentInstruction1
-      paymentInstruction2
-      paymentInstruction3
-      hasPaymentInstructionQRCode
-      dueIn
-      expiryTerm
-      logoExists
-      logoScale
-      hasSignature
-      dateFormat
-      tz
-      currencyFormat
-      updatedAt
-    }
-  }
-`;
-async function requireCompanyRenderContext() {
-  const company = await getCompanyRenderContext();
-  if (!company) throw new Error("No company found for this sign-in.");
-  return company;
-}
-async function getCompanyRenderContext(companyId) {
-  const cid = companyId || getDefaultCompany();
-  if (!cid) {
-    throw new Error(
-      "No default company set \u2014 run 'bookipi whoami' or 'bookipi login' first."
-    );
-  }
-  const data = await bookipiGraphql({
-    query: COMPANY_RENDER_QUERY,
-    variables: { id: cid },
-    // Read as that company too, not by id from inside the default one.
-    ...companyId ? { companyId } : {}
-  });
-  return data?.companiesOne ?? null;
 }
 
 // src/core/format/embedHtml.ts
@@ -41002,6 +40555,36 @@ async function createInvoice(record2) {
   });
 }
 
+// src/usecases/customer/getCustomer.ts
+var CUSTOMERS_ONE_QUERY = `
+  query customersOne($filter: FilterFindOnecustomersInput) {
+    customersOne(filter: $filter) {
+      ${CUSTOMER_CORE_FIELDS}
+      cc
+      bcc
+      latestEmails {
+        to
+        cc
+        bcc
+      }
+    }
+  }
+`;
+async function getCustomer(id, companyId) {
+  const customer = await findCustomerById(id, companyId);
+  if (!customer) throw new Error(`Customer not found: ${id}`);
+  return customer;
+}
+async function findCustomerById(id, companyId) {
+  const data = await bookipiGraphql({
+    query: CUSTOMERS_ONE_QUERY,
+    variables: { filter: { _id: id } },
+    // See getInvoice: per-call company, not a mutated shared default.
+    ...companyId ? { companyId } : {}
+  });
+  return data.customersOne ?? null;
+}
+
 // src/usecases/invoice/invoiceCustomerRecord.ts
 function buildInvoiceCustomer(customerObj) {
   const c = customerObj;
@@ -41364,6 +40947,24 @@ async function draftInvoice(input2) {
 }
 
 // src/usecases/item/listItems.ts
+var ITEM_SORTS = {
+  newest: "createdAt_desc",
+  oldest: "createdAt_asc",
+  name: "n_asc",
+  price_high: "p_desc",
+  price_low: "p_asc"
+};
+var ITEM_SORT_NAMES = Object.keys(ITEM_SORTS);
+var API_NAME_SORTS = {
+  price_desc: "p_desc",
+  price_asc: "p_asc",
+  name_asc: "n_asc",
+  name_desc: "n_desc"
+};
+function itemSort(input2) {
+  const name = input2.trim().toLowerCase().replace(/-/g, "_");
+  return ITEM_SORTS[name] ?? API_NAME_SORTS[name] ?? input2;
+}
 var SEARCH_ITEMS_QUERY = `
   query SearchItems($filter: SearchFilterInput!, $paginate: SearchPaginateInput, $sort: String, $autoComplete: Boolean, $searchBy: [SearchByEnum!]) {
     searchItems(
@@ -41416,13 +41017,47 @@ async function listItems(options = {}) {
       perPage
     },
     searchBy: ["name", "productCode"],
-    sort
+    sort: itemSort(sort)
   };
   return bookipiGraphql({
     query: SEARCH_ITEMS_QUERY,
     variables,
     ...companyId ? { companyId } : {}
   });
+}
+
+// src/usecases/item/matchItemByName.ts
+var PER_PAGE = 50;
+var MAX_PAGES = 4;
+async function matchItemByName(name, companyId) {
+  const matches = [];
+  let more = true;
+  for (let page = 1; more && page <= MAX_PAGES; page++) {
+    const search = await listItems({
+      search: name,
+      page,
+      perPage: PER_PAGE,
+      ...companyId ? { companyId } : {}
+    });
+    matches.push(...search.searchItems?.items ?? []);
+    more = search.searchItems?.pageInfo?.hasNextPage === true;
+  }
+  const normalized = name.trim().toLowerCase();
+  const exact = matches.filter((i) => String(i["name"] ?? "").toLowerCase() === normalized);
+  if (exact.length <= 1 && more) {
+    throw new ValidationError(
+      `More than ${PER_PAGE * MAX_PAGES} items match "${name}", so it can't be shown which one, if any, is named exactly that. Please specify it by handle or ID.`
+    );
+  }
+  if (exact.length === 1) return { item: exact[0] };
+  if (exact.length > 1) {
+    const list2 = exact.map((i) => `  - ${String(i["name"])} @ ${formatCurrency(Number(i["price"] ?? 0))} (${String(i["_id"])})`).join("\n");
+    throw new ValidationError(
+      `Multiple items exactly match "${name}". Please specify by handle or ID:
+${list2}`
+    );
+  }
+  return { similar: matches.slice(0, 3).map((i) => String(i["name"])) };
 }
 
 // src/usecases/item/getItem.ts
@@ -41450,10 +41085,11 @@ var ITEM_ONE_QUERY = `
     }
   }
 `;
-async function getItemById(id) {
+async function findItemById(id, companyId) {
   const data = await bookipiGraphql({
     query: ITEM_ONE_QUERY,
-    variables: { filter: { _id: id } }
+    variables: { filter: { _id: id } },
+    ...companyId ? { companyId } : {}
   });
   return data.itemsOne ?? null;
 }
@@ -41488,31 +41124,18 @@ function fromRecord(record2, fallbackPrice = 0) {
 async function resolveItem(value, companyId) {
   const isMongoId2 = (s) => /^[a-f0-9]{24}$/i.test(s);
   async function findItem(name, price, description) {
-    const searchData = await listItems({ search: name, perPage: 10, companyId });
-    const matches = searchData.searchItems?.items || [];
-    const normalized = name.trim().toLowerCase();
-    const exactMatches = matches.filter(
-      (i) => (i.name ?? "").toLowerCase() === normalized
-    );
-    if (exactMatches.length === 1) {
-      const match = exactMatches[0];
+    const match = await matchItemByName(name, companyId);
+    if ("item" in match) {
       console.error(
-        `Found existing item (exact match): ${match.name} (${match._id})`
+        `Found existing item (exact match): ${String(match.item["name"])} (${String(match.item["_id"])})`
       );
-      return fromRecord(match);
-    }
-    if (exactMatches.length > 1) {
-      const list2 = exactMatches.map((i) => `  - ${i.name} @ ${formatCurrency(i.price ?? 0)} (${i._id})`).join("\n");
-      throw new Error(
-        `Multiple items exactly match "${name}". Please specify by handle or ID:
-${list2}`
-      );
+      return fromRecord(match.item);
     }
     if (price !== void 0) {
       console.error(`New line "${name}" (not added to the item catalogue)`);
       return { name, price, ...description ? { description } : {} };
     }
-    const similar = matches.slice(0, 3).map((i) => String(i.name));
+    const { similar } = match;
     throw new RecordsNotFound([
       { kind: "item", name, ...similar.length ? { similar } : {} }
     ]);
@@ -41526,14 +41149,14 @@ ${list2}`
         `Warning: handle ${value} contains name "${id}" instead of an ID, searching by name...`
       );
     } else {
-      const item = await getItemById(id);
+      const item = await findItemById(id, companyId);
       if (item) return buildLineItem(fromRecord(item), 1);
       throw new Error(`Item ${value} (${id}) not found in database`);
     }
   }
   if (/^[a-f0-9]{24}$/i.test(value)) {
     console.error(`Looking up item by ID: ${value}`);
-    const item = await getItemById(value);
+    const item = await findItemById(value, companyId);
     if (item) return buildLineItem(fromRecord(item), 1);
     throw new Error(`Item ${value} not found in database`);
   }
@@ -41616,6 +41239,18 @@ var CUSTOMERS_CREATE_ONE_MUTATION = `
         enrichmentData
         enrichmentAttempted
         country
+        type
+        timezone
+        website
+        ownerUserId
+        parentCustomerId
+        primaryCustomerId
+        tags {
+          _id
+          name
+          color
+          companyId
+        }
       }
     }
   }
@@ -41633,42 +41268,15 @@ async function createCustomer(record2, companyId) {
 }
 
 // src/usecases/customer/findOrCreateCustomer.ts
-function displayName(c) {
-  const full = [c["firstName"], c["lastName"]].filter(Boolean).join(" ").trim();
-  return c["companyName"] || full || c["email"] || "(unnamed)";
-}
-function candidateNames(c) {
-  const full = [c["firstName"], c["lastName"]].filter(Boolean).join(" ").trim().toLowerCase();
-  return [
-    String(c["companyName"] ?? "").toLowerCase(),
-    String(c["individualCompanyName"] ?? "").toLowerCase(),
-    full,
-    String(c["email"] ?? "").toLowerCase()
-  ].filter(Boolean);
-}
-function ambiguous(value, rows, exact) {
-  const list2 = rows.slice(0, 5).map((c) => `  - ${displayName(c)} (${String(c["_id"])})`).join("\n");
-  return new Error(
-    exact ? `Multiple customers exactly match "${value}". Please specify by id:
-${list2}` : `Multiple customers match "${value}" but none exactly. Please specify by id:
-${list2}`
-  );
-}
 async function findOrCreateCustomer(value, companyId, extraFields, allowCreate = false) {
   if (/^[a-f0-9]{24}$/i.test(value)) {
-    const customer2 = await getCustomerById(value);
+    const customer2 = await findCustomerById(value, companyId);
     return { customer: customer2 ?? { _id: value }, how: "by-id" };
   }
   const data = await listCustomers({ search: value, perPage: 10, companyId });
   const rows = data.searchCustomers?.items ?? [];
-  if (rows.length > 0) {
-    const normalized = value.trim().toLowerCase();
-    const exact = rows.filter((c) => candidateNames(c).includes(normalized));
-    if (exact.length === 1) return { customer: exact[0], how: "exact" };
-    if (exact.length > 1) throw ambiguous(value, exact, true);
-    if (rows.length === 1) return { customer: rows[0], how: "fuzzy" };
-    throw ambiguous(value, rows, false);
-  }
+  const match = requireExactCustomer(value, rows, "id");
+  if (match) return { customer: match, how: "exact" };
   if (!allowCreate) throw new RecordsNotFound([{ kind: "customer", name: value }]);
   const parts2 = value.split(" ");
   const record2 = parts2.length >= 2 ? {
@@ -41694,9 +41302,6 @@ function narrate(how, customer) {
     case "exact":
       console.error(`Found existing customer (exact match): ${name} (${id})`);
       break;
-    case "fuzzy":
-      console.error(`Found existing customer (fuzzy match): ${name} (${id})`);
-      break;
     case "created":
       console.error(`Created customer: ${id}`);
       break;
@@ -41707,7 +41312,7 @@ async function resolveCustomer(value, companyId) {
   if (value.startsWith("@")) {
     const id = registry3.resolve(value);
     console.error(`Resolved handle ${value} \u2192 ${id}`);
-    const customer = await getCustomerById(id);
+    const customer = await findCustomerById(id, companyId);
     if (customer) return customer;
     console.error(`Warning: customer ${id} not found in DB, using bare ID`);
     return { _id: id };
@@ -41994,10 +41599,12 @@ var INVOICES_UPDATE_ONE_MUTATION = `
     }
   }
 `;
-async function updateInvoice(id, record2, shouldResetInvoiceStatus) {
+async function updateInvoice(id, record2, options = {}) {
+  const { shouldResetInvoiceStatus, companyId } = options;
   return bookipiGraphql({
     query: INVOICES_UPDATE_ONE_MUTATION,
-    variables: { id, record: record2, shouldResetInvoiceStatus }
+    variables: { id, record: record2, shouldResetInvoiceStatus },
+    ...companyId ? { companyId } : {}
   });
 }
 
@@ -42212,7 +41819,7 @@ var createCommand2 = new Command("create").description(
     }
     const link = await invoiceWebUrl(invoice);
     if (opts.json) {
-      console.log(JSON.stringify({ ...invoice, webUrl: link }, null, 2));
+      console.log(JSON.stringify({ ...withCalendarDays(invoice), webUrl: link }, null, 2));
     } else {
       const formatter = new InvoiceFormatter();
       console.log(`\u2705 **Invoice Created Successfully**
@@ -42285,7 +41892,7 @@ var createFromProposalCommand = new Command("create-from-proposal").description(
     }
     const invoiceHandle = registry3.register("i", invoice._id);
     if (opts.json) {
-      console.log(JSON.stringify(data, null, 2));
+      console.log(JSON.stringify({ ...data, invoicesCreateOneFromProposal: { ...data.invoicesCreateOneFromProposal, record: withCalendarDays(invoice) } }, null, 2));
       return;
     }
     const formatter = new InvoiceFormatter();
@@ -42298,6 +41905,33 @@ var createFromProposalCommand = new Command("create-from-proposal").description(
     );
   })
 );
+
+// src/usecases/company/isCompanySubscribed.ts
+var COMPANY_SUBSCRIPTION_QUERY = `
+  query CompanySubscription($id: MongoID!) {
+    companiesOne(filter: { _id: $id }) {
+      subscriptionInfo {
+        quota
+        status
+      }
+    }
+  }
+`;
+async function isCompanySubscribed(companyId) {
+  const id = companyId || getDefaultCompany();
+  if (!id) return false;
+  try {
+    const data = await bookipiGraphql({
+      query: COMPANY_SUBSCRIPTION_QUERY,
+      variables: { id },
+      ...companyId ? { companyId } : {}
+    });
+    const info = data?.companiesOne?.subscriptionInfo;
+    return info?.quota === null && info.status !== "terminated";
+  } catch {
+    return false;
+  }
+}
 
 // src/usecases/invoice/duplicateInvoice.ts
 var INVOICES_DUPLICATE_ONE_MUTATION = `
@@ -42345,16 +41979,21 @@ var INVOICES_DUPLICATE_ONE_MUTATION = `
   }
 `;
 async function duplicateInvoice(id, options = {}) {
-  const { creationTimezone = "UTC" } = options;
+  const { creationTimezone = "UTC", companyId } = options;
+  const subscribed = await isCompanySubscribed(companyId);
   const data = await bookipiGraphql({
+    ...companyId ? { companyId } : {},
     query: INVOICES_DUPLICATE_ONE_MUTATION,
-    // Stamp CLI provenance on the copy. The duplicate would otherwise inherit
-    // the SOURCE invoice's `sourceApp` (often a web value or empty), so a
-    // duplicate of a web-created invoice wouldn't get the paywall bypass. See
-    // RECORD_SOURCE_APP — this value must match the backend's bypass set.
+    // Stamp CLI provenance on the copy, never the SOURCE invoice's
+    // `sourceApp`: the server reads it to let the copy past the document
+    // paywall. See RECORD_SOURCE_APP.
     variables: {
       filter: { _id: id },
-      record: { creationTimezone, sourceApp: RECORD_SOURCE_APP }
+      record: {
+        creationTimezone,
+        sourceApp: RECORD_SOURCE_APP,
+        ...subscribed ? {} : { schedule: null }
+      }
     }
   });
   const record2 = data?.invoicesDuplicateOne?.record;
@@ -42399,7 +42038,7 @@ function customerQuery(source) {
 }
 async function copyInvoice(sourceId, opts = {}) {
   if (opts.toCompanyId) {
-    const source = await getInvoice(sourceId);
+    const source = await getInvoice(sourceId, opts.companyId);
     const targetType2 = opts.type ? resolveDocumentType(opts.type) : documentTypeByCode(source["type"]);
     const query = opts.customer ?? customerQuery(source);
     if (!query) throw new Error("The source invoice has no customer to copy.");
@@ -42411,7 +42050,12 @@ async function copyInvoice(sourceId, opts = {}) {
       // Copies this customer into a company that lacks them: the user asked
       // for the copy there, and it is the same person, not a new one.
       true
-    );
+    ).catch((err2) => {
+      if (err2 instanceof Error) {
+        err2.message = `In the company you're copying into (${opts.toCompanyId}): ${err2.message}`;
+      }
+      throw err2;
+    });
     const invCustomer = buildInvoiceCustomer(found.customer);
     const no = await getNextInvoiceNumber(targetType2.code, opts.toCompanyId);
     const carry = {};
@@ -42442,13 +42086,14 @@ async function copyInvoice(sourceId, opts = {}) {
   const targetType = opts.type ? resolveDocumentType(opts.type) : void 0;
   const newCustomer = opts.customer ? (await findOrCreateCustomer(opts.customer, opts.companyId ?? "")).customer : void 0;
   let record2 = await duplicateInvoice(sourceId, {
-    ...opts.timezone ? { creationTimezone: opts.timezone } : {}
+    ...opts.timezone ? { creationTimezone: opts.timezone } : {},
+    ...opts.companyId ? { companyId: opts.companyId } : {}
   });
   const updateFields = {};
   let converted = false;
   if (targetType && targetType.code !== record2["type"]) {
     updateFields["type"] = targetType.code;
-    updateFields["no"] = await getNextInvoiceNumber(targetType.code);
+    updateFields["no"] = await getNextInvoiceNumber(targetType.code, opts.companyId);
     converted = true;
   }
   if (newCustomer) {
@@ -42458,7 +42103,7 @@ async function copyInvoice(sourceId, opts = {}) {
     updateFields["recipientEmail"] = customer["email"] || null;
   }
   if (Object.keys(updateFields).length > 0) {
-    const data = await updateInvoice(String(record2["_id"]), updateFields);
+    const data = await updateInvoice(String(record2["_id"]), updateFields, { companyId: opts.companyId });
     record2 = data.invoicesUpdateOne?.record ?? record2;
   }
   return { record: record2, converted, crossCompany: false };
@@ -42503,7 +42148,7 @@ var duplicateCommand = new Command("duplicate").description(
     const handle = registry3.register("i", String(record2["_id"]));
     const link = await invoiceWebUrl(record2);
     if (opts.json) {
-      console.log(JSON.stringify({ ...record2, webUrl: link }, null, 2));
+      console.log(JSON.stringify({ ...withCalendarDays(record2), webUrl: link }, null, 2));
       return;
     }
     const docLabel = documentTypeByCode(
@@ -42863,17 +42508,15 @@ var updateCommand = new Command("update").description("Update an existing invoic
         { json: opts?.json }
       );
     }
-    const data = await updateInvoice(
-      resolvedId,
-      record2,
-      opts.resetStatus === true ? true : void 0
-    );
+    const data = await updateInvoice(resolvedId, record2, {
+      shouldResetInvoiceStatus: opts.resetStatus === true ? true : void 0
+    });
     const invoice = data.invoicesUpdateOne?.record;
     if (!invoice) {
       throw new Error("Failed to update invoice - no record returned");
     }
     if (opts.json) {
-      console.log(JSON.stringify(invoice, null, 2));
+      console.log(JSON.stringify(withCalendarDays(invoice), null, 2));
     } else {
       const formatter = new InvoiceFormatter();
       console.log(`\u2705 **Invoice Updated Successfully**
@@ -42954,6 +42597,38 @@ async function getProposalById(id) {
   return data?.proposalsOne ?? null;
 }
 
+// src/usecases/deal/getDeal.ts
+var PROJECT_PIPELINES_ONE_QUERY = `
+  query ProjectPipelinesOne($_id: MongoID!) {
+    projectPipelinesOne(filter: { _id: $_id }) {
+      _id
+      name
+      description
+      value
+      dueDate
+      status
+      boardId
+      updatedAt
+      deleted
+      ownerUserId
+      customer {
+        _id
+        companyName
+        firstName
+        lastName
+        email
+      }
+    }
+  }
+`;
+async function getDealById(id) {
+  const data = await bookipiGraphql({
+    query: PROJECT_PIPELINES_ONE_QUERY,
+    variables: { _id: id }
+  });
+  return data?.projectPipelinesOne ?? null;
+}
+
 // src/core/format/customerName.ts
 function customerName(customer, opts = {}) {
   const { preferCompany = false, fallback = "Unknown" } = opts;
@@ -42992,7 +42667,7 @@ function invoiceDeletePreviewFrom(inv) {
   return { what, warnings };
 }
 async function previewCustomerDelete(id) {
-  const c = await getCustomerById(id);
+  const c = await findCustomerById(id);
   if (!c) throw new Error(`Customer not found: ${id}`);
   return customerDeletePreviewFrom(c);
 }
@@ -43027,6 +42702,17 @@ function proposalDeletePreviewFrom(p) {
   const what = `proposal "${title}"${p["no"] ? ` (${p["no"]})` : ""}`;
   const sent = !p["isDraft"] && !UNSENT_PROPOSAL.has(status);
   const warnings = sent ? [`"${title}" was already sent to the customer (${status}), who has the email and link.`] : [];
+  return { what, warnings };
+}
+async function previewDealDelete(id) {
+  const d = await getDealById(id);
+  if (!d) throw new Error(`Deal not found: ${id}`);
+  const name = String(d["name"] ?? d["_id"]);
+  const who = customerName(d["customer"], { preferCompany: true, fallback: "" });
+  const value = Number(d["value"]) > 0 ? formatCurrency(d["value"]) : "";
+  const about = [who, value, String(d["status"] ?? "")].filter(Boolean).join(", ");
+  const what = `deal "${name}"${about ? ` (${about})` : ""}`;
+  const warnings = isWonStage(String(d["status"])) ? [`"${name}" is marked won.`] : [];
   return { what, warnings };
 }
 
@@ -43434,24 +43120,25 @@ var REPORT_INVOICES_QUERY = `
         dueDate
         payments { amount date }
         customer { _id firstName lastName companyName individualCompanyName }
-        customerReference { _id firstName lastName companyName individualCompanyName }
       }
       pageInfo { hasNextPage }
     }
   }
 `;
 var DATED_INVOICES_QUERY = `
-  query DatedInvoices($filter: SearchFilterInput!, $paginate: SearchPaginateInput) {
-    searchInvoices(docType: 1, filter: $filter, paginate: $paginate, sort: "createdAt_desc") {
+  query DatedInvoices($filter: SearchFilterInput!, $paginate: SearchPaginateInput, $docType: Int) {
+    searchInvoices(docType: $docType, filter: $filter, paginate: $paginate, sort: "createdAt_desc") {
       items {
         _id
+        no
         date
         total
+        amountDue
         status
+        computedStatus
         sent
         currency
         customer { _id firstName lastName companyName individualCompanyName email }
-        customerReference { _id firstName lastName companyName individualCompanyName email }
         items { _id name description price productCode quantity total }
       }
       pageInfo { hasNextPage }
@@ -43469,19 +43156,26 @@ var UNPAID_STATUSES = [
 var OUTSTANDING_PAGE_SIZE = 1e3;
 var OUTSTANDING_MAX_PAGES = 3;
 async function scanInvoices(status, perPage, maxPages, companyId, query = REPORT_INVOICES_QUERY, entered) {
+  return scanPages(
+    query,
+    "searchInvoices",
+    { filter: { search: null, status, ...entered ? { start: entered } : {} } },
+    perPage,
+    maxPages,
+    companyId
+  );
+}
+async function scanPages(query, root, variables, perPage, maxPages, companyId) {
   const byId = /* @__PURE__ */ new Map();
   const items = () => [...byId.values()];
   for (let page = 1; page <= maxPages; page++) {
     const data = await bookipiGraphql({
       query,
-      variables: {
-        filter: { search: null, status, ...entered ? { start: entered } : {} },
-        paginate: { fetchAll: false, page, perPage }
-      },
+      variables: { ...variables, paginate: { fetchAll: false, page, perPage } },
       ...companyId ? { companyId } : {}
     });
-    for (const inv of data?.searchInvoices?.items ?? []) byId.set(inv._id, inv);
-    if (!data?.searchInvoices?.pageInfo?.hasNextPage) {
+    for (const row of data?.[root]?.items ?? []) byId.set(row._id, row);
+    if (!data?.[root]?.pageInfo?.hasNextPage) {
       return { items: items(), truncated: false };
     }
   }
@@ -43533,23 +43227,23 @@ function enteredSince(startDay) {
   ).toISOString();
 }
 var invoicedReads = /* @__PURE__ */ new Map();
-function readInvoicedBetween(startDay, endDay, companyId) {
-  const key2 = [getToken() ?? "", companyId ?? getDefaultCompany() ?? "", startDay, endDay].join("|");
+function readInvoicedBetween(startDay, endDay, companyId, docType = 1) {
+  const key2 = [getToken() ?? "", companyId ?? getDefaultCompany() ?? "", startDay, endDay, docType].join("|");
   const inFlight = invoicedReads.get(key2);
   if (inFlight) return inFlight;
-  const read = readInvoiced(startDay, endDay, companyId).finally(() => invoicedReads.delete(key2));
+  const read = readInvoiced(startDay, endDay, companyId, docType).finally(() => invoicedReads.delete(key2));
   invoicedReads.set(key2, read);
   return read;
 }
-async function readInvoiced(startDay, endDay, companyId) {
+async function readInvoiced(startDay, endDay, companyId, docType) {
   const [{ items, truncated }, home] = await Promise.all([
-    scanInvoices(
-      ALL_STATUSES,
+    scanPages(
+      DATED_INVOICES_QUERY,
+      "searchInvoices",
+      { filter: { search: null, status: ALL_STATUSES, start: enteredSince(startDay) }, docType },
       OUTSTANDING_PAGE_SIZE,
       DATED_MAX_PAGES,
-      companyId,
-      DATED_INVOICES_QUERY,
-      enteredSince(startDay)
+      companyId
     ),
     companyCurrency(companyId)
   ]);
@@ -43596,19 +43290,39 @@ var PAID_INVOICES_QUERY = `
     }
   }
 `;
+var PAID_INVOICES_DETAIL_QUERY = `
+  query PaidInvoicesDetail($filter: SearchFilterInput!, $paginate: SearchPaginateInput) {
+    searchInvoices(docType: 1, filter: $filter, paginate: $paginate, sort: "createdAt_desc") {
+      items {
+        _id
+        no
+        currency
+        payments { amount date method }
+        customer { _id firstName lastName companyName individualCompanyName }
+      }
+      pageInfo { hasNextPage }
+    }
+  }
+`;
 var paidReads = /* @__PURE__ */ new Map();
 var PAID_STATUSES = ["paid", "partialPaid", "overdue"];
-function readPaidBetween(startDay, endDay, companyId) {
-  const key2 = [getToken() ?? "", companyId ?? getDefaultCompany() ?? "", startDay, endDay].join("|");
+function readPaidBetween(startDay, endDay, companyId, detail = false) {
+  const key2 = [getToken() ?? "", companyId ?? getDefaultCompany() ?? "", startDay, endDay, detail].join("|");
   const inFlight = paidReads.get(key2);
   if (inFlight) return inFlight;
-  const read = readPaid(startDay, endDay, companyId).finally(() => paidReads.delete(key2));
+  const read = readPaid(startDay, endDay, companyId, detail).finally(() => paidReads.delete(key2));
   paidReads.set(key2, read);
   return read;
 }
-async function readPaid(startDay, endDay, companyId) {
+async function readPaid(startDay, endDay, companyId, detail) {
   const [{ items, truncated }, home] = await Promise.all([
-    scanInvoices(PAID_STATUSES, OUTSTANDING_PAGE_SIZE, DATED_MAX_PAGES, companyId, PAID_INVOICES_QUERY),
+    scanInvoices(
+      PAID_STATUSES,
+      OUTSTANDING_PAGE_SIZE,
+      DATED_MAX_PAGES,
+      companyId,
+      detail ? PAID_INVOICES_DETAIL_QUERY : PAID_INVOICES_QUERY
+    ),
     companyCurrency(companyId)
   ]);
   const payments = [];
@@ -43619,7 +43333,14 @@ async function readPaid(startDay, endDay, companyId) {
       if (!day || day < startDay || day > endDay) continue;
       const amount = Number(p.amount) || 0;
       if (inHomeCurrency(inv, home)) {
-        payments.push({ day, amount });
+        payments.push({
+          day,
+          amount,
+          ...detail ? {
+            method: p.method ?? null,
+            invoice: { _id: inv._id, no: inv.no ?? null, customer: inv.customer ?? null }
+          } : {}
+        });
         continue;
       }
       const currency = String(inv.currency).toUpperCase();
@@ -43646,8 +43367,8 @@ var OVERDUE_INVOICES_QUERY = `
         amountDue
         dueDate
         recipientEmail
-        customer { firstName lastName companyName individualCompanyName email }
-        customerReference { firstName lastName companyName individualCompanyName email }
+        customer { _id firstName lastName companyName individualCompanyName email }
+        customerReference { _id firstName lastName companyName individualCompanyName email }
       }
       pageInfo { hasNextPage }
     }
@@ -43680,6 +43401,22 @@ var DRAFT_SKIP_REASON = "Draft: never sent to the customer, send it first";
 function customerEmailFromInvoice(invoice) {
   return invoice?.recipientEmail || invoice?.customer?.email || invoice?.customerReference?.email || null;
 }
+function outsideCustomerScope(invoice, scope) {
+  if (scope.customerId && !invoiceIsForCustomer(invoice, scope.customerId)) {
+    return "another customer's invoice";
+  }
+  if (scope.customerContains && !invoiceMatchesCustomer(invoice, scope.customerContains)) {
+    return `customer filter mismatch (${scope.customerContains})`;
+  }
+  return null;
+}
+function invoiceIsForCustomer(invoice, customerId) {
+  const wanted = sameId(customerId);
+  return [invoice?.customer?._id, invoice?.customerReference?._id].some(
+    (id) => typeof id === "string" && sameId(id) === wanted
+  );
+}
+var sameId = (id) => /^[a-f0-9]{24}$/i.test(id) ? id.toLowerCase() : id;
 function invoiceMatchesCustomer(invoice, filter) {
   const names = [invoice?.customer, invoice?.customerReference].filter(Boolean).map(
     (c) => [c.firstName, c.lastName, c.companyName, c.individualCompanyName].filter(Boolean).join(" ")
@@ -43731,7 +43468,7 @@ async function remindInvoices(options = {}) {
     invoiceId,
     minDaysOverdue = 0,
     maxDaysOverdue,
-    customer: customerFilter,
+    customers = {},
     limit = 50,
     dryRun = true,
     subject: subjectOverride,
@@ -43758,6 +43495,7 @@ async function remindInvoices(options = {}) {
       invoiceId: invoice._id,
       invoiceNo: invoice.no || "N/A",
       customerName: name,
+      customerId: invoice.customerReference?._id || invoice.customer?._id || null,
       customerEmail,
       amountDue,
       ...invoice.currency ? { currency: String(invoice.currency) } : {},
@@ -43777,9 +43515,10 @@ async function remindInvoices(options = {}) {
       plan.push(entry);
       continue;
     }
-    if (!invoiceId && customerFilter && !invoiceMatchesCustomer(invoice, customerFilter)) {
+    const outside = invoiceId ? null : outsideCustomerScope(invoice, customers);
+    if (outside) {
       entry.status = "skipped";
-      entry.skipReason = `Customer filter mismatch (${customerFilter})`;
+      entry.skipReason = outside;
       plan.push(entry);
       continue;
     }
@@ -43865,6 +43604,504 @@ async function remindInvoices(options = {}) {
   };
 }
 
+// src/commands/invoice/customerScope.ts
+async function resolveCustomerScope(opts) {
+  if (opts.customer && opts.customerContains) {
+    failWith("Use --customer or --customer-contains, not both.", { json: opts.json === true });
+  }
+  if (opts.invoice) return {};
+  if (opts.customer) return { customerId: await resolveCustomerId(opts.customer) };
+  if (opts.customerContains) return { customerContains: opts.customerContains };
+  return {};
+}
+function matchedCustomersLine(text2, entries) {
+  const reached = reachedCustomers(text2, entries);
+  if (!text2 || reached.length === 0) return null;
+  const counts = /* @__PURE__ */ new Map();
+  for (const r of reached) counts.set(r.customerName, (counts.get(r.customerName) ?? 0) + 1);
+  const labels = reached.map(
+    (r) => (counts.get(r.customerName) ?? 0) > 1 && r.customerId ? `${r.customerName} (\u2026${r.customerId.slice(-6)})` : r.customerName
+  );
+  const noun = reached.length === 1 ? "customer" : "customers";
+  return `"${text2}" will reach ${reached.length} ${noun}: ${labels.join(", ")}.`;
+}
+function reachedCustomers(text2, entries) {
+  if (!text2) return [];
+  const byKey = /* @__PURE__ */ new Map();
+  for (const e of entries) {
+    const customerName2 = e.customerName || "Unknown";
+    const customerId = e.customerId ?? null;
+    const key2 = customerId ?? `name:${customerName2}`;
+    if (!byKey.has(key2)) byKey.set(key2, { customerId, customerName: customerName2 });
+  }
+  return [...byKey.values()];
+}
+
+// src/usecases/report/getReportSummary.ts
+var REPORT_CYCLES = ["week", "month", "quarter", "year"];
+async function getReportSummary(options) {
+  const { start, end, cycle = "month" } = options;
+  if (!REPORT_CYCLES.includes(cycle)) {
+    throw new ValidationError(
+      `Unknown cycle "${cycle}" \u2014 use one of: ${REPORT_CYCLES.join(", ")}.`
+    );
+  }
+  const days3 = periodDays(start, end);
+  if (!days3) throw new ValidationError("Use YYYY-MM-DD for the start and end dates.");
+  const { startDay, endDay } = days3;
+  const [invoiced, paid] = await Promise.all([
+    readInvoicedBetween(startDay, endDay, options.companyId),
+    readPaidBetween(startDay, endDay, options.companyId)
+  ]);
+  const amount = round2(invoiced.invoices.reduce((s, inv) => s + (Number(inv.total) || 0), 0));
+  const paidAmount = round2(paid.payments.reduce((s, p) => s + p.amount, 0));
+  return {
+    overviewPaid: [{ total: { amount: paidAmount, count: paid.payments.length } }],
+    totalPaidMetrics: cycleRows(paid.payments.map((p) => [p.day, p.amount]), cycle),
+    paidOtherCurrencies: paid.otherCurrencies,
+    overviewCreated: [{ total: { amount, count: invoiced.invoices.length } }],
+    totalCreatedMetrics: cycleRows(
+      invoiced.invoices.map((inv) => [calendarDate(inv.date), Number(inv.total) || 0]),
+      cycle
+    ),
+    unsentDrafts: invoiced.drafts,
+    otherCurrencies: invoiced.otherCurrencies,
+    ...invoiced.truncated ? { invoicedPartial: true } : {},
+    ...paid.truncated ? { paidPartial: true } : {}
+  };
+}
+function cycleRows(entries, cycle) {
+  const sums = /* @__PURE__ */ new Map();
+  for (const [day, value] of entries) {
+    if (!day) continue;
+    const k = bucketOf(day, cycle);
+    sums.set(k, (sums.get(k) ?? 0) + value);
+  }
+  const field = cycle === "quarter" || cycle === "week" || cycle === "year" ? cycle : "month";
+  return [...sums.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, sum]) => ({ [field]: k, total: { amount: round2(sum) } }));
+}
+function bucketOf(day, cycle) {
+  const [y, mm, dd] = day.split("-");
+  switch (cycle) {
+    case "year":
+      return y;
+    case "quarter":
+      return `${y}-Q${Math.ceil(Number(mm) / 3)}`;
+    case "week": {
+      const date5 = Date.UTC(Number(y), Number(mm) - 1, Number(dd));
+      const dayOfYear = Math.round((date5 - Date.UTC(Number(y), 0, 1)) / 864e5);
+      const weekday = new Date(date5).getUTCDay();
+      const week = Math.floor((dayOfYear + 7 - weekday) / 7);
+      return `${y}-${mm}-${String(week).padStart(2, "0")}`;
+    }
+    default:
+      return `${y}-${mm}`;
+  }
+}
+async function getRevenueSummary(options) {
+  const cycle = options.cycle ?? "month";
+  const days3 = periodDays(options.start, options.end);
+  if (!days3) throw new ValidationError("Use YYYY-MM-DD for the start and end dates.");
+  const { startDay, endDay } = days3;
+  if (startDay > endDay) {
+    throw new ValidationError(
+      `The start date (${startDay}) is after the end date (${endDay}).`
+    );
+  }
+  const [data, outstanding, dated] = await Promise.all([
+    getReportSummary({ ...options, cycle }),
+    readOutstandingInvoices(options.companyId),
+    readInvoicedBetween(startDay, endDay, options.companyId)
+  ]);
+  const sum = (rows) => round2(
+    (Array.isArray(rows) ? rows : []).reduce(
+      (s, r) => s + (r?.total?.amount || 0),
+      0
+    )
+  );
+  const key2 = (r) => r.quarter ?? r.week ?? r.month ?? r.year ?? "unknown";
+  const buckets = /* @__PURE__ */ new Map();
+  const bucket = (period) => {
+    let b = buckets.get(period);
+    if (!b) buckets.set(period, b = { period, invoiced: 0, paid: 0 });
+    return b;
+  };
+  let invoicedAmount = 0;
+  for (const inv of dated.invoices) {
+    const amount = Number(inv.total) || 0;
+    invoicedAmount += amount;
+    bucket(bucketOf(calendarDate(inv.date), cycle)).invoiced += amount;
+  }
+  for (const r of data?.totalPaidMetrics ?? []) bucket(key2(r)).paid = r?.total?.amount || 0;
+  return {
+    period: { start: options.start, end: options.end, cycle },
+    invoiced: {
+      count: dated.invoices.length,
+      amount: round2(invoicedAmount),
+      ...dated.truncated ? { partial: true } : {}
+    },
+    unsentDrafts: dated.drafts,
+    ...dated.otherCurrencies.length ? { invoicedOtherCurrencies: dated.otherCurrencies } : {},
+    paid: { amount: sum(data?.overviewPaid), ...data?.paidPartial ? { partial: true } : {} },
+    ...data?.paidOtherCurrencies?.length ? { paidOtherCurrencies: data.paidOtherCurrencies } : {},
+    buckets: [...buckets.values()].map((b) => ({ ...b, invoiced: round2(b.invoiced) })).sort((a, b) => a.period.localeCompare(b.period)),
+    owedNow: {
+      unpaid: { count: outstanding.owed.length, amount: balanceOf(outstanding.owed) },
+      overdue: { count: outstanding.overdue.length, amount: balanceOf(outstanding.overdue) },
+      ...outstanding.otherCurrencies.length ? { otherCurrencies: outstanding.otherCurrencies } : {},
+      ...outstanding.truncated ? { partial: true } : {}
+    }
+  };
+}
+
+// src/usecases/report/invoicedRank.ts
+async function rankInvoiced(options, rowsOf, amountOf, totalOf = invoicedTotal, countOf = (invoices) => invoices.length) {
+  const days3 = periodDays(options.start, options.end);
+  if (!days3) throw new ValidationError("Use YYYY-MM-DD for the start and end dates.");
+  const { startDay, endDay } = days3;
+  const read = await readInvoicedBetween(startDay, endDay, options.companyId, options.docType);
+  const { otherCurrencies, truncated } = read;
+  const invoices = options.where ? read.invoices.filter(options.where) : read.invoices;
+  const direction = options.ascending ? -1 : 1;
+  const rows = [...rowsOf(invoices)].sort((a, b) => direction * (amountOf(b) - amountOf(a)));
+  return {
+    totalDocs: { count: countOf(invoices), amount: round2(totalOf(invoices)) },
+    ...rankPage(rows, options),
+    ...otherCurrencies.length ? { otherCurrencies: otherCurrencies.map((c) => c.currency) } : {},
+    ...truncated ? { partial: true } : {}
+  };
+}
+function rankPage(rows, options) {
+  const page = Math.max(1, options.page ?? 1);
+  const perPage = Math.max(1, options.perPage ?? 10);
+  const pageCount = Math.max(1, Math.ceil(rows.length / perPage));
+  return {
+    pageInfo: {
+      currentPage: page,
+      perPage,
+      pageCount,
+      itemCount: rows.length,
+      hasNextPage: page < pageCount,
+      hasPreviousPage: page > 1
+    },
+    items: rows.slice((page - 1) * perPage, page * perPage)
+  };
+}
+var invoiceAmount = (inv) => Number(inv.total) || 0;
+var invoicedTotal = (invoices) => invoices.reduce((s, inv) => s + invoiceAmount(inv), 0);
+function tally(map2, key2, init, add) {
+  let v = map2.get(key2);
+  if (!v) map2.set(key2, v = init());
+  add(v);
+}
+
+// src/usecases/report/getCustomersRank.ts
+async function getCustomersRank(options) {
+  const rank = await rankInvoiced(
+    options,
+    (invoices) => {
+      const byCustomer = /* @__PURE__ */ new Map();
+      for (const inv of invoices) {
+        const customer = inv.customer ?? inv.customerReference ?? {};
+        const key2 = String(customer["_id"] ?? customerName(customer, { fallback: "" }));
+        const amount = invoiceAmount(inv);
+        tally(byCustomer, key2, () => ({ customer, total: { count: 0, amount: 0 } }), (row) => {
+          row.total.count++;
+          row.total.amount = round2(row.total.amount + amount);
+        });
+      }
+      return [...byCustomer.values()];
+    },
+    (row) => row.total.amount
+  );
+  return { GetInvoiceCustomersRank: rank };
+}
+
+// src/usecases/report/getItemsRank.ts
+var lineTotal = (line2) => Number(line2?.total ?? (Number(line2?.price) || 0) * (Number(line2?.quantity) || 0)) || 0;
+async function getItemsRank(options) {
+  const rank = await rankInvoiced(
+    options,
+    (invoices) => {
+      const byItem = /* @__PURE__ */ new Map();
+      for (const inv of invoices) {
+        for (const line2 of inv.items ?? []) {
+          const name = String(line2?.name ?? "").trim();
+          if (!name) continue;
+          const key2 = line2._id ? `id:${line2._id}` : `name:${name.toLowerCase()}`;
+          tally(
+            byItem,
+            key2,
+            () => ({
+              item: {
+                _id: line2._id ?? null,
+                name,
+                description: line2.description ?? null,
+                price: line2.price ?? null,
+                productCode: line2.productCode ?? null
+              },
+              total: { count: 0, amount: 0 }
+            }),
+            (row) => {
+              row.total.count += Number(line2.quantity) || 0;
+              row.total.amount = round2(row.total.amount + lineTotal(line2));
+            }
+          );
+        }
+      }
+      return [...byItem.values()];
+    },
+    (row) => row.total.amount,
+    (invoices) => invoices.reduce(
+      (s, inv) => s + (inv.items ?? []).reduce((t, l) => t + lineTotal(l), 0),
+      0
+    ),
+    // Line items, as the items report says.
+    (invoices) => invoices.reduce((n, inv) => n + (inv.items?.length ?? 0), 0)
+  );
+  return { GetInvoiceItemsRank: rank };
+}
+
+// src/usecases/report/overdue.ts
+function groupOverdueByCustomer(overdueInvoices, now2 = /* @__PURE__ */ new Date()) {
+  const byCustomer = {};
+  for (const inv of overdueInvoices || []) {
+    const c = inv.customerReference || inv.customer;
+    const id = inv.customerReference?._id || inv.customer?._id || "unknown";
+    const amount = inv.amountDue || inv.total || 0;
+    const days3 = daysOverdue(inv.dueDate, now2);
+    let row = byCustomer[id];
+    if (!row) {
+      const named = customerName(c, { preferCompany: true, fallback: "" });
+      row = {
+        id,
+        name: named || "Unknown",
+        count: 0,
+        total: 0,
+        maxDays: 0,
+        identified: id !== "unknown" && named !== ""
+      };
+      byCustomer[id] = row;
+    }
+    row.count++;
+    row.total += amount;
+    row.maxDays = Math.max(row.maxDays, days3);
+  }
+  return byCustomer;
+}
+
+// src/usecases/report/getSuggestions.ts
+var REMINDER_FROM_DAYS = 7;
+var QUICK_WIN_TO_DAYS = REMINDER_FROM_DAYS - 1;
+var REMINDER_TO_DAYS = 89;
+var SUGGESTIONS_PARTIAL_NOTE = "This account has more unpaid invoices than one read covers; only the most recently created were read, so the oldest overdue invoices may be missing from these suggestions.";
+var plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+function shellQuote(value) {
+  return `'${value.replace(/'/g, `'\\''`)}'`;
+}
+function suggestOverdueActions(overdueInvoices) {
+  const actions = [];
+  if (!overdueInvoices || overdueInvoices.length === 0) return actions;
+  const byCustomer = groupOverdueByCustomer(overdueInvoices);
+  const customers = Object.values(byCustomer).filter((c) => c.identified).sort((a, b) => b.total - a.total);
+  const severe = overdueInvoices.filter((inv) => daysOverdue(inv.dueDate) >= 90);
+  if (severe.length > 0) {
+    const severeTotal = severe.reduce((s, inv) => s + (inv.amountDue || inv.total || 0), 0);
+    actions.push({
+      priority: 1,
+      emoji: "\u{1F6A8}",
+      title: `Escalate ${plural(severe.length, "severely overdue invoice")}`,
+      why: `${formatCurrency(severeTotal)} has been outstanding for 90+ days \u2014 these are at risk of becoming uncollectable.`,
+      impact: `Recovering even half would add ${formatCurrency(severeTotal * 0.5)} to your cash flow.`,
+      // A dry run lists exactly these: Bookipi's own overdue list also
+      // returns drafts the customer was never sent.
+      command: `bookipi invoice remind --min-days 90 --limit ${severe.length}`,
+      userPrompt: "Show me the invoices that are 90+ days overdue"
+    });
+  }
+  const moderate = overdueInvoices.filter((inv) => {
+    const days3 = daysOverdue(inv.dueDate);
+    return days3 >= REMINDER_FROM_DAYS && days3 <= REMINDER_TO_DAYS;
+  });
+  if (moderate.length >= 1) {
+    const modTotal = moderate.reduce((s, inv) => s + (inv.amountDue || inv.total || 0), 0);
+    const customerCount = Object.keys(groupOverdueByCustomer(moderate)).length;
+    const days3 = moderate.map((inv) => daysOverdue(inv.dueDate));
+    const oldest = Math.max(...days3);
+    const newest = Math.min(...days3);
+    const span = newest === oldest ? `${oldest}` : `${newest} to ${oldest}`;
+    actions.push({
+      priority: 2,
+      emoji: "\u{1F4E7}",
+      title: `Send reminders for ${plural(moderate.length, "overdue invoice")} from ${plural(customerCount, "customer")}`,
+      why: `${formatCurrency(modTotal)} is ${span} days past due \u2014 a friendly nudge can recover a lot of this.`,
+      impact: `Reminder emails typically recover 30-50% of overdue amounts.`,
+      command: `bookipi invoice remind --min-days ${REMINDER_FROM_DAYS} --max-days ${REMINDER_TO_DAYS}`,
+      userPrompt: `Send reminders to everyone who's ${REMINDER_FROM_DAYS} to ${REMINDER_TO_DAYS} days overdue`
+    });
+  }
+  if (customers.length > 0 && customers[0].total > 0) {
+    const top = customers[0];
+    if (top.count >= 2) {
+      actions.push({
+        priority: 3,
+        emoji: "\u{1F4DE}",
+        title: `Follow up with ${top.name} (${top.count} overdue invoices)`,
+        why: `They owe ${formatCurrency(top.total)}, with the oldest ${top.maxDays} days past due. These invoices are also covered by the other overdue suggestions (quick win, reminders or escalation): follow up personally or send those, not both.`,
+        impact: `This is your single biggest outstanding balance.`,
+        command: `bookipi invoice remind --customer ${shellQuote(top.id)}`,
+        userPrompt: `Show me all overdue invoices for ${top.name}`
+      });
+    }
+  }
+  return actions;
+}
+function suggestCollectionActions(totalCreated, totalPaid, unpaidAmount) {
+  const actions = [];
+  if (totalCreated > 0) {
+    const collectionRate = totalPaid / totalCreated;
+    if (collectionRate < 0.5) {
+      actions.push({
+        priority: 2,
+        emoji: "\u{1F4B8}",
+        title: "Improve your collection rate",
+        why: `Only ${(collectionRate * 100).toFixed(0)}% of what you invoiced in this period has been collected. ${formatCurrency(unpaidAmount)} is still outstanding across all your invoices.`,
+        impact: "Consider shorter payment terms, upfront deposits, or automated reminders.",
+        command: `bookipi report insights`,
+        userPrompt: "Analyze my collection rate and suggest improvements"
+      });
+    }
+  }
+  return actions;
+}
+function suggestCustomerActions(customers, totalRevenue) {
+  const actions = [];
+  if (!customers || customers.length === 0 || totalRevenue === 0) return actions;
+  const singleInvoice = customers.filter((c) => (c.total?.count || 0) === 1);
+  if (singleInvoice.length >= 3) {
+    const singleTotal = singleInvoice.reduce(
+      (s, c) => s + (c.total?.amount || 0),
+      0
+    );
+    actions.push({
+      priority: 5,
+      emoji: "\u{1F331}",
+      title: `Re-engage ${singleInvoice.length} one-time customers`,
+      why: `These customers generated ${formatCurrency(singleTotal)} but haven't been invoiced again.`,
+      impact: "A follow-up email or new quote could turn them into repeat clients.",
+      command: `bookipi customer list`,
+      userPrompt: "Show me customers I've only invoiced once"
+    });
+  }
+  const topCustomer = customers[0];
+  if (topCustomer && customers.length >= 3) {
+    const topShare = (topCustomer.total?.amount || 0) / totalRevenue;
+    if (topShare > 0.4) {
+      const name = customerName(topCustomer.customer, { preferCompany: true });
+      actions.push({
+        priority: 6,
+        emoji: "\u2696\uFE0F",
+        title: "Diversify your client base",
+        why: `${name} accounts for ${(topShare * 100).toFixed(0)}% of your revenue. That's a lot of eggs in one basket.`,
+        impact: "If this customer leaves, it would significantly impact your business.",
+        command: `bookipi report customers`,
+        userPrompt: "Show me my customer breakdown"
+      });
+    }
+  }
+  return actions;
+}
+function suggestItemActions(items, totalRevenue) {
+  const actions = [];
+  if (!items || items.length < 2 || totalRevenue === 0) return actions;
+  const topItem = items[0];
+  const avgRevenuePerInvoice = topItem ? (topItem.total?.amount || 0) / Math.max(1, topItem.total?.count || 1) : 0;
+  for (const item of items) {
+    const price = item.item?.price || 0;
+    const count = item.total?.count || 0;
+    const name = item.item?.name || "Unnamed";
+    if (count >= 5 && price > 0 && price < avgRevenuePerInvoice * 0.3) {
+      actions.push({
+        priority: 7,
+        emoji: "\u{1F4A1}",
+        title: `Consider raising the price of "${name}"`,
+        why: `It's been invoiced ${count} times at ${formatCurrency(price)} each. High demand at a low price often means room to charge more.`,
+        impact: `Even a 10% increase would add ${formatCurrency(price * 0.1 * count)} over the same volume.`,
+        command: `bookipi report items`,
+        userPrompt: `Show me the pricing breakdown for my items`
+      });
+      break;
+    }
+  }
+  return actions;
+}
+function suggestQuickWins(overdueInvoices) {
+  const actions = [];
+  const justOverdue = (overdueInvoices || []).filter((inv) => {
+    const days3 = daysOverdue(inv.dueDate);
+    return days3 >= 1 && days3 <= QUICK_WIN_TO_DAYS;
+  });
+  if (justOverdue.length > 0) {
+    const justOverdueTotal = justOverdue.reduce(
+      (s, inv) => s + (inv.amountDue || inv.total || 0),
+      0
+    );
+    if (justOverdueTotal > 0) {
+      actions.push({
+        priority: 4,
+        emoji: "\u23F0",
+        title: `Quick win: ${plural(justOverdue.length, "invoice")} just became overdue`,
+        why: `${formatCurrency(justOverdueTotal)} became overdue in the last ${QUICK_WIN_TO_DAYS} days \u2014 these are the easiest to recover.`,
+        impact: "A quick reminder while it's fresh has the highest success rate.",
+        command: `bookipi invoice remind --min-days 1 --max-days ${QUICK_WIN_TO_DAYS}`,
+        userPrompt: "Send a gentle reminder for invoices that just became overdue"
+      });
+    }
+  }
+  actions.push({
+    priority: 8,
+    emoji: "\u{1F4CA}",
+    title: "Generate a visual dashboard",
+    why: "Get a bird's-eye view of your business with interactive charts and filters.",
+    impact: "Great for sharing with your team or reviewing in a meeting.",
+    command: `bookipi report dashboard`,
+    userPrompt: "Generate my business dashboard"
+  });
+  return actions;
+}
+async function getSuggestions(opts) {
+  const [summaryData, customersData, itemsData, outstanding] = await Promise.all([
+    getReportSummary({ start: opts.start, end: opts.end, cycle: "month" }),
+    getCustomersRank({ start: opts.start, end: opts.end, page: 1, perPage: 20 }),
+    getItemsRank({ start: opts.start, end: opts.end, page: 1, perPage: 20 }),
+    // What is owed, as of now, by balance — the same reading the digest uses,
+    // so the two cannot disagree. This used to be the 100 newest invoices in
+    // the "overdue" status, which undercounted any larger ledger.
+    readOutstandingInvoices()
+  ]);
+  const totalCreated = (summaryData?.overviewCreated || []).reduce((s, y) => s + (y.total?.amount || 0), 0);
+  const totalPaid = (summaryData?.overviewPaid || []).reduce((s, y) => s + (y.total?.amount || 0), 0);
+  const unpaidAmount = balanceOf(outstanding.owed);
+  const customerItems = customersData?.GetInvoiceCustomersRank?.items || [];
+  const totalCustomerRevenue = customersData?.GetInvoiceCustomersRank?.totalDocs?.amount || 0;
+  const itemItems = itemsData?.GetInvoiceItemsRank?.items || [];
+  const totalItemRevenue = itemsData?.GetInvoiceItemsRank?.totalDocs?.amount || 0;
+  const overdueInvoices = outstanding.overdue;
+  const allActions = [
+    ...suggestOverdueActions(overdueInvoices),
+    ...suggestCollectionActions(totalCreated, totalPaid, unpaidAmount),
+    ...suggestCustomerActions(customerItems, totalCustomerRevenue),
+    ...suggestItemActions(itemItems, totalItemRevenue),
+    ...suggestQuickWins(overdueInvoices)
+  ];
+  allActions.sort((a, b) => a.priority - b.priority);
+  return {
+    totalSuggestions: allActions.length,
+    suggestions: allActions,
+    ...outstanding.truncated ? { partial: true } : {}
+  };
+}
+
 // src/commands/invoice/remind.ts
 function statusIcon(entry) {
   switch (entry.status) {
@@ -43893,8 +44130,11 @@ var remindCommand = new Command("remind").description(
   "--max-days <n>",
   "Skip invoices more than N days past due (useful to avoid spamming ancient accounts)"
 ).option(
-  "-c, --customer <name>",
-  "Only remind invoices whose customer name or email contains this substring"
+  "-c, --customer <customer>",
+  "Only remind ONE customer: exact name, @handle or id (stops with the near matches if the name isn't exact)"
+).option(
+  "--customer-contains <text>",
+  "Only remind every customer whose name, company or email contains this text"
 ).option(
   "-i, --invoice <id>",
   "Remind ONE specific invoice by ID or handle (@i1) \u2014 works even if it isn't overdue yet; ignores the day/customer filters. A draft that was never sent is skipped"
@@ -43931,7 +44171,7 @@ var remindCommand = new Command("remind").description(
       ...invoiceId && { invoiceId },
       minDaysOverdue,
       ...maxDaysOverdue !== void 0 && { maxDaysOverdue },
-      ...opts.customer && { customer: opts.customer },
+      customers: await resolveCustomerScope(opts),
       limit,
       dryRun,
       ...opts.subject && { subject: opts.subject },
@@ -43941,7 +44181,13 @@ var remindCommand = new Command("remind").description(
     const skipped = result.plan.filter((e) => e.status === "skipped");
     if (opts.json) {
       const { plan: _all, ...rest } = result;
-      const output2 = { ...rest, plan: eligible, skippedBecause: countSkipReasons(skipped) };
+      const reached = reachedCustomers(opts.customerContains, eligible);
+      const output2 = {
+        ...rest,
+        plan: eligible,
+        skippedBecause: countSkipReasons(skipped),
+        ...opts.customerContains ? { reachedCustomers: reached } : {}
+      };
       console.log(JSON.stringify(output2, null, 2));
       if (result.failed > 0) process.exit(1);
       return;
@@ -43958,6 +44204,8 @@ var remindCommand = new Command("remind").description(
       `Scanned ${result.totalCandidates} invoice(s) past their due date; ${eligible.length} eligible for a reminder.`
     );
     if (result.partial) console.log(`\u26A0\uFE0F ${OVERDUE_PARTIAL_NOTE}`);
+    const caught = matchedCustomersLine(opts.customerContains, eligible);
+    if (caught) console.log(`\u{1F465} ${caught}`);
     console.log("");
     if (eligible.length > 0) {
       console.log("## Reminders");
@@ -43965,8 +44213,8 @@ var remindCommand = new Command("remind").description(
       for (const entry of eligible) {
         const handle = registry3.register("i", entry.invoiceId);
         const icon = statusIcon(entry);
-        const line = `${icon} ${entry.invoiceNo} [${handle}] \u2014 ${entry.customerName} <${entry.customerEmail}> \u2014 ${formatCurrency(entry.amountDue, entry.currency)} (${entry.daysOverdue}d overdue, due ${formatCalendarDate(entry.dueDate)})`;
-        console.log(line);
+        const line2 = `${icon} ${entry.invoiceNo} [${handle}] \u2014 ${entry.customerName} <${entry.customerEmail}> \u2014 ${formatCurrency(entry.amountDue, entry.currency)} (${dueTiming(entry.daysOverdue, entry.dueDate ? formatCalendarDate(entry.dueDate) : null)})`;
+        console.log(line2);
         if (entry.status === "failed" && entry.error) {
           console.log(`     \u21B3 error: ${entry.error}`);
         }
@@ -44003,7 +44251,7 @@ var remindCommand = new Command("remind").description(
       console.log("\u{1F4A1} **Next actions:**");
       if (eligible.length > 0) {
         console.log(
-          `- Send for real: \`bookipi invoice remind --send${opts.minDays !== "0" ? ` --min-days ${opts.minDays}` : ""}${opts.customer ? ` --customer "${opts.customer}"` : ""}\``
+          `- Send for real: \`bookipi invoice remind --send${opts.minDays !== "0" ? ` --min-days ${opts.minDays}` : ""}${opts.customer ? ` --customer ${shellQuote(opts.customer)}` : ""}${opts.customerContains ? ` --customer-contains ${shellQuote(opts.customerContains)}` : ""}\``
         );
       }
       console.log(
@@ -44114,7 +44362,7 @@ async function runCollections(options = {}, deps = {}) {
   const {
     send = false,
     stage,
-    customer: customerFilter,
+    customers = {},
     limit = 50,
     exclude = [],
     cooldownDays = 7
@@ -44135,6 +44383,7 @@ async function runCollections(options = {}, deps = {}) {
       customerName: customerName(inv.customer || inv.customerReference, {
         fallback: ""
       }),
+      customerId: inv.customerReference?._id || inv.customer?._id || null,
       customerEmail: customerEmailFromInvoice(inv) ?? "",
       amountDue,
       ...inv.currency ? { currency: String(inv.currency) } : {},
@@ -44148,9 +44397,9 @@ async function runCollections(options = {}, deps = {}) {
     void 0,
     await getCompanyDateFormat()
   );
-  const customerMatch = customerFilter ? new Set(
-    chaseable.filter((inv) => invoiceMatchesCustomer(inv, customerFilter)).map((inv) => inv._id)
-  ) : null;
+  const outsideScope = new Map(
+    chaseable.map((inv) => [inv._id, outsideCustomerScope(inv, customers)])
+  );
   const outcomes = [];
   let acted = 0;
   for (const draft of plan.drafts) {
@@ -44161,9 +44410,10 @@ async function runCollections(options = {}, deps = {}) {
       outcomes.push(base);
       continue;
     }
-    if (customerMatch && !customerMatch.has(draft.invoiceId)) {
+    const outside = outsideScope.get(draft.invoiceId);
+    if (outside) {
       base.status = "skipped";
-      base.skipReason = `customer filter mismatch (${customerFilter})`;
+      base.skipReason = outside;
       outcomes.push(base);
       continue;
     }
@@ -44269,8 +44519,11 @@ var collectionsCommand = new Command("collections").description(
   "--stage <stage>",
   "Only act on one stage: gentle | firm | final"
 ).option(
-  "-c, --customer <name>",
-  "Only chase invoices whose customer name or email contains this substring"
+  "-c, --customer <customer>",
+  "Only chase ONE customer: exact name, @handle or id (stops with the near matches if the name isn't exact)"
+).option(
+  "--customer-contains <text>",
+  "Only chase every customer whose name, company or email contains this text"
 ).option("-l, --limit <n>", "Max reminders to act on this run", "50").option(
   "--exclude <numbers>",
   "Comma-separated invoice numbers to skip (the approve/edit/skip 'skip' case)"
@@ -44301,7 +44554,7 @@ var collectionsCommand = new Command("collections").description(
     const result = await runCollections({
       send: !!opts.send,
       ...stage && { stage },
-      ...opts.customer && { customer: opts.customer },
+      customers: await resolveCustomerScope(opts),
       limit,
       exclude,
       cooldownDays
@@ -44315,7 +44568,13 @@ var collectionsCommand = new Command("collections").description(
     const skippedCount = skipped.length + result.planSkipped.length;
     if (opts.json) {
       const { outcomes: _all, planSkipped: _kept, ...rest } = result;
-      const output2 = { ...rest, outcomes: active, skippedBecause: reasons };
+      const reached = reachedCustomers(opts.customerContains, active);
+      const output2 = {
+        ...rest,
+        outcomes: active,
+        skippedBecause: reasons,
+        ...opts.customerContains ? { reachedCustomers: reached } : {}
+      };
       console.log(JSON.stringify(output2, null, 2));
       if (result.failed > 0) process.exit(1);
       return;
@@ -44333,6 +44592,8 @@ var collectionsCommand = new Command("collections").description(
       `Scanned ${result.totalOverdue} invoice(s) past their due date \u2192 ${active.length} in the ladder (\u{1F331} ${result.byStage.gentle} gentle \xB7 \u{1F4E8} ${result.byStage.firm} firm \xB7 \u26A0\uFE0F ${result.byStage.final} final).`
     );
     if (result.partial) console.log(`\u26A0\uFE0F ${OVERDUE_PARTIAL_NOTE}`);
+    const caught = matchedCustomersLine(opts.customerContains, active);
+    if (caught) console.log(`\u{1F465} ${caught}`);
     console.log("");
     for (const s of STAGE_ORDER) {
       const inStage = active.filter((o) => o.stage === s);
@@ -44731,7 +44992,7 @@ var recurringStopCommand = new Command("stop").description(
 var recurringCommand = new Command("recurring").description("Repeating invoices \u2014 list, stop, or see what one produced").addCommand(recurringListCommand).addCommand(recurringStopCommand).addCommand(recurringHistoryCommand);
 
 // src/commands/invoice/index.ts
-var invoiceCommand = new Command("invoice").description("Manage invoices").addCommand(listCommand).addCommand(getCommand).addCommand(previewCommand).addCommand(createCommand2).addCommand(createFromProposalCommand).addCommand(duplicateCommand).addCommand(updateCommand).addCommand(deleteCommand).addCommand(sendCommand).addCommand(sendReceiptCommand).addCommand(markPaidCommand).addCommand(voidCommand).addCommand(remindCommand).addCommand(collectionsCommand).addCommand(attachPhotoCommand).addCommand(recurringCommand);
+var invoiceCommand = new Command("invoice").description("Manage invoices").addCommand(listCommand).addCommand(countCommand).addCommand(getCommand).addCommand(previewCommand).addCommand(createCommand2).addCommand(createFromProposalCommand).addCommand(duplicateCommand).addCommand(updateCommand).addCommand(deleteCommand).addCommand(sendCommand).addCommand(sendReceiptCommand).addCommand(markPaidCommand).addCommand(voidCommand).addCommand(remindCommand).addCommand(collectionsCommand).addCommand(attachPhotoCommand).addCommand(recurringCommand);
 
 // src/core/formatters/CustomerFormatter.ts
 var CustomerFormatter = class extends BaseFormatter {
@@ -44868,6 +45129,7 @@ var listCommand2 = new Command("list").description("List customers").option("--s
     const formatter = new CustomerFormatter();
     const output2 = formatter.format(data, opts);
     console.log(output2);
+    noteDeepPaging(page, Boolean(opts.search), "--search");
   })
 );
 
@@ -44975,7 +45237,7 @@ function customerKindFields(input2) {
 }
 
 // src/commands/customer/create.ts
-var createCommand3 = new Command("create").description("Create a new customer").option("--first-name <name>", "Customer first name").option("--last-name <name>", "Customer last name").option("--type <type>", "person (listed under People) or company (under Companies); without it, a name with no --company-name is a person").option("--company-name <name>", "The company's own name; makes the customer a company").option("--works-at <company>", "The company a person works at; makes the customer a person").option("--email <email>", "Email address").option("--phone <phone>", "Phone number").option("--mobile <mobile>", "Mobile number").option("--job-title <title>", "Job title").option("--notes <text>", "Notes about the customer").option("--business-number <number>", "Business/tax number").option(
+var createCommand3 = new Command("create").description("Create a new customer").option("--first-name <name>", "Customer first name").option("--last-name <name>", "Customer last name").option("--type <type>", "person (listed under People) or company (under Companies); without it, a name with no --company-name is a person").option("--company-name <name>", "The company's own name; makes the customer a company").option("--works-at <company>", "The company a person works at; makes the customer a person").option("--email <email>", "Email address").option("--phone <phone>", "Phone number").option("--mobile <mobile>", "Mobile number").option("--job-title <title>", "Job title").option("--notes <text>", "Notes about the customer").option("--business-number <number>", "Business/tax number").option("--parent-customer <id>", "ID of the parent company to link this contact to").option("--timezone <tz>", "IANA timezone, e.g. America/New_York").option(
   "-d, --data <json>",
   "Additional fields as JSON (merged with other options)"
 ).option("--json", "Output raw JSON instead of formatted").action(
@@ -44998,6 +45260,8 @@ var createCommand3 = new Command("create").description("Create a new customer").
     if (opts.jobTitle) record2.jobTitle = opts.jobTitle;
     if (opts.notes) record2.notes = opts.notes;
     if (opts.businessNumber) record2.businessNumber = opts.businessNumber;
+    if (opts.parentCustomer) record2.parentCustomerId = opts.parentCustomer;
+    if (opts.timezone) record2.timezone = opts.timezone;
     if (!record2.firstName && !record2.lastName && !record2.companyName) {
       failWith("At least one of --first-name, --last-name, or --company-name is required.", { json: opts?.json });
     }
@@ -45350,7 +45614,7 @@ var emailsCommand = new Command("emails").description(
   withErrors(async (customer, opts) => {
     const { page, perPage } = parsePaging(opts);
     const customerId = await resolveCustomerId(customer);
-    const owned = await getCustomerById(customerId);
+    const owned = await findCustomerById(customerId);
     if (!owned) {
       failWith(
         `Customer ${customer} isn't in your active company. If it belongs to another company, switch with 'bookipi company set <name>' first.`,
@@ -45438,7 +45702,7 @@ var paymentsCommand = new Command("payments").description(
     ]);
     const name = customer ? customerName(customer, { preferCompany: true }) : id;
     const limit = opts.limit ? parseInt(opts.limit, 10) : void 0;
-    const shown = limit && limit > 0 ? ledger.rows.slice(0, limit) : ledger.rows;
+    const shown3 = limit && limit > 0 ? ledger.rows.slice(0, limit) : ledger.rows;
     if (opts.json) {
       console.log(JSON.stringify({ customer: name, ...ledger }, null, 2));
       return;
@@ -45457,15 +45721,15 @@ var paymentsCommand = new Command("payments").description(
     );
     console.log("| Date | Invoice | Amount | Method |");
     console.log("|---|---|---|---|");
-    for (const r of shown) {
+    for (const r of shown3) {
       console.log(
         `| ${formatLocalDate(r.date)} | ${r.invoiceNo} | ${formatCurrency(r.amount)} | ${methodLabel(r)} |`
       );
     }
-    if (limit && ledger.rows.length > shown.length) {
+    if (limit && ledger.rows.length > shown3.length) {
       console.log(
         `
-_Showing ${shown.length} of ${ledger.rows.length} payments \u2014 drop \`--limit\` to see all._`
+_Showing ${shown3.length} of ${ledger.rows.length} payments \u2014 drop \`--limit\` to see all._`
       );
     }
     if (ledger.truncated) {
@@ -45573,7 +45837,11 @@ Page ${meta3.currentPage} of ${meta3.pageCount} (${meta3.itemCount} total)
 };
 
 // src/commands/item/list.ts
-var listCommand3 = new Command("list").description("List items/products").option("--search <query>", "Search items by name or product code").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "50").option("--sort <field>", "Sort order", "createdAt_asc").option("--json", "Output raw JSON instead of formatted").action(
+var listCommand3 = new Command("list").description("List items/products").option("--search <query>", "Search items by name or product code").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "50").option(
+  "--sort <order>",
+  `Order: ${ITEM_SORT_NAMES.join(", ").replace(/_/g, "-")}`,
+  "oldest"
+).option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const { page, perPage } = parsePaging(opts);
     const data = await listItems({
@@ -45585,6 +45853,7 @@ var listCommand3 = new Command("list").description("List items/products").option
     const formatter = new ItemFormatter();
     const output2 = formatter.format(data, opts);
     console.log(output2);
+    noteDeepPaging(page, Boolean(opts.search), "--search");
   })
 );
 
@@ -45664,7 +45933,7 @@ var createCommand4 = new Command("create").description("Create a new item/produc
     if (opts.photo) {
       process.stderr.write(`  \u2022 Uploading ${opts.photo}...
 `);
-      const { uploadItemImage: uploadItemImage2 } = await import("./chunks/uploadItemImage-I6FVG54C.js");
+      const { uploadItemImage: uploadItemImage2 } = await import("./chunks/uploadItemImage-QRQXE7NG.js");
       const { filename } = await uploadItemImage2(opts.photo);
       record2.photos = [{ filename }];
     }
@@ -45729,7 +45998,7 @@ var setPhotoCommand = new Command("set-photo").description(
   withErrors(async (id, opts) => {
     const registry3 = HandleRegistry.getInstance();
     const itemId = registry3.resolve(id);
-    const item = await getItemById(itemId);
+    const item = await findItemById(itemId);
     if (!item) {
       throw new Error(`Item not found: ${id}`);
     }
@@ -47045,119 +47314,199 @@ var sendCommand2 = new Command("send").description(
 // src/commands/paylink/index.ts
 var paylinkCommand = new Command("paylink").description("Create and manage BPay payment links").addCommand(createCommand6).addCommand(listCommand5).addCommand(getCommand3).addCommand(statusCommand).addCommand(sendCommand2);
 
-// src/usecases/report/getReportSummary.ts
-var REPORT_CYCLES = ["week", "month", "quarter", "year"];
-async function getReportSummary(options) {
-  const { start, end, cycle = "month" } = options;
-  if (!REPORT_CYCLES.includes(cycle)) {
-    throw new ValidationError(
-      `Unknown cycle "${cycle}" \u2014 use one of: ${REPORT_CYCLES.join(", ")}.`
-    );
-  }
-  const days3 = periodDays(start, end);
-  if (!days3) throw new ValidationError("Use YYYY-MM-DD for the start and end dates.");
-  const { startDay, endDay } = days3;
-  const [invoiced, paid] = await Promise.all([
-    readInvoicedBetween(startDay, endDay, options.companyId),
-    readPaidBetween(startDay, endDay, options.companyId)
-  ]);
-  const amount = round2(invoiced.invoices.reduce((s, inv) => s + (Number(inv.total) || 0), 0));
-  const paidAmount = round2(paid.payments.reduce((s, p) => s + p.amount, 0));
-  return {
-    overviewPaid: [{ total: { amount: paidAmount, count: paid.payments.length } }],
-    totalPaidMetrics: cycleRows(paid.payments.map((p) => [p.day, p.amount]), cycle),
-    paidOtherCurrencies: paid.otherCurrencies,
-    overviewCreated: [{ total: { amount, count: invoiced.invoices.length } }],
-    totalCreatedMetrics: cycleRows(
-      invoiced.invoices.map((inv) => [calendarDate(inv.date), Number(inv.total) || 0]),
-      cycle
-    ),
-    unsentDrafts: invoiced.drafts,
-    otherCurrencies: invoiced.otherCurrencies,
-    ...invoiced.truncated ? { invoicedPartial: true } : {},
-    ...paid.truncated ? { paidPartial: true } : {}
-  };
-}
-function cycleRows(entries, cycle) {
-  const sums = /* @__PURE__ */ new Map();
-  for (const [day, value] of entries) {
-    if (!day) continue;
-    const k = bucketOf(day, cycle);
-    sums.set(k, (sums.get(k) ?? 0) + value);
-  }
-  const field = cycle === "quarter" || cycle === "week" || cycle === "year" ? cycle : "month";
-  return [...sums.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, sum]) => ({ [field]: k, total: { amount: round2(sum) } }));
-}
-function bucketOf(day, cycle) {
-  const [y, mm, dd] = day.split("-");
-  switch (cycle) {
-    case "year":
-      return y;
-    case "quarter":
-      return `${y}-Q${Math.ceil(Number(mm) / 3)}`;
-    case "week": {
-      const date5 = Date.UTC(Number(y), Number(mm) - 1, Number(dd));
-      const dayOfYear = Math.round((date5 - Date.UTC(Number(y), 0, 1)) / 864e5);
-      const weekday = new Date(date5).getUTCDay();
-      const week = Math.floor((dayOfYear + 7 - weekday) / 7);
-      return `${y}-${mm}-${String(week).padStart(2, "0")}`;
+// src/usecases/proposal/listProposals.ts
+var PROPOSAL_STATUSES = [
+  "draft",
+  "saved",
+  "sent",
+  "read",
+  "accepted",
+  "declined",
+  "completed",
+  "terminated",
+  "unsuccessful"
+];
+var SEARCH_PROPOSALS_QUERY = `
+  query SearchProposals(
+    $filter: SearchFilterInput!
+    $paginate: SearchPaginateInput
+    $sort: String
+    $isProposalAi: Boolean = false
+  ) {
+    searchProposals(
+      filter: $filter
+      paginate: $paginate
+      sort: $sort
+      isProposalAi: $isProposalAi
+    ) {
+      pageInfo {${PAGE_INFO_FIELDS}      }
+      items {
+        _id
+        no
+        title
+        status
+        isDraft
+        archived
+        creationMethod
+        startDate
+        endDate
+        effectiveDate
+        expirationDate
+        viewedDate
+        clientSignedDate
+        paymentEnabled
+        hasUnsuccessfulPayment
+        taxInclusive
+        taxName
+        taxPercentage
+        taxName2
+        taxPercentage2
+        discount
+        discountPercentage
+        shippingCost
+        shippingNonTax
+        updatedAt
+        createdAt
+        serviceItems {
+          _id
+          name
+          price
+          quantity
+          totalAmount
+          billingType
+          recurringPeriodType
+          recurringPeriodFrequency
+        }
+        customer {
+          firstName
+          lastName
+          companyName
+          individualCompanyName
+        }
+        customerReference {
+          _id
+          email
+          companyName
+          individualCompanyName
+        }
+      }
     }
-    default:
-      return `${y}-${mm}`;
   }
+`;
+async function listProposals(options = {}) {
+  const {
+    status = [...PROPOSAL_STATUSES],
+    search,
+    isProposalAi = false,
+    page = 1,
+    perPage = 15,
+    sort = "createdAt_desc"
+  } = options;
+  const variables = {
+    filter: {
+      search: search ?? null,
+      status,
+      ...options.customerId ? { customerId: options.customerId } : {},
+      ...options.start ? { start: options.start } : {},
+      ...options.end ? { end: options.end } : {}
+    },
+    paginate: { fetchAll: false, page, perPage },
+    sort,
+    isProposalAi
+  };
+  return bookipiGraphql({
+    query: SEARCH_PROPOSALS_QUERY,
+    variables,
+    // Per-call company scope — see getInvoice for why the MCP server needs it.
+    ...options.companyId ? { companyId: options.companyId } : {}
+  });
 }
-async function getRevenueSummary(options) {
-  const cycle = options.cycle ?? "month";
+
+// src/usecases/report/getProposalsRank.ts
+var SENT_STATUSES = PROPOSAL_STATUSES.filter((s) => s !== "draft" && s !== "saved");
+var PAGE_SIZE = 1e3;
+var MAX_PAGES2 = 10;
+var RANKED_PROPOSALS_QUERY = `
+  query RankedProposals($filter: SearchFilterInput!, $paginate: SearchPaginateInput) {
+    searchProposals(filter: $filter, paginate: $paginate, sort: "createdAt_desc") {
+      items {
+        _id
+        no
+        title
+        status
+        createdAt
+        clientSignedDate
+        itemsAmount
+        customer { _id firstName lastName companyName individualCompanyName }
+      }
+      pageInfo { hasNextPage }
+    }
+  }
+`;
+var proposalAmount = (p) => Number(p.itemsAmount) || 0;
+async function getProposalsRank(options) {
   const days3 = periodDays(options.start, options.end);
   if (!days3) throw new ValidationError("Use YYYY-MM-DD for the start and end dates.");
-  const { startDay, endDay } = days3;
-  if (startDay > endDay) {
-    throw new ValidationError(
-      `The start date (${startDay}) is after the end date (${endDay}).`
-    );
-  }
-  const [data, outstanding, dated] = await Promise.all([
-    getReportSummary({ ...options, cycle }),
-    readOutstandingInvoices(options.companyId),
-    readInvoicedBetween(startDay, endDay, options.companyId)
-  ]);
-  const sum = (rows) => round2(
-    (Array.isArray(rows) ? rows : []).reduce(
-      (s, r) => s + (r?.total?.amount || 0),
-      0
-    )
-  );
-  const key2 = (r) => r.quarter ?? r.week ?? r.month ?? r.year ?? "unknown";
-  const buckets = /* @__PURE__ */ new Map();
-  const bucket = (period) => {
-    let b = buckets.get(period);
-    if (!b) buckets.set(period, b = { period, invoiced: 0, paid: 0 });
-    return b;
-  };
-  let invoicedAmount = 0;
-  for (const inv of dated.invoices) {
-    const amount = Number(inv.total) || 0;
-    invoicedAmount += amount;
-    bucket(bucketOf(calendarDate(inv.date), cycle)).invoiced += amount;
-  }
-  for (const r of data?.totalPaidMetrics ?? []) bucket(key2(r)).paid = r?.total?.amount || 0;
-  return {
-    period: { start: options.start, end: options.end, cycle },
-    invoiced: {
-      count: dated.invoices.length,
-      amount: round2(invoicedAmount),
-      ...dated.truncated ? { partial: true } : {}
+  const { items, truncated } = await scanPages(
+    RANKED_PROPOSALS_QUERY,
+    "searchProposals",
+    {
+      filter: {
+        search: null,
+        status: SENT_STATUSES,
+        start: dayBound(days3.startDay, false),
+        end: dayBound(days3.endDay, true)
+      }
     },
-    unsentDrafts: dated.drafts,
-    ...dated.otherCurrencies.length ? { invoicedOtherCurrencies: dated.otherCurrencies } : {},
-    paid: { amount: sum(data?.overviewPaid), ...data?.paidPartial ? { partial: true } : {} },
-    ...data?.paidOtherCurrencies?.length ? { paidOtherCurrencies: data.paidOtherCurrencies } : {},
-    buckets: [...buckets.values()].map((b) => ({ ...b, invoiced: round2(b.invoiced) })).sort((a, b) => a.period.localeCompare(b.period)),
-    owedNow: {
-      unpaid: { count: outstanding.owed.length, amount: balanceOf(outstanding.owed) },
-      overdue: { count: outstanding.overdue.length, amount: balanceOf(outstanding.overdue) },
-      ...outstanding.otherCurrencies.length ? { otherCurrencies: outstanding.otherCurrencies } : {},
-      ...outstanding.truncated ? { partial: true } : {}
+    PAGE_SIZE,
+    MAX_PAGES2,
+    options.companyId
+  );
+  const rows = items.sort(
+    (a, b) => proposalAmount(b) - proposalAmount(a)
+  );
+  return {
+    GetProposalsRank: {
+      totalDocs: {
+        count: rows.length,
+        amount: round2(rows.reduce((s, p) => s + proposalAmount(p), 0))
+      },
+      ...rankPage(rows, options),
+      ...truncated ? { partial: true } : {}
+    }
+  };
+}
+
+// src/usecases/report/getPaymentsReport.ts
+var NO_METHOD = "unspecified";
+var methodOf = (p) => p.method?.trim() || NO_METHOD;
+async function getPaymentsReport(options) {
+  const days3 = periodDays(options.start, options.end);
+  if (!days3) throw new ValidationError("Use YYYY-MM-DD for the start and end dates.");
+  const { payments, otherCurrencies, truncated } = await readPaidBetween(
+    days3.startDay,
+    days3.endDay,
+    options.companyId,
+    true
+  );
+  const byMethod = /* @__PURE__ */ new Map();
+  for (const p of payments) {
+    const method = methodOf(p);
+    tally(byMethod, method.toLowerCase(), () => ({ method, count: 0, amount: 0 }), (row) => {
+      row.count++;
+      row.amount = round2(row.amount + p.amount);
+    });
+  }
+  const want = options.method?.trim().toLowerCase();
+  const rows = payments.filter((p) => !want || methodOf(p).toLowerCase() === want).sort((a, b) => b.day.localeCompare(a.day) || b.amount - a.amount);
+  return {
+    GetPayments: {
+      totalDocs: { count: rows.length, amount: round2(rows.reduce((s, p) => s + p.amount, 0)) },
+      // Every method in the range, whatever `method` narrowed the rows to.
+      byMethod: [...byMethod.values()].sort((a, b) => b.amount - a.amount),
+      ...rankPage(rows, options),
+      ...otherCurrencies.length ? { otherCurrencies: otherCurrencies.map((c) => c.currency) } : {},
+      ...truncated ? { partial: true } : {}
     }
   };
 }
@@ -47167,6 +47516,7 @@ var DRAFTS_NOTE = "(drafts there show as Draft and are not counted here)";
 var OVERDUE_LIST_HINT = `\`bookipi invoice list --status overdue\` ${DRAFTS_NOTE}`;
 var UNPAID_LIST_HINT = `\`bookipi invoice list --status sent,read,partialPaid,overdue,undelivered\` ${DRAFTS_NOTE}`;
 var otherAmount = (currency, amount) => `${currency} ${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+var rankOffset = (pageInfo) => ((pageInfo?.currentPage ?? 1) - 1) * (pageInfo?.perPage ?? 0);
 var MONTH_NAMES = [
   "",
   "Jan",
@@ -47200,6 +47550,14 @@ var ReportFormatter = class extends BaseFormatter {
         return this.formatCustomersRank(data, options);
       case "items":
         return this.formatItemsRank(data, options);
+      case "invoices":
+        return this.formatInvoicesRank(data, options);
+      case "proposals":
+        return this.formatProposalsRank(data, options);
+      case "owed":
+        return this.formatOwedRank(data, options);
+      case "payments":
+        return this.formatPayments(data, options);
       default:
         return JSON.stringify(data, null, 2);
     }
@@ -47318,13 +47676,14 @@ var ReportFormatter = class extends BaseFormatter {
     output2 += this.section("Rankings");
     const headers = ["#", "Customer", "Invoices", "Amount"];
     const rows = [];
+    const first = rankOffset(rank.pageInfo);
     items.forEach((item, index) => {
       const customer = item.customer || {};
       const handle = customer._id ? this.registry.register("c", customer._id) : "";
       let name = customer.firstName && customer.lastName ? `${customer.firstName} ${customer.lastName}` : customer.companyName || customer.individualCompanyName || "Unknown";
       if (handle) name += ` [${handle}]`;
       rows.push([
-        `${index + 1}`,
+        `${first + index + 1}`,
         name,
         `${item.total?.count || 0}`,
         this.formatCurrency(item.total?.amount || 0)
@@ -47368,6 +47727,7 @@ Page ${pi.currentPage} of ${pi.pageCount} (${pi.itemCount} total)
     output2 += this.section("Rankings");
     const headers = ["#", "Item", "Qty Sold", "Revenue"];
     const rows = [];
+    const first = rankOffset(rank.pageInfo);
     items.forEach((entry, index) => {
       const item = entry.item || {};
       const handle = item._id ? this.registry.register("t", item._id) : "";
@@ -47375,7 +47735,7 @@ Page ${pi.currentPage} of ${pi.pageCount} (${pi.itemCount} total)
       if (item.productCode) name += ` (${item.productCode})`;
       if (handle) name += ` [${handle}]`;
       rows.push([
-        `${index + 1}`,
+        `${first + index + 1}`,
         name,
         `${entry.total?.count || 0}`,
         this.formatCurrency(entry.total?.amount || 0)
@@ -47393,6 +47753,222 @@ Page ${pi.currentPage} of ${pi.pageCount} (${pi.itemCount} total)
       "Report summary: `bookipi report summary`",
       "Top customers: `bookipi report customers`",
       "Next page: `bookipi report items --page 2`"
+    ]);
+    return output2;
+  }
+  formatInvoicesRank(data, options) {
+    const rank = data.GetInvoicesRank;
+    if (!rank) return "No invoice ranking data available.\n";
+    const type = options?.docType ?? documentTypeByCode(1);
+    const noun = type.label.toLowerCase();
+    const typeFlag = type.code === 1 ? "" : ` --type ${type.name}`;
+    let output2 = `# ${options?.smallest ? "Smallest" : "Largest"} ${type.label}s
+`;
+    output2 += this.listItem("Period", `${options?.start || "N/A"} to ${options?.end || "N/A"}`);
+    if (options?.filters?.length) output2 += this.listItem("Only", options.filters.join(", "));
+    if (rank.totalDocs) {
+      output2 += this.listItem(
+        "Total",
+        `${rank.partial ? "at least " : ""}${this.formatCurrency(rank.totalDocs.amount)} across ${rank.totalDocs.count} sent ${noun}${rank.totalDocs.count === 1 ? "" : "s"}`
+      );
+    }
+    if (rank.otherCurrencies?.length) {
+      output2 += this.listItem("Not included", `${noun}s in ${rank.otherCurrencies.join(", ")} (another currency, not converted)`);
+    }
+    const items = rank.items || [];
+    if (items.length === 0) {
+      output2 += `
+No sent ${noun}s found for this period.
+`;
+      return output2;
+    }
+    output2 += this.section("Rankings");
+    const headers = ["#", type.label, "Customer", "Date", "Status", "Amount"];
+    const pi = rank.pageInfo;
+    const first = rankOffset(pi);
+    const rows = items.map((inv, index) => {
+      const handle = inv._id ? this.registry.register("i", inv._id) : "";
+      return [
+        `${first + index + 1}`,
+        `${inv.no || "Unknown"}${handle ? ` [${handle}]` : ""}`,
+        customerName(inv.customer ?? inv.customerReference, { preferCompany: true }),
+        calendarDate(inv.date) ?? "N/A",
+        invoiceLifecycleLabel(inv) ?? "",
+        this.formatCurrency(invoiceAmount(inv))
+      ];
+    });
+    output2 += this.createTable(headers, rows, [5]);
+    if (pi) {
+      output2 += `
+Page ${pi.currentPage} of ${pi.pageCount} (${pi.itemCount} total)
+`;
+    }
+    output2 += this.separator();
+    output2 += this.nextActions("Next actions", [
+      "Open one: `bookipi invoice get <handle>`",
+      "Top customers: `bookipi report customers`",
+      `Next page: \`bookipi report invoices${typeFlag} --page 2\``
+    ]);
+    return output2;
+  }
+  formatProposalsRank(data, options) {
+    const rank = data.GetProposalsRank;
+    if (!rank) return "No proposal ranking data available.\n";
+    let output2 = `# Largest Proposals
+`;
+    output2 += this.listItem("Period", `${options?.start || "N/A"} to ${options?.end || "N/A"}`);
+    if (rank.totalDocs) {
+      output2 += this.listItem(
+        "Total",
+        `${rank.partial ? "at least " : ""}${this.formatCurrency(rank.totalDocs.amount)} across ${rank.totalDocs.count} sent proposal${rank.totalDocs.count !== 1 ? "s" : ""} (service lines, before tax and discount)`
+      );
+    }
+    const items = rank.items || [];
+    if (items.length === 0) {
+      output2 += "\nNo sent proposals found for this period.\n";
+      return output2;
+    }
+    output2 += this.section("Rankings");
+    const headers = ["#", "Proposal", "Customer", "Created", "Status", "Value"];
+    const first = rankOffset(rank.pageInfo);
+    const rows = items.map((p, index) => {
+      const handle = p._id ? this.registry.register("p", p._id) : "";
+      return [
+        `${first + index + 1}`,
+        `${p.title || p.no || "Untitled"}${handle ? ` [${handle}]` : ""}`,
+        customerName(p.customer ?? p.customerReference, { preferCompany: true }),
+        calendarDate(p.createdAt) ?? "N/A",
+        p.status || "",
+        this.formatCurrency(proposalAmount(p))
+      ];
+    });
+    output2 += this.createTable(headers, rows, [5]);
+    const pi = rank.pageInfo;
+    if (pi) {
+      output2 += `
+Page ${pi.currentPage} of ${pi.pageCount} (${pi.itemCount} total)
+`;
+    }
+    output2 += this.separator();
+    output2 += this.nextActions("Next actions", [
+      "All proposals: `bookipi proposal list`",
+      "Largest invoices: `bookipi report invoices`",
+      "Next page: `bookipi report proposals --page 2`"
+    ]);
+    return output2;
+  }
+  formatOwedRank(data, options) {
+    const rank = data.GetOwedRank;
+    if (!rank) return "No data on what is owed.\n";
+    const byInvoice2 = rank.by === "invoice";
+    let output2 = byInvoice2 ? `# Unpaid Invoices by Due Date
+` : `# Who Owes You
+`;
+    if (options?.dueFrom || options?.dueTo) {
+      output2 += this.listItem("Due", `${options.dueFrom || "any time"} to ${options.dueTo || "any time"}`);
+    }
+    output2 += this.listItem(
+      "Owed",
+      `${rank.partial ? "at least " : ""}${this.formatCurrency(rank.totalDocs.amount)} across ${rank.totalDocs.count} unpaid invoice${rank.totalDocs.count !== 1 ? "s" : ""} (as of today, drafts never sent left out)`
+    );
+    if (rank.otherCurrencies?.length) {
+      output2 += this.listItem("Not included", `invoices in ${rank.otherCurrencies.join(", ")} (another currency, not converted)`);
+    }
+    const items = rank.items || [];
+    if (items.length === 0) {
+      output2 += "\nNothing is owed for this selection.\n";
+      return output2;
+    }
+    output2 += this.section(byInvoice2 ? "Soonest due first" : "Rankings");
+    const first = rankOffset(rank.pageInfo);
+    if (byInvoice2) {
+      const rows = items.map((inv, index) => {
+        const handle = inv._id ? this.registry.register("i", inv._id) : "";
+        return [
+          `${first + index + 1}`,
+          `${inv.no || "Unknown"}${handle ? ` [${handle}]` : ""}`,
+          customerName(inv.customer ?? inv.customerReference, { preferCompany: true }),
+          calendarDate(inv.dueDate) ?? "no due date",
+          this.formatCurrency(Number(inv.amountDue) || 0)
+        ];
+      });
+      output2 += this.createTable(["#", "Invoice", "Customer", "Due", "Owed"], rows, [4]);
+    } else {
+      const rows = items.map((row, index) => {
+        const handle = row.customer?._id ? this.registry.register("c", row.customer._id) : "";
+        return [
+          `${first + index + 1}`,
+          `${customerName(row.customer, { preferCompany: true })}${handle ? ` [${handle}]` : ""}`,
+          `${row.owed.count}`,
+          this.formatCurrency(row.owed.amount),
+          this.formatCurrency(row.overdue.amount),
+          row.oldestDue ?? "\u2014"
+        ];
+      });
+      output2 += this.createTable(
+        ["#", "Customer", "Invoices", "Owed", "Of which overdue", "Oldest due"],
+        rows,
+        [2, 3, 4]
+      );
+    }
+    const pi = rank.pageInfo;
+    if (pi) output2 += `
+Page ${pi.currentPage} of ${pi.pageCount} (${pi.itemCount} total)
+`;
+    output2 += this.separator();
+    output2 += this.nextActions("Next actions", [
+      byInvoice2 ? "By customer: `bookipi report owed`" : "By due date: `bookipi report owed --by invoice`",
+      "Send reminders: `bookipi invoice remind`"
+    ]);
+    return output2;
+  }
+  formatPayments(data, options) {
+    const report = data.GetPayments;
+    if (!report) return "No payment data available.\n";
+    let output2 = `# Payments Received
+`;
+    output2 += this.listItem("Period", `${options?.start || "N/A"} to ${options?.end || "N/A"}`);
+    if (options?.method) output2 += this.listItem("Only", `paid by ${options.method}`);
+    output2 += this.listItem(
+      "Total",
+      `${report.partial ? "at least " : ""}${this.formatCurrency(report.totalDocs.amount)} across ${report.totalDocs.count} payment${report.totalDocs.count !== 1 ? "s" : ""} (by payment date)`
+    );
+    if (report.otherCurrencies?.length) {
+      output2 += this.listItem("Not included", `payments in ${report.otherCurrencies.join(", ")} (another currency, not converted)`);
+    }
+    if (report.byMethod?.length) {
+      output2 += this.section("By method");
+      output2 += this.createTable(
+        ["Method", "Payments", "Amount"],
+        report.byMethod.map((m) => [m.method, `${m.count}`, this.formatCurrency(m.amount)]),
+        [1, 2]
+      );
+    }
+    const items = report.items || [];
+    if (items.length === 0) {
+      output2 += "\nNo payments found for this selection.\n";
+      return output2;
+    }
+    output2 += this.section("Newest first");
+    const rows = items.map((p) => {
+      const handle = p.invoice?._id ? this.registry.register("i", p.invoice._id) : "";
+      return [
+        p.day,
+        `${p.invoice?.no || "Unknown"}${handle ? ` [${handle}]` : ""}`,
+        customerName(p.invoice?.customer, { preferCompany: true }),
+        p.method || NO_METHOD,
+        this.formatCurrency(p.amount)
+      ];
+    });
+    output2 += this.createTable(["Date", "Invoice", "Customer", "Method", "Amount"], rows, [4]);
+    const pi = report.pageInfo;
+    if (pi) output2 += `
+Page ${pi.currentPage} of ${pi.pageCount} (${pi.itemCount} total)
+`;
+    output2 += this.separator();
+    output2 += this.nextActions("Next actions", [
+      "One customer's payments: `bookipi customer payments <customer>`",
+      "Report summary: `bookipi report summary`"
     ]);
     return output2;
   }
@@ -47447,64 +48023,6 @@ var summaryCommand = new Command("summary").description(
   })
 );
 
-// src/usecases/report/invoicedRank.ts
-async function rankInvoiced(options, rowsOf, amountOf, totalOf, countOf = (invoices) => invoices.length) {
-  const days3 = periodDays(options.start, options.end);
-  if (!days3) throw new ValidationError("Use YYYY-MM-DD for the start and end dates.");
-  const { startDay, endDay } = days3;
-  const { invoices, otherCurrencies, truncated } = await readInvoicedBetween(
-    startDay,
-    endDay,
-    options.companyId
-  );
-  const rows = rowsOf(invoices).sort((a, b) => amountOf(b) - amountOf(a));
-  const page = Math.max(1, options.page ?? 1);
-  const perPage = Math.max(1, options.perPage ?? 10);
-  const pageCount = Math.max(1, Math.ceil(rows.length / perPage));
-  return {
-    totalDocs: { count: countOf(invoices), amount: round2(totalOf(invoices)) },
-    pageInfo: {
-      currentPage: page,
-      perPage,
-      pageCount,
-      itemCount: rows.length,
-      hasNextPage: page < pageCount,
-      hasPreviousPage: page > 1
-    },
-    items: rows.slice((page - 1) * perPage, page * perPage),
-    ...otherCurrencies.length ? { otherCurrencies: otherCurrencies.map((c) => c.currency) } : {},
-    ...truncated ? { partial: true } : {}
-  };
-}
-function tally(map2, key2, init, add) {
-  let v = map2.get(key2);
-  if (!v) map2.set(key2, v = init());
-  add(v);
-}
-
-// src/usecases/report/getCustomersRank.ts
-async function getCustomersRank(options) {
-  const rank = await rankInvoiced(
-    options,
-    (invoices) => {
-      const byCustomer = /* @__PURE__ */ new Map();
-      for (const inv of invoices) {
-        const customer = inv.customer ?? inv.customerReference ?? {};
-        const key2 = String(customer["_id"] ?? customerName(customer, { fallback: "" }));
-        const amount = Number(inv.total) || 0;
-        tally(byCustomer, key2, () => ({ customer, total: { count: 0, amount: 0 } }), (row) => {
-          row.total.count++;
-          row.total.amount = round2(row.total.amount + amount);
-        });
-      }
-      return [...byCustomer.values()];
-    },
-    (row) => row.total.amount,
-    (invoices) => invoices.reduce((s, inv) => s + (Number(inv.total) || 0), 0)
-  );
-  return { GetInvoiceCustomersRank: rank };
-}
-
 // src/commands/report/customers.ts
 var customersCommand = new Command("customers").description("Top customers ranked by invoice revenue").option("--start <date>", "Start date (YYYY-MM-DD). Defaults to 12 months ago").option("--end <date>", "End date (YYYY-MM-DD). Defaults to today").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "10").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
@@ -47527,51 +48045,6 @@ var customersCommand = new Command("customers").description("Top customers ranke
   })
 );
 
-// src/usecases/report/getItemsRank.ts
-var lineTotal = (line) => Number(line?.total ?? (Number(line?.price) || 0) * (Number(line?.quantity) || 0)) || 0;
-async function getItemsRank(options) {
-  const rank = await rankInvoiced(
-    options,
-    (invoices) => {
-      const byItem = /* @__PURE__ */ new Map();
-      for (const inv of invoices) {
-        for (const line of inv.items ?? []) {
-          const name = String(line?.name ?? "").trim();
-          if (!name) continue;
-          const key2 = line._id ? `id:${line._id}` : `name:${name.toLowerCase()}`;
-          tally(
-            byItem,
-            key2,
-            () => ({
-              item: {
-                _id: line._id ?? null,
-                name,
-                description: line.description ?? null,
-                price: line.price ?? null,
-                productCode: line.productCode ?? null
-              },
-              total: { count: 0, amount: 0 }
-            }),
-            (row) => {
-              row.total.count += Number(line.quantity) || 0;
-              row.total.amount = round2(row.total.amount + lineTotal(line));
-            }
-          );
-        }
-      }
-      return [...byItem.values()];
-    },
-    (row) => row.total.amount,
-    (invoices) => invoices.reduce(
-      (s, inv) => s + (inv.items ?? []).reduce((t, l) => t + lineTotal(l), 0),
-      0
-    ),
-    // Line items, as the items report says.
-    (invoices) => invoices.reduce((n, inv) => n + (inv.items?.length ?? 0), 0)
-  );
-  return { GetInvoiceItemsRank: rank };
-}
-
 // src/commands/report/items.ts
 var itemsCommand = new Command("items").description("Top items/products ranked by invoice revenue").option("--start <date>", "Start date (YYYY-MM-DD). Defaults to 12 months ago").option("--end <date>", "End date (YYYY-MM-DD). Defaults to today").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "10").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
@@ -47591,6 +48064,201 @@ var itemsCommand = new Command("items").description("Top items/products ranked b
       end: end.split("T")[0]
     });
     console.log(output2);
+  })
+);
+
+// src/usecases/report/getInvoicesRank.ts
+async function getInvoicesRank(options) {
+  const { minTotal, maxTotal } = options;
+  const item = options.item?.trim().toLowerCase();
+  const rank = await rankInvoiced(
+    {
+      ...options,
+      ascending: options.smallest === true,
+      where: (inv) => {
+        const total = invoiceAmount(inv);
+        if (minTotal !== void 0 && total < minTotal) return false;
+        if (maxTotal !== void 0 && total > maxTotal) return false;
+        return !item || (inv.items ?? []).some(
+          (line2) => [line2?.name, line2?.productCode].some((v) => String(v ?? "").toLowerCase().includes(item))
+        );
+      }
+    },
+    (invoices) => invoices,
+    invoiceAmount
+  );
+  return { GetInvoicesRank: rank };
+}
+
+// src/commands/report/invoices.ts
+function amountOption(value, flag) {
+  if (value === void 0) return void 0;
+  const n = Number(value);
+  if (!Number.isFinite(n)) throw new ValidationError(`${flag} takes a number, e.g. ${flag} 500.`);
+  return n;
+}
+var invoicesCommand = new Command("invoices").description("Largest invoices ranked by total").option(
+  "--type <type>",
+  `Document type to rank: ${DOCUMENT_TYPE_NAMES.join(", ")}`,
+  "invoice"
+).option("--smallest", "Lowest total first instead of highest").option("--min <amount>", "Only those with a total of at least this").option("--max <amount>", "Only those with a total of at most this").option("--item <text>", "Only those with a line whose name or code contains this").option("--start <date>", "Start date (YYYY-MM-DD). Defaults to 12 months ago").option("--end <date>", "End date (YYYY-MM-DD). Defaults to today").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "10").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (opts) => {
+    const { start, end } = getDefaultDateRange(opts.start, opts.end);
+    const { page, perPage } = parsePaging(opts);
+    const docType = resolveDocumentType(opts.type);
+    const minTotal = amountOption(opts.min, "--min");
+    const maxTotal = amountOption(opts.max, "--max");
+    const data = await getInvoicesRank({
+      start,
+      end,
+      page,
+      perPage,
+      docType: docType.code,
+      ...opts.smallest ? { smallest: true } : {},
+      ...minTotal === void 0 ? {} : { minTotal },
+      ...maxTotal === void 0 ? {} : { maxTotal },
+      ...opts.item ? { item: opts.item } : {}
+    });
+    const formatter = new ReportFormatter();
+    const output2 = formatter.format(data, {
+      type: "invoices",
+      docType,
+      smallest: Boolean(opts.smallest),
+      filters: [
+        ...opts.item ? [`includes "${opts.item}"`] : [],
+        ...minTotal === void 0 ? [] : [`total at least ${minTotal}`],
+        ...maxTotal === void 0 ? [] : [`total at most ${maxTotal}`]
+      ],
+      json: opts.json,
+      start: start.split("T")[0],
+      end: end.split("T")[0]
+    });
+    console.log(output2);
+  })
+);
+
+// src/commands/report/proposals.ts
+var proposalsCommand = new Command("proposals").description("Largest proposals ranked by value").option("--start <date>", "Start date (YYYY-MM-DD). Defaults to 12 months ago").option("--end <date>", "End date (YYYY-MM-DD). Defaults to today").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "10").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (opts) => {
+    const { start, end } = getDefaultDateRange(opts.start, opts.end);
+    const { page, perPage } = parsePaging(opts);
+    const data = await getProposalsRank({ start, end, page, perPage });
+    const formatter = new ReportFormatter();
+    const output2 = formatter.format(data, {
+      type: "proposals",
+      json: opts.json,
+      start: start.split("T")[0],
+      end: end.split("T")[0]
+    });
+    console.log(output2);
+  })
+);
+
+// src/usecases/report/getOwedRank.ts
+var balance = (inv) => Number(inv.amountDue) || 0;
+async function getOwedRank(options = {}) {
+  const by = options.by ?? "customer";
+  const { owed: all, otherCurrencies, truncated } = await readOutstandingInvoices(options.companyId);
+  const { dueFrom, dueTo } = options;
+  const owed = dueFrom || dueTo ? all.filter((inv) => {
+    const due = calendarDate(inv.dueDate);
+    return due !== null && (!dueFrom || due >= dueFrom) && (!dueTo || due <= dueTo);
+  }) : all;
+  const totalDocs = { count: owed.length, amount: balanceOf(owed) };
+  const caveats = {
+    ...otherCurrencies.length ? { otherCurrencies: otherCurrencies.map((c) => c.currency) } : {},
+    ...truncated ? { partial: true } : {}
+  };
+  if (by === "invoice") {
+    const due = (inv) => calendarDate(inv.dueDate) ?? "9999-12-31";
+    const rows2 = [...owed].sort(
+      (a, b) => due(a).localeCompare(due(b)) || balance(b) - balance(a)
+    );
+    return { GetOwedRank: { by, totalDocs, ...rankPage(rows2, options), ...caveats } };
+  }
+  const byCustomer = /* @__PURE__ */ new Map();
+  for (const inv of owed) {
+    const customer = inv.customer ?? inv.customerReference ?? {};
+    const key2 = String(customer["_id"] ?? customerName(customer, { fallback: "" }));
+    tally(
+      byCustomer,
+      key2,
+      () => ({
+        customer,
+        owed: { count: 0, amount: 0 },
+        overdue: { count: 0, amount: 0 },
+        oldestDue: null
+      }),
+      (row) => {
+        row.owed.count++;
+        row.owed.amount = round2(row.owed.amount + balance(inv));
+        if (isPastDue(inv)) {
+          row.overdue.count++;
+          row.overdue.amount = round2(row.overdue.amount + balance(inv));
+        }
+        const due = calendarDate(inv.dueDate);
+        if (due && (!row.oldestDue || due < row.oldestDue)) row.oldestDue = due;
+      }
+    );
+  }
+  const rows = [...byCustomer.values()].sort((a, b) => b.owed.amount - a.owed.amount);
+  return { GetOwedRank: { by, totalDocs, ...rankPage(rows, options), ...caveats } };
+}
+
+// src/commands/report/owed.ts
+var DAY = /^\d{4}-\d{2}-\d{2}$/;
+var owedCommand = new Command("owed").description("Who owes you money right now, ranked, or what is due when").option("--by <group>", "customer (who owes the most) or invoice (soonest due first)", "customer").option("--due-from <date>", "Only invoices due on or after this day (YYYY-MM-DD)").option("--due-to <date>", "Only invoices due on or before this day (YYYY-MM-DD)").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "10").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (opts) => {
+    const { page, perPage } = parsePaging(opts);
+    if (opts.by !== "customer" && opts.by !== "invoice") {
+      throw new ValidationError("--by takes customer or invoice.");
+    }
+    for (const flag of ["dueFrom", "dueTo"]) {
+      if (opts[flag] && !DAY.test(opts[flag])) {
+        throw new ValidationError("Use YYYY-MM-DD for --due-from and --due-to.");
+      }
+    }
+    const data = await getOwedRank({
+      by: opts.by,
+      page,
+      perPage,
+      ...opts.dueFrom ? { dueFrom: opts.dueFrom } : {},
+      ...opts.dueTo ? { dueTo: opts.dueTo } : {}
+    });
+    const formatter = new ReportFormatter();
+    console.log(
+      formatter.format(data, {
+        type: "owed",
+        json: opts.json,
+        dueFrom: opts.dueFrom,
+        dueTo: opts.dueTo
+      })
+    );
+  })
+);
+
+// src/commands/report/payments.ts
+var paymentsCommand2 = new Command("payments").description("Payments received, newest first, with the split by payment method").option("--method <method>", "Only payments made this way, e.g. card, cash, bank").option("--start <date>", "Start date (YYYY-MM-DD). Defaults to 12 months ago").option("--end <date>", "End date (YYYY-MM-DD). Defaults to today").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "10").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (opts) => {
+    const { start, end } = getDefaultDateRange(opts.start, opts.end);
+    const { page, perPage } = parsePaging(opts);
+    const data = await getPaymentsReport({
+      start,
+      end,
+      page,
+      perPage,
+      ...opts.method ? { method: opts.method } : {}
+    });
+    const formatter = new ReportFormatter();
+    console.log(
+      formatter.format(data, {
+        type: "payments",
+        json: opts.json,
+        method: opts.method,
+        start: start.split("T")[0],
+        end: end.split("T")[0]
+      })
+    );
   })
 );
 
@@ -48225,33 +48893,6 @@ var dashboardCommand = new Command("dashboard").description(
   })
 );
 
-// src/usecases/report/overdue.ts
-function groupOverdueByCustomer(overdueInvoices, now2 = /* @__PURE__ */ new Date()) {
-  const byCustomer = {};
-  for (const inv of overdueInvoices || []) {
-    const c = inv.customerReference || inv.customer;
-    const id = inv.customerReference?._id || inv.customer?._id || "unknown";
-    const amount = inv.amountDue || inv.total || 0;
-    const days3 = daysOverdue(inv.dueDate, now2);
-    let row = byCustomer[id];
-    if (!row) {
-      const named = customerName(c, { preferCompany: true, fallback: "" });
-      row = {
-        name: named || "Unknown",
-        count: 0,
-        total: 0,
-        maxDays: 0,
-        identified: id !== "unknown" && named !== ""
-      };
-      byCustomer[id] = row;
-    }
-    row.count++;
-    row.total += amount;
-    row.maxDays = Math.max(row.maxDays, days3);
-  }
-  return byCustomer;
-}
-
 // src/usecases/report/getInsights.ts
 function pct(value) {
   return (value * 100).toFixed(1) + "%";
@@ -48659,14 +49300,14 @@ function analyzeGrowthCycles(months, now2 = /* @__PURE__ */ new Date()) {
   return insights;
 }
 function analyzePaymentReliability(invoices, _now = /* @__PURE__ */ new Date()) {
-  const DAY = 864e5;
+  const DAY2 = 864e5;
   const byCustomer = /* @__PURE__ */ new Map();
   for (const inv of invoices) {
     if (!Number.isFinite(inv.invoiceDateMs) || inv.total <= 0) continue;
     const paid = inv.payments.reduce((s, p) => s + p.amount, 0);
     if (paid < inv.total) continue;
     const paidDate = Math.max(...inv.payments.map((p) => p.dateMs));
-    const dtp = (paidDate - inv.invoiceDateMs) / DAY;
+    const dtp = (paidDate - inv.invoiceDateMs) / DAY2;
     if (dtp < 0) continue;
     const key2 = inv.customer.toLowerCase();
     if (!byCustomer.has(key2)) {
@@ -48674,7 +49315,7 @@ function analyzePaymentReliability(invoices, _now = /* @__PURE__ */ new Date()) 
     }
     const e = byCustomer.get(key2);
     e.dtp.push(dtp);
-    if (inv.dueDateMs != null) e.late.push((paidDate - inv.dueDateMs) / DAY);
+    if (inv.dueDateMs != null) e.late.push((paidDate - inv.dueDateMs) / DAY2);
   }
   const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
   const latePayers = [];
@@ -48713,16 +49354,16 @@ function analyzePaymentReliability(invoices, _now = /* @__PURE__ */ new Date()) 
   return out;
 }
 function computeAtRisk(customers, now2 = /* @__PURE__ */ new Date()) {
-  const DAY = 864e5;
+  const DAY2 = 864e5;
   const flagged = [];
   for (const c of customers) {
     const ds = [...c.orderDatesMs].filter((n) => Number.isFinite(n)).sort((a, b) => a - b);
     if (ds.length < 3) continue;
     let gapSum = 0;
-    for (let i = 1; i < ds.length; i++) gapSum += (ds[i] - ds[i - 1]) / DAY;
+    for (let i = 1; i < ds.length; i++) gapSum += (ds[i] - ds[i - 1]) / DAY2;
     const avgGap = gapSum / (ds.length - 1);
     if (avgGap <= 0) continue;
-    const daysSince2 = (now2.getTime() - ds[ds.length - 1]) / DAY;
+    const daysSince2 = (now2.getTime() - ds[ds.length - 1]) / DAY2;
     if (daysSince2 > avgGap * 1.5) {
       flagged.push({ name: c.name, daysSince: daysSince2, avgGap, orders: ds.length });
     }
@@ -48863,7 +49504,7 @@ async function fetchInvoiceAnalysisData(start, end, company) {
   const custRev = /* @__PURE__ */ new Map();
   const itemRev = /* @__PURE__ */ new Map();
   const paymentRecords = [];
-  const MAX_PAGES = 20;
+  const MAX_PAGES3 = 20;
   const home = await companyCurrency(company.companyId);
   let page = 1;
   let pageCount = 1;
@@ -48938,7 +49579,7 @@ async function fetchInvoiceAnalysisData(start, end, company) {
     }
     pageCount = resp?.searchInvoices?.pageInfo?.pageCount ?? 1;
     page++;
-  } while (page <= pageCount && page <= MAX_PAGES);
+  } while (page <= pageCount && page <= MAX_PAGES3);
   return {
     orders: [...byCustomer.values()].map((v) => ({
       name: v.name,
@@ -49063,7 +49704,7 @@ async function fetchExpenses(start, end, company) {
     const startMs = new Date(start).getTime();
     const endMs = new Date(end).getTime();
     const out = [];
-    const MAX_PAGES = 20;
+    const MAX_PAGES3 = 20;
     let page = 1;
     let pageCount = 1;
     do {
@@ -49076,7 +49717,7 @@ async function fetchExpenses(start, end, company) {
       }
       pageCount = resp.pageInfo?.pageCount ?? 1;
       page++;
-    } while (page <= pageCount && page <= MAX_PAGES);
+    } while (page <= pageCount && page <= MAX_PAGES3);
     return out;
   } catch {
     return [];
@@ -49212,7 +49853,7 @@ function analyzeSeasonalOutlook(months, now2 = /* @__PURE__ */ new Date()) {
 async function fetchCustomerTags(company) {
   try {
     const out = {};
-    const MAX_PAGES = 20;
+    const MAX_PAGES3 = 20;
     let page = 1;
     let pageCount = 1;
     do {
@@ -49224,7 +49865,7 @@ async function fetchCustomerTags(company) {
       }
       pageCount = resp?.searchCustomers?.pageInfo?.pageCount ?? 1;
       page++;
-    } while (page <= pageCount && page <= MAX_PAGES);
+    } while (page <= pageCount && page <= MAX_PAGES3);
     return out;
   } catch {
     return {};
@@ -49402,15 +50043,7 @@ var insightsCommand = new Command("insights").description("AI-powered analysis \
 );
 
 // src/usecases/deal/listDeals.ts
-var DEAL_STATUSES = [
-  "leads",
-  "qualified",
-  "meeting",
-  "proposal",
-  "contract",
-  "closed_win",
-  "closed_lose"
-];
+var DEAL_STATUSES = DEFAULT_DEAL_STAGES.map((s) => s.key);
 var SEARCH_PROJECT_PIPELINES_QUERY = `
   query SearchProjectPipelines(
     $filter: SearchProjectPipelineFilterInput!
@@ -49425,8 +50058,17 @@ var SEARCH_PROJECT_PIPELINES_QUERY = `
         value
         dueDate
         status
+        boardId
         updatedAt
         deleted
+        source
+        ownerUserId
+        nextAction
+        tags {
+          _id
+          name
+          color
+        }
         customer {
           _id
           companyName
@@ -49454,13 +50096,13 @@ var SEARCH_PROJECT_PIPELINES_QUERY = `
           status
           createdAt
         }
+        winRate
       }
       pageInfo {${PAGE_INFO_FIELDS}      }
       totalValue
     }
   }
 `;
-var FAN_OUT_ITEM_CAP = 1e3;
 async function listDeals(options = {}) {
   const {
     status,
@@ -49470,28 +50112,30 @@ async function listDeals(options = {}) {
     perPage = 25,
     perStatus,
     sort = "UPDATEDAT_DESC",
-    companyId
+    companyId,
+    board
   } = options;
+  if (board) return listBoardDeals({ board, status, search, includeDeleted, page, perPage, sort, companyId });
   if (status) {
-    return fetchOne({ status, search, includeDeleted, page, perPage, sort, companyId });
+    const [, found] = await Promise.all([
+      requireDealStage(status, companyId),
+      fetchOne({ status, search, includeDeleted, page, perPage, sort, companyId })
+    ]);
+    return found;
   }
-  if (!perStatus && page * perPage > FAN_OUT_ITEM_CAP) {
-    throw new Error(
-      `Paging that deep across every stage would fetch ${page * perPage} deals per stage (${DEAL_STATUSES.length} stages). Pass a status to page through one stage, or narrow with search.`
-    );
-  }
-  const fanOutPerPage = perStatus ?? page * perPage;
+  const stages = await getDealStages(companyId).catch(() => [...DEFAULT_DEAL_STAGES]);
+  const boards = await getDealBoards(companyId).catch(() => []);
+  const stageKeys = [...new Set([...stages, ...boards.flatMap((board2) => board2.stages)].map((s) => s.key))];
+  if (!perStatus) return fetchOne({ status: stageKeys, search, includeDeleted, page, perPage, sort, companyId });
   const results = await Promise.all(
-    DEAL_STATUSES.map(async (s) => ({
+    stageKeys.map(async (s) => ({
       status: s,
       page: await fetchOne({
         status: s,
         search,
         includeDeleted,
-        // Always page 1: the window is taken from the merged set, so paging
-        // each status independently would slice seven unrelated pages.
         page: 1,
-        perPage: fanOutPerPage,
+        perPage: perStatus,
         sort,
         // Must be passed here too: omitting it would fan out across statuses
         // while silently reading the DEFAULT company for every one of them.
@@ -49499,14 +50143,14 @@ async function listDeals(options = {}) {
       })
     }))
   );
-  return mergeDealPages(results, perStatus ? null : { page, perPage });
+  return mergeDealPages(results);
 }
 function updatedAtMs(item) {
   const raw = item?.updatedAt;
   const ms = new Date(typeof raw === "string" ? raw : 0).getTime();
   return Number.isNaN(ms) ? 0 : ms;
 }
-function mergeDealPages(pages, window) {
+function mergeDealPages(pages) {
   const merged = [];
   const statusCounts = {};
   let totalValue = 0;
@@ -49520,69 +50164,52 @@ function mergeDealPages(pages, window) {
     itemCount += count;
   }
   merged.sort((a, b) => updatedAtMs(b) - updatedAtMs(a));
-  if (!window) {
-    return {
-      searchProjectPipelines: {
-        items: merged,
-        totalValue,
-        statusCounts,
-        truncated: merged.length < itemCount,
-        pageInfo: {
-          currentPage: 1,
-          perPage: merged.length,
-          pageCount: 1,
-          itemCount,
-          // This mode does not paginate. `truncated` is what says data was
-          // left behind; claiming a next page would be claiming one exists.
-          hasNextPage: false,
-          hasPreviousPage: false
-        }
-      }
-    };
-  }
-  const { page, perPage } = window;
-  const from = (page - 1) * perPage;
-  const items = merged.slice(from, from + perPage);
   return {
     searchProjectPipelines: {
-      items,
+      items: merged,
       totalValue,
       statusCounts,
+      truncated: merged.length < itemCount,
       pageInfo: {
-        currentPage: page,
-        perPage,
-        pageCount: Math.max(1, Math.ceil(itemCount / perPage)),
+        currentPage: 1,
+        perPage: merged.length,
+        pageCount: 1,
         itemCount,
-        hasNextPage: from + items.length < itemCount,
-        hasPreviousPage: page > 1
+        // This mode does not paginate. `truncated` is what says data was
+        // left behind; claiming a next page would be claiming one exists.
+        hasNextPage: false,
+        hasPreviousPage: false
       }
     }
   };
 }
-async function fetchOne({
-  status,
-  search,
-  includeDeleted,
-  page,
-  perPage,
-  sort,
-  companyId
-}) {
+async function listBoardDeals({ board, status, ...query }) {
+  const found = await requireDealBoard(board, query.companyId);
+  if (status) requireBoardStage(found, status);
+  return fetchOne({ ...query, status, boardId: found.id });
+}
+function omitDefaultBoard(items, companyId) {
+  for (const item of items) if (!item["boardId"] || item["boardId"] === companyId) delete item["boardId"];
+}
+async function fetchOne({ status, boardId, search, includeDeleted, page, perPage, sort, companyId }) {
   const variables = {
     filter: {
       deleted: includeDeleted,
       search: search ?? null,
-      status
+      ...status ? { status } : {},
+      ...boardId ? { boardId } : {}
     },
     paginate: { page, perPage },
     sort
   };
-  return bookipiGraphql({
+  const data = await bookipiGraphql({
     query: SEARCH_PROJECT_PIPELINES_QUERY,
     variables,
     // Per-call company scope — see getInvoice for why the MCP server needs it.
     ...companyId ? { companyId } : {}
   });
+  omitDefaultBoard(data?.searchProjectPipelines?.items ?? [], companyId || getDefaultCompany() || void 0);
+  return data;
 }
 
 // src/usecases/report/getDigest.ts
@@ -49627,7 +50254,7 @@ function computePipeline(dealsResponse, period) {
     const status = d?.status;
     const value = typeof d?.value === "number" ? d.value : 0;
     const updatedAtMs2 = d?.updatedAt ? new Date(d.updatedAt).getTime() : 0;
-    if (status === "closed_win") {
+    if (isWonStage(status)) {
       if (updatedAtMs2 >= periodStart && updatedAtMs2 <= periodEnd) {
         closedWonCount++;
         closedWonAmount += value;
@@ -49635,7 +50262,7 @@ function computePipeline(dealsResponse, period) {
       }
       continue;
     }
-    if (status === "closed_lose") {
+    if (isClosedStage(status)) {
       if (updatedAtMs2 >= periodStart && updatedAtMs2 <= periodEnd) {
         closedLostCount++;
         closedLostAmount += value;
@@ -50047,217 +50674,11 @@ var digestCommand = new Command("digest").description(
   })
 );
 
-// src/usecases/report/getSuggestions.ts
-var plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-function shellQuote(value) {
-  return `'${value.replace(/'/g, `'\\''`)}'`;
-}
-function suggestOverdueActions(overdueInvoices) {
-  const actions = [];
-  if (!overdueInvoices || overdueInvoices.length === 0) return actions;
-  const byCustomer = groupOverdueByCustomer(overdueInvoices);
-  const customers = Object.values(byCustomer).filter((c) => c.identified).sort((a, b) => b.total - a.total);
-  const severe = overdueInvoices.filter((inv) => daysOverdue(inv.dueDate) >= 90);
-  if (severe.length > 0) {
-    const severeTotal = severe.reduce((s, inv) => s + (inv.amountDue || inv.total || 0), 0);
-    actions.push({
-      priority: 1,
-      emoji: "\u{1F6A8}",
-      title: `Escalate ${plural(severe.length, "severely overdue invoice")}`,
-      why: `${formatCurrency(severeTotal)} has been outstanding for 90+ days \u2014 these are at risk of becoming uncollectable.`,
-      impact: `Recovering even half would add ${formatCurrency(severeTotal * 0.5)} to your cash flow.`,
-      // A dry run lists exactly these: Bookipi's own overdue list also
-      // returns drafts the customer was never sent.
-      command: `bookipi invoice remind --min-days 90 --limit ${severe.length}`,
-      userPrompt: "Show me the invoices that are 90+ days overdue"
-    });
-  }
-  const moderate = overdueInvoices.filter((inv) => {
-    const days3 = daysOverdue(inv.dueDate);
-    return days3 >= 7 && days3 < 90;
-  });
-  if (moderate.length >= 2) {
-    const modTotal = moderate.reduce((s, inv) => s + (inv.amountDue || inv.total || 0), 0);
-    const customerCount = Object.keys(groupOverdueByCustomer(moderate)).length;
-    const days3 = moderate.map((inv) => daysOverdue(inv.dueDate));
-    const oldest = Math.max(...days3);
-    const newest = Math.min(...days3);
-    const span = newest === oldest ? `${oldest}` : `${newest} to ${oldest}`;
-    actions.push({
-      priority: 2,
-      emoji: "\u{1F4E7}",
-      title: `Send reminders for ${plural(moderate.length, "overdue invoice")} from ${plural(customerCount, "customer")}`,
-      why: `${formatCurrency(modTotal)} is ${span} days past due \u2014 a friendly nudge can recover a lot of this.`,
-      impact: `Reminder emails typically recover 30-50% of overdue amounts.`,
-      command: `bookipi invoice remind --min-days 7 --max-days 89`,
-      userPrompt: "Send reminders to everyone who's 7+ days overdue"
-    });
-  }
-  if (customers.length > 0 && customers[0].total > 0) {
-    const top = customers[0];
-    if (top.count >= 2) {
-      actions.push({
-        priority: 3,
-        emoji: "\u{1F4DE}",
-        title: `Follow up with ${top.name} (${top.count} overdue invoices)`,
-        why: `They owe ${formatCurrency(top.total)}, with the oldest ${top.maxDays} days past due.`,
-        impact: `This is your single biggest outstanding balance.`,
-        command: `bookipi invoice remind --customer ${shellQuote(top.name)}`,
-        userPrompt: `Show me all overdue invoices for ${top.name}`
-      });
-    }
-  }
-  return actions;
-}
-function suggestCollectionActions(totalCreated, totalPaid, unpaidAmount) {
-  const actions = [];
-  if (totalCreated > 0) {
-    const collectionRate = totalPaid / totalCreated;
-    if (collectionRate < 0.5) {
-      actions.push({
-        priority: 2,
-        emoji: "\u{1F4B8}",
-        title: "Improve your collection rate",
-        why: `Only ${(collectionRate * 100).toFixed(0)}% of what you invoiced in this period has been collected. ${formatCurrency(unpaidAmount)} is still outstanding across all your invoices.`,
-        impact: "Consider shorter payment terms, upfront deposits, or automated reminders.",
-        command: `bookipi report insights`,
-        userPrompt: "Analyze my collection rate and suggest improvements"
-      });
-    }
-  }
-  return actions;
-}
-function suggestCustomerActions(customers, totalRevenue) {
-  const actions = [];
-  if (!customers || customers.length === 0 || totalRevenue === 0) return actions;
-  const singleInvoice = customers.filter((c) => (c.total?.count || 0) === 1);
-  if (singleInvoice.length >= 3) {
-    const singleTotal = singleInvoice.reduce(
-      (s, c) => s + (c.total?.amount || 0),
-      0
-    );
-    actions.push({
-      priority: 5,
-      emoji: "\u{1F331}",
-      title: `Re-engage ${singleInvoice.length} one-time customers`,
-      why: `These customers generated ${formatCurrency(singleTotal)} but haven't been invoiced again.`,
-      impact: "A follow-up email or new quote could turn them into repeat clients.",
-      command: `bookipi customer list`,
-      userPrompt: "Show me customers I've only invoiced once"
-    });
-  }
-  const topCustomer = customers[0];
-  if (topCustomer && customers.length >= 3) {
-    const topShare = (topCustomer.total?.amount || 0) / totalRevenue;
-    if (topShare > 0.4) {
-      const name = customerName(topCustomer.customer, { preferCompany: true });
-      actions.push({
-        priority: 6,
-        emoji: "\u2696\uFE0F",
-        title: "Diversify your client base",
-        why: `${name} accounts for ${(topShare * 100).toFixed(0)}% of your revenue. That's a lot of eggs in one basket.`,
-        impact: "If this customer leaves, it would significantly impact your business.",
-        command: `bookipi report customers`,
-        userPrompt: "Show me my customer breakdown"
-      });
-    }
-  }
-  return actions;
-}
-function suggestItemActions(items, totalRevenue) {
-  const actions = [];
-  if (!items || items.length < 2 || totalRevenue === 0) return actions;
-  const topItem = items[0];
-  const avgRevenuePerInvoice = topItem ? (topItem.total?.amount || 0) / Math.max(1, topItem.total?.count || 1) : 0;
-  for (const item of items) {
-    const price = item.item?.price || 0;
-    const count = item.total?.count || 0;
-    const name = item.item?.name || "Unnamed";
-    if (count >= 5 && price > 0 && price < avgRevenuePerInvoice * 0.3) {
-      actions.push({
-        priority: 7,
-        emoji: "\u{1F4A1}",
-        title: `Consider raising the price of "${name}"`,
-        why: `It's been invoiced ${count} times at ${formatCurrency(price)} each. High demand at a low price often means room to charge more.`,
-        impact: `Even a 10% increase would add ${formatCurrency(price * 0.1 * count)} over the same volume.`,
-        command: `bookipi report items`,
-        userPrompt: `Show me the pricing breakdown for my items`
-      });
-      break;
-    }
-  }
-  return actions;
-}
-function suggestQuickWins(overdueInvoices) {
-  const actions = [];
-  const justOverdue = (overdueInvoices || []).filter((inv) => {
-    const days3 = daysOverdue(inv.dueDate);
-    return days3 >= 1 && days3 <= 7;
-  });
-  if (justOverdue.length > 0) {
-    const justOverdueTotal = justOverdue.reduce(
-      (s, inv) => s + (inv.amountDue || inv.total || 0),
-      0
-    );
-    if (justOverdueTotal > 0) {
-      actions.push({
-        priority: 4,
-        emoji: "\u23F0",
-        title: `Quick win: ${plural(justOverdue.length, "invoice")} just became overdue`,
-        why: `${formatCurrency(justOverdueTotal)} became overdue in the last 7 days \u2014 these are the easiest to recover.`,
-        impact: "A quick reminder while it's fresh has the highest success rate.",
-        command: `bookipi invoice remind --min-days 1 --max-days 7`,
-        userPrompt: "Send a gentle reminder for invoices that just became overdue"
-      });
-    }
-  }
-  actions.push({
-    priority: 8,
-    emoji: "\u{1F4CA}",
-    title: "Generate a visual dashboard",
-    why: "Get a bird's-eye view of your business with interactive charts and filters.",
-    impact: "Great for sharing with your team or reviewing in a meeting.",
-    command: `bookipi report dashboard`,
-    userPrompt: "Generate my business dashboard"
-  });
-  return actions;
-}
-async function getSuggestions(opts) {
-  const [summaryData, customersData, itemsData, outstanding] = await Promise.all([
-    getReportSummary({ start: opts.start, end: opts.end, cycle: "month" }),
-    getCustomersRank({ start: opts.start, end: opts.end, page: 1, perPage: 20 }),
-    getItemsRank({ start: opts.start, end: opts.end, page: 1, perPage: 20 }),
-    // What is owed, as of now, by balance — the same reading the digest uses,
-    // so the two cannot disagree. This used to be the 100 newest invoices in
-    // the "overdue" status, which undercounted any larger ledger.
-    readOutstandingInvoices()
-  ]);
-  const totalCreated = (summaryData?.overviewCreated || []).reduce((s, y) => s + (y.total?.amount || 0), 0);
-  const totalPaid = (summaryData?.overviewPaid || []).reduce((s, y) => s + (y.total?.amount || 0), 0);
-  const unpaidAmount = balanceOf(outstanding.owed);
-  const customerItems = customersData?.GetInvoiceCustomersRank?.items || [];
-  const totalCustomerRevenue = customersData?.GetInvoiceCustomersRank?.totalDocs?.amount || 0;
-  const itemItems = itemsData?.GetInvoiceItemsRank?.items || [];
-  const totalItemRevenue = itemsData?.GetInvoiceItemsRank?.totalDocs?.amount || 0;
-  const overdueInvoices = outstanding.overdue;
-  const allActions = [
-    ...suggestOverdueActions(overdueInvoices),
-    ...suggestCollectionActions(totalCreated, totalPaid, unpaidAmount),
-    ...suggestCustomerActions(customerItems, totalCustomerRevenue),
-    ...suggestItemActions(itemItems, totalItemRevenue),
-    ...suggestQuickWins(overdueInvoices)
-  ];
-  allActions.sort((a, b) => a.priority - b.priority);
-  return {
-    totalSuggestions: allActions.length,
-    suggestions: allActions
-  };
-}
-
 // src/commands/report/suggest.ts
-function formatJsonSuggestions(topActions, totalSuggestions) {
+function formatJsonSuggestions(topActions, totalSuggestions, partial2) {
   return JSON.stringify({
     totalSuggestions,
+    ...partial2 ? { partial: true, note: SUGGESTIONS_PARTIAL_NOTE } : {},
     suggestions: topActions.map((a) => ({
       title: a.title,
       why: a.why,
@@ -50267,7 +50688,7 @@ function formatJsonSuggestions(topActions, totalSuggestions) {
     }))
   }, null, 2);
 }
-function formatTextSuggestions(topActions) {
+function formatTextSuggestions(topActions, partial2) {
   if (topActions.length === 0) {
     return [
       "\u2728 Everything looks good! No urgent actions needed right now.\n",
@@ -50277,6 +50698,8 @@ function formatTextSuggestions(topActions) {
     ].join("\n");
   }
   const lines = [];
+  if (partial2) lines.push(`\u26A0\uFE0F ${SUGGESTIONS_PARTIAL_NOTE}
+`);
   lines.push(`\u{1F4CB} **Top ${topActions.length} Recommended Actions**
 `);
   for (let i = 0; i < topActions.length; i++) {
@@ -50298,13 +50721,13 @@ var suggestCommand = new Command("suggest").description("Smart recommendations \
     const limit = parseInt(opts.limit, 10) || 5;
     const { start, end } = getDefaultDateRange();
     if (!opts.json) console.log("\n\u{1F914} Analyzing your account...\n");
-    const { suggestions, totalSuggestions } = await getSuggestions({ start, end });
+    const { suggestions, totalSuggestions, partial: partial2 } = await getSuggestions({ start, end });
     const topActions = suggestions.slice(0, limit);
     if (opts.json) {
-      console.log(formatJsonSuggestions(topActions, totalSuggestions));
+      console.log(formatJsonSuggestions(topActions, totalSuggestions, partial2 === true));
       return;
     }
-    console.log(formatTextSuggestions(topActions));
+    console.log(formatTextSuggestions(topActions, partial2 === true));
   })
 );
 
@@ -50327,7 +50750,7 @@ var openCommand2 = new Command("open").description(
 );
 
 // src/commands/report/index.ts
-var reportCommand = new Command("report").description("Invoice reports and analytics").addCommand(summaryCommand).addCommand(customersCommand).addCommand(itemsCommand).addCommand(dashboardCommand).addCommand(insightsCommand).addCommand(digestCommand).addCommand(suggestCommand).addCommand(openCommand2);
+var reportCommand = new Command("report").description("Invoice reports and analytics").addCommand(summaryCommand).addCommand(customersCommand).addCommand(itemsCommand).addCommand(invoicesCommand).addCommand(proposalsCommand).addCommand(owedCommand).addCommand(paymentsCommand2).addCommand(dashboardCommand).addCommand(insightsCommand).addCommand(digestCommand).addCommand(suggestCommand).addCommand(openCommand2);
 
 // src/core/auth/meetAppToken.ts
 var REFRESH_LEEWAY_MS = 6e4;
@@ -50740,7 +51163,7 @@ var listCommand6 = new Command("list").description(
     };
     let filteredData;
     if (isSearch) {
-      const MAX_PAGES = 50;
+      const MAX_PAGES3 = 50;
       let pageCursor = page;
       const matched = [];
       let lastResponse = null;
@@ -50763,7 +51186,7 @@ var listCommand6 = new Command("list").description(
         }
         totalPages = Number(resp?.getBookings?.pagination?.totalPages ?? 1);
         pageCursor++;
-      } while (pageCursor <= totalPages && pageCursor <= MAX_PAGES);
+      } while (pageCursor <= totalPages && pageCursor <= MAX_PAGES3);
       filteredData = {
         ...lastResponse,
         getBookings: {
@@ -50777,7 +51200,7 @@ var listCommand6 = new Command("list").description(
             // Diagnostic: how many meetings we scanned to find these.
             // Useful for the agent to know if we hit the safety cap.
             scannedTotal: scanned,
-            hitMaxPages: pageCursor > MAX_PAGES && pageCursor <= totalPages
+            hitMaxPages: pageCursor > MAX_PAGES3 && pageCursor <= totalPages
           }
         }
       };
@@ -50882,6 +51305,9 @@ Page ${page} of ${pages} (${items} total, ${perPage} per page)
     if (deal.updatedAt) {
       output2 += this.listItem("Last updated", this.formatDate(deal.updatedAt));
     }
+    if (deal.ownerUserId) {
+      output2 += this.listItem("Owner ID", deal.ownerUserId);
+    }
     if (deal.description) {
       output2 += this.listItem("Description", deal.description);
     }
@@ -50921,6 +51347,14 @@ Page ${page} of ${pages} (${items} total, ${perPage} per page)
     }
     return output2;
   }
+  /** The board's stages in order: what the user calls each, and the key commands take. */
+  formatStages(stages) {
+    const rows = stages.map((s, i) => {
+      const role = i === 0 ? " \u2014 new deals start here" : isClosedStage(s.key) ? " \u2014 closed" : "";
+      return `${i + 1}. ${s.label} \`${s.key}\` ${s.color}${role}`;
+    });
+    return [`# Deal stages (${stages.length})`, "", ...rows, ""].join("\n");
+  }
   getCustomerLabel(c) {
     if (!c) return "\u2014";
     if (c.companyName) return c.companyName;
@@ -50943,24 +51377,18 @@ Page ${page} of ${pages} (${items} total, ${perPage} per page)
 // src/commands/deal/list.ts
 var listCommand7 = new Command("list").description("List deals (project pipelines)").option(
   "-s, --status <key>",
-  `Filter by stage key (${DEAL_STATUSES.join(", ")}). Omit to list all stages.`
-).option("--search <query>", "Free-text search across deal/customer fields").option("--include-deleted", "Include soft-deleted deals").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "25").option("--sort <field>", "Sort enum", "UPDATEDAT_DESC").option("--json", "Output raw JSON instead of formatted").action(
+  `Filter by stage key (see bookipi deal stages; the default board has ${DEAL_STATUSES.join(", ")}). Omit to list all stages.`
+).option("--board <name or id>", "Only the deals on this added board, by name or id (see bookipi deal board list); --status then takes one of its stages").option("--search <query>", "Free-text search across deal/customer fields").option("--include-deleted", "Include soft-deleted deals").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "25").option("--sort <field>", "Sort enum", "UPDATEDAT_DESC").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const { page, perPage } = parsePaging(opts);
-    let status;
-    if (opts.status) {
-      if (!DEAL_STATUSES.includes(opts.status)) {
-        failWith(`Invalid --status value '${opts.status}'. Valid keys: ${DEAL_STATUSES.join(", ")}`, { json: opts?.json });
-      }
-      status = opts.status;
-    }
     const data = await listDeals({
-      status,
+      status: opts.status,
       search: opts.search,
       includeDeleted: !!opts.includeDeleted,
       page,
       perPage,
-      sort: opts.sort
+      sort: opts.sort,
+      board: opts.board
     });
     const formatter = new DealFormatter();
     console.log(formatter.format(data, opts));
@@ -50979,8 +51407,10 @@ var PROJECT_CREATE_MUTATION = `
         value
         dueDate
         status
+        boardId
         updatedAt
         createdAt
+        ownerUserId
         customer {
           _id
           companyName
@@ -50995,6 +51425,7 @@ var PROJECT_CREATE_MUTATION = `
 async function createDeal(record2) {
   if (!record2.customerId) throw new Error("customerId is required");
   if (!record2.name) throw new Error("name is required");
+  if (record2.status !== void 0) await requireDealStage(record2.status);
   return bookipiGraphql({
     query: PROJECT_CREATE_MUTATION,
     variables: { record: record2 }
@@ -51009,8 +51440,8 @@ var createCommand7 = new Command("create").description(
   "Customer to link: handle (@c1), MongoDB ID, or name"
 ).requiredOption("-n, --name <text>", "Deal name (required)").option(
   "--key <stage>",
-  `Initial stage key (${DEAL_STATUSES.join(", ")}). Server defaults to 'leads' if omitted.`
-).option("--description <text>", "Deal description").option("--value <number>", "Deal value (numeric)").option("--due-date <iso>", "Due date (ISO datetime)").option(
+  `Initial stage key (see bookipi deal stages; the default board has ${DEAL_STATUSES.join(", ")}). Server defaults to 'leads' if omitted.`
+).option("--board <name>", "An added deal board to put the deal on, by name or id (see bookipi deal board list). Without --key the deal starts on that board's first stage. Leave out for the default board").option("--description <text>", "Deal description").option("--value <number>", "Deal value (numeric)").option("--due-date <iso>", "Due date (ISO datetime)").option("--owner <userId>", "Assign to a workspace member by user ID (see bookipi deal owner list)").option(
   "--data <json>",
   "Advanced: JSON object merged into the record (overrides other flags)"
 ).option("--json", "Output raw JSON instead of formatted").action(
@@ -51020,11 +51451,13 @@ var createCommand7 = new Command("create").description(
       customerId,
       name: opts.name
     };
-    if (opts.key) {
-      if (!DEAL_STATUSES.includes(opts.key)) {
-        failWith(`Invalid --key '${opts.key}'. Valid keys: ${DEAL_STATUSES.join(", ")}`, { json: opts?.json });
-      }
-      record2.status = opts.key;
+    if (opts.key) record2.status = opts.key;
+    if (opts.board) {
+      const board = await requireDealBoard(opts.board);
+      record2.boardId = board.id;
+      const first = board.stages[0]?.key;
+      if (!record2.status && first) record2.status = first;
+      else requireBoardStage(board, record2.status);
     }
     if (opts.description) record2.description = opts.description;
     if (opts.value !== void 0) {
@@ -51035,6 +51468,7 @@ var createCommand7 = new Command("create").description(
       record2.value = value;
     }
     if (opts.dueDate) record2.dueDate = opts.dueDate;
+    if (opts.owner) record2.ownerUserId = opts.owner;
     if (opts.data) {
       try {
         const extra = JSON.parse(opts.data);
@@ -51053,7 +51487,7 @@ var createCommand7 = new Command("create").description(
     const registry3 = HandleRegistry.getInstance();
     const handle = registry3.register("d", deal._id);
     if (opts.json) {
-      console.log(JSON.stringify(data, null, 2));
+      console.log(JSON.stringify(deal, null, 2));
       return;
     }
     const formatter = new DealFormatter();
@@ -51083,6 +51517,9 @@ var PROJECT_PIPELINES_UPDATE_MUTATION = `
         status
         updatedAt
         deleted
+        source
+        ownerUserId
+        nextAction
         customer {
           _id
           companyName
@@ -51095,6 +51532,10 @@ var PROJECT_PIPELINES_UPDATE_MUTATION = `
   }
 `;
 async function updateDeal(dealId, record2) {
+  if (record2.status !== void 0) await requireDealStage(record2.status);
+  return updateDealRecord(dealId, record2);
+}
+async function updateDealRecord(dealId, record2) {
   return bookipiGraphql({
     query: PROJECT_PIPELINES_UPDATE_MUTATION,
     variables: { filter: { _id: dealId }, record: record2 }
@@ -51106,8 +51547,8 @@ var updateCommand3 = new Command("update").description(
   "Update a deal \u2014 move it between stages, rename, set value/due date."
 ).argument("<id>", "Deal ID or handle (@d1)").option(
   "--key <stage>",
-  `Stage key to move the deal to (${DEAL_STATUSES.join(", ")})`
-).option("--name <text>", "Deal name").option("--description <text>", "Deal description").option("--value <number>", "Deal value (numeric)").option("--due-date <iso>", "Due date (ISO datetime)").option(
+  `Stage key to move the deal to (see bookipi deal stages; the default board has ${DEAL_STATUSES.join(", ")})`
+).option("--name <text>", "Deal name").option("--description <text>", "Deal description").option("--value <number>", "Deal value (numeric)").option("--due-date <iso>", "Due date (ISO datetime)").option("--owner <userId>", "Assign to a workspace member by user ID (see bookipi deal owner list)").option("--unassign-owner", "Remove the owner assignment").option(
   "--data <json>",
   "Advanced: JSON object merged into the record (overrides other flags)"
 ).option("--json", "Output raw JSON instead of formatted").action(
@@ -51115,12 +51556,7 @@ var updateCommand3 = new Command("update").description(
     const registry3 = HandleRegistry.getInstance();
     const dealId = registry3.resolve(id);
     const record2 = {};
-    if (opts.key) {
-      if (!DEAL_STATUSES.includes(opts.key)) {
-        failWith(`Invalid --key '${opts.key}'. Valid keys: ${DEAL_STATUSES.join(", ")}`, { json: opts?.json });
-      }
-      record2.status = opts.key;
-    }
+    if (opts.key) record2.status = opts.key;
     if (opts.name) record2.name = opts.name;
     if (opts.description) record2.description = opts.description;
     if (opts.value !== void 0) {
@@ -51131,6 +51567,8 @@ var updateCommand3 = new Command("update").description(
       record2.value = value;
     }
     if (opts.dueDate) record2.dueDate = opts.dueDate;
+    if (opts.owner) record2.ownerUserId = opts.owner;
+    else if (opts.unassignOwner) record2.ownerUserId = null;
     if (opts.data) {
       try {
         const extra = JSON.parse(opts.data);
@@ -51140,7 +51578,7 @@ var updateCommand3 = new Command("update").description(
       }
     }
     if (Object.keys(record2).length === 0) {
-      failWith("No fields to update. Pass --key, --name, --description, --value, --due-date, or --data.", { json: opts?.json });
+      failWith("No fields to update. Pass --key, --name, --description, --value, --due-date, --owner, --unassign-owner, or --data.", { json: opts?.json });
     }
     const data = await updateDeal(dealId, record2);
     const deal = data?.projectPipelinesUpdateOne?.record;
@@ -51160,8 +51598,454 @@ var updateCommand3 = new Command("update").description(
   })
 );
 
+// src/usecases/deal/deleteDeal.ts
+var CRM_DEALS_BULK_REMOVE_MUTATION = `
+  mutation CrmDealsBulkRemove($ids: [MongoID!]!) {
+    projectPipelinesBulkRemove(ids: $ids) {
+      removedIds
+      skippedIds
+    }
+  }
+`;
+async function deleteDeal(id) {
+  const data = await bookipiGraphql({
+    query: CRM_DEALS_BULK_REMOVE_MUTATION,
+    variables: { ids: [id] }
+  });
+  const result = data?.projectPipelinesBulkRemove;
+  const removed = result?.removedIds ?? [];
+  if (!removed.includes(id)) throw new Error(`Deal not found: ${id}`);
+  return { _id: id };
+}
+
+// src/commands/deal/delete.ts
+var deleteCommand4 = new Command("delete").description("Delete a deal by ID or handle (@d1) \u2014 moves to trash (soft delete). Needs --yes").argument("<id>", "Deal ID or handle (@d1) to delete").addOption(yesOption("delete this deal")).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const resolvedId = HandleRegistry.getInstance().resolve(id);
+    confirmDelete(opts, await previewDealDelete(resolvedId));
+    const record2 = await deleteDeal(resolvedId);
+    if (opts.json) {
+      console.log(JSON.stringify(record2, null, 2));
+    } else {
+      console.log(`\u2705 Deal moved to trash: ${record2._id || resolvedId}`);
+    }
+  })
+);
+
+// src/commands/deal/stages.ts
+var shown = (stages) => stages.map(({ key: key2, label, color }) => ({ key: key2, label, color }));
+function printStages(stages, json3, extra = {}) {
+  if (json3) {
+    console.log(JSON.stringify({ stages: shown(stages), ...extra.removed && { removed: shown(extra.removed) } }, null, 2));
+    return;
+  }
+  if (extra.note) console.log(`${extra.note}
+`);
+  console.log(new DealFormatter().formatStages(stages));
+}
+var setCommand = new Command("set").description(
+  "Replace the deal board's stages with the --stage list, in order. The first stage and the closed stages (closed_win, closed_lose) must stay, the closed ones last; at most 6 custom stages. Deals on a removed stage move to the first stage. Needs --yes"
+).option(
+  "--stage <key:label[:#rrggbb]>",
+  "One stage, repeated for each in board order, e.g. --stage site_visit:Site visit:#16BDCA. Keep an existing key to keep its deals; a new key adds a stage",
+  collectValues
+).addOption(yesOption("replace the deal stages; deals on removed stages move to the first stage")).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (opts) => {
+    const requested = (opts.stage ?? []).map(parseStageSpec);
+    const plan = planDealStages(await getDealStages(), requested);
+    requireConfirmation(opts, `change the deal stages. ${describeDealStagesPlan(plan)}`);
+    const stages = await setDealStages(plan.stages);
+    printStages(stages, opts.json === true, { removed: plan.removed, note: `\u2705 Deal stages updated. ${describeDealStagesPlan(plan)}` });
+  })
+);
+var stagesCommand = new Command("stages").description("List the company's deal stages in board order: label, key and colour. `deal stages set` changes them").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (opts) => {
+    printStages(await getDealStages(), opts.json === true);
+  })
+).addCommand(setCommand);
+
+// src/usecases/deal/deleteDealBoard.ts
+var DEAL_BOARD_REMOVE_MUTATION = `
+  mutation DealBoardRemove($boardId: MongoID!) {
+    projectPipelinesRemoveBoard(boardId: $boardId) {
+      statusCode
+      message
+    }
+  }
+`;
+async function deleteDealBoard(nameOrId, companyId) {
+  const board = await requireDealBoard(nameOrId, companyId);
+  const data = await bookipiGraphql({
+    query: DEAL_BOARD_REMOVE_MUTATION,
+    variables: { boardId: board.id },
+    ...companyId ? { companyId } : {}
+  });
+  const result = data?.projectPipelinesRemoveBoard;
+  if (!result || result.statusCode !== void 0 && result.statusCode >= 400) {
+    throw new Error(result?.message ?? "Bookipi did not confirm the board was deleted.");
+  }
+  return { id: board.id, name: board.name };
+}
+
+// src/commands/deal/board.ts
+var stagesOf = (stages) => stages.map(({ key: key2, label, color }) => ({ key: key2, label, color }));
+var shown2 = (board) => ({ id: board.id, name: board.name, stages: stagesOf(board.stages) });
+var line = (name, stages) => `- **${name}**: ${stages.map((s) => `${s.label} \`${s.key}\``).join(" \u2192 ")}`;
+var listCommand8 = new Command("list").description("List the company's deal boards with their stages: the default board, then the ones added beside it").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (opts) => {
+    const [stages, boards] = await Promise.all([getDealStages(), getDealBoards()]);
+    if (opts.json) {
+      console.log(JSON.stringify({ default: { stages: stagesOf(stages) }, boards: boards.map(shown2) }, null, 2));
+      return;
+    }
+    console.log([`# Deal boards (${boards.length + 1})`, "", line("Default board", stages), ...boards.map((board) => line(board.name, board.stages)), ""].join("\n"));
+  })
+);
+var setCommand2 = new Command("set").description(
+  "Add a deal board with the --stage list, in order, or restage the added board of that name. The default board and every other board stay as they are. At most 12 stages; a board that exists keeps its first stage and its closed stages, and deals on a removed stage move to its first stage. Needs --yes"
+).requiredOption("--name <name>", "The board's name, e.g. Jobs").option(
+  "--stage <key:label[:#rrggbb]>",
+  "One stage, repeated for each in board order, e.g. --stage quote_sent:Quote sent. End a new board with closed_win and closed_lose so won and lost deals are counted",
+  collectValues
+).addOption(yesOption("add or restage this deal board")).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (opts) => {
+    const requested = (opts.stage ?? []).map(parseStageSpec);
+    if (!requested.length) throw new ValidationError("Give the whole board, one --stage per stage, in order.");
+    const { boards, defaultName } = await readDealBoards();
+    const plan = planDealBoard(boards, opts.name, requested, defaultName);
+    requireConfirmation(opts, `${plan.existing ? "change" : "add"} a deal board. ${describeDealBoardPlan(plan)}`);
+    const board = await saveDealBoard(plan);
+    if (opts.json) {
+      console.log(JSON.stringify({ board: shown2(board), created: !plan.existing, ...plan.removed.length ? { removed: stagesOf(plan.removed) } : {} }, null, 2));
+      return;
+    }
+    console.log(`\u2705 ${describeDealBoardPlan(plan)}
+
+${line(board.name, board.stages)}
+
+\u{1F4A1} Put a deal on it with \`bookipi deal create --board "${board.name}" \u2026\`.`);
+  })
+);
+var deleteCommand5 = new Command("delete").description("Delete an added deal board. The default board cannot be deleted. Needs --yes").argument("<name-or-id>", "Name or ID of the board to delete").addOption(yesOption("delete this board")).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (nameOrId, opts) => {
+    const board = await requireDealBoard(nameOrId);
+    requireConfirmation(opts, `delete the board '${board.name}'`);
+    const gone = await deleteDealBoard(board.id);
+    if (opts.json) {
+      console.log(JSON.stringify({ deleted: { id: gone.id, name: gone.name } }, null, 2));
+      return;
+    }
+    console.log(`\u2705 Board '${gone.name}' deleted.`);
+  })
+);
+var boardCommand = new Command("board").description("The company's deal boards: `deal board list` shows them, `deal board set` adds one or restages it, `deal board delete` removes one").addCommand(listCommand8).addCommand(setCommand2).addCommand(deleteCommand5);
+
+// src/usecases/deal/getDealActivityCounts.ts
+var DEAL_ACTIVITY_COUNTS_QUERY = `
+  query ProfileOntologyTimelineCounts($filter: OntologyTimelineFilterInput) {
+    ontologyTimelineCounts(filter: $filter) {
+      total
+      buckets {
+        entityType
+        type
+        count
+      }
+    }
+  }
+`;
+async function getDealActivityCounts(dealId, companyId) {
+  const data = await bookipiGraphql({
+    query: DEAL_ACTIVITY_COUNTS_QUERY,
+    variables: { filter: { projectPipelineId: dealId } },
+    ...companyId ? { companyId } : {}
+  });
+  const result = data?.ontologyTimelineCounts;
+  return { total: result?.total ?? 0, buckets: result?.buckets ?? [] };
+}
+
+// src/commands/deal/activity.ts
+var activityCommand = new Command("activity").description("Show activity counts for a deal by ID or handle (@d1)").argument("<id>", "Deal ID or handle (@d1)").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const resolvedId = HandleRegistry.getInstance().resolve(id);
+    const { total, buckets } = await getDealActivityCounts(resolvedId);
+    if (opts.json) {
+      console.log(JSON.stringify({ total, buckets }, null, 2));
+      return;
+    }
+    console.log(`Total activity: ${total}`);
+    if (buckets.length === 0) {
+      console.log("No activity yet.");
+      return;
+    }
+    for (const b of buckets) {
+      console.log(`  ${b.type}${b.entityType ? ` (${b.entityType})` : ""}: ${b.count}`);
+    }
+  })
+);
+
+// src/usecases/deal/createNote.ts
+var NOTES_CREATE_ONE_MUTATION = `
+  mutation ProfileCrmNotesCreateOne($record: CreateOnenotesInput!) {
+    notesCreateOne(record: $record) {
+      record {
+        _id
+        parentType
+        parentId
+        body
+        createdAt
+        updatedAt
+      }
+    }
+  }
+`;
+async function createDealNote(dealId, body) {
+  const data = await bookipiGraphql({
+    query: NOTES_CREATE_ONE_MUTATION,
+    variables: { record: { body, parentId: dealId, parentType: "deal" } }
+  });
+  const record2 = data?.notesCreateOne?.record;
+  if (!record2) throw new Error("Note was not created \u2014 check the API response.");
+  return record2;
+}
+
+// src/usecases/deal/updateNote.ts
+var NOTES_UPDATE_ONE_MUTATION = `
+  mutation ProfileCrmNotesUpdateOne($record: UpdateOnenotesInput!, $filter: FilterUpdateOnenotesInput) {
+    notesUpdateOne(record: $record, filter: $filter) {
+      record {
+        _id
+        body
+        updatedAt
+      }
+    }
+  }
+`;
+async function updateDealNote(noteId, body) {
+  const data = await bookipiGraphql({
+    query: NOTES_UPDATE_ONE_MUTATION,
+    variables: { filter: { _id: noteId }, record: { body } }
+  });
+  const record2 = data?.notesUpdateOne?.record;
+  if (!record2) throw new Error(`Note not found: ${noteId}`);
+  return record2;
+}
+
+// src/usecases/deal/deleteNote.ts
+var NOTES_REMOVE_ONE_MUTATION = `
+  mutation ProfileCrmNotesRemoveOne($filter: FilterRemoveOnenotesInput!) {
+    notesRemoveOne(filter: $filter) {
+      recordId
+      record {
+        _id
+        body
+      }
+    }
+  }
+`;
+async function deleteDealNote(noteId) {
+  const data = await bookipiGraphql({
+    query: NOTES_REMOVE_ONE_MUTATION,
+    variables: { filter: { _id: noteId } }
+  });
+  const result = data?.notesRemoveOne;
+  if (!result?.recordId) throw new Error(`Note not found: ${noteId}`);
+  return result.record ?? { _id: result.recordId };
+}
+
+// src/commands/deal/note.ts
+var addCmd = new Command("add").description("Add a note to a deal").argument("<id>", "Deal ID or handle (@d1)").argument("<body>", "Note text").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, body, opts) => {
+    const resolvedId = HandleRegistry.getInstance().resolve(id);
+    const note = await createDealNote(resolvedId, body);
+    if (opts.json) {
+      console.log(JSON.stringify(note, null, 2));
+    } else {
+      console.log(`Note added: "${note.body}"`);
+    }
+  })
+);
+var updateCmd = new Command("update").description("Update a note's text by note ID").argument("<noteId>", "Note ID (from 'deal notes')").argument("<body>", "New note text").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (noteId, body, opts) => {
+    const note = await updateDealNote(noteId, body);
+    if (opts.json) {
+      console.log(JSON.stringify(note, null, 2));
+    } else {
+      console.log(`Note updated: "${note.body}"`);
+    }
+  })
+);
+var deleteCmd = new Command("delete").description("Delete a note by note ID").argument("<noteId>", "Note ID (from 'deal notes')").addOption(yesOption("delete this note")).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (noteId, opts) => {
+    requireConfirmation(opts, `delete note ${noteId}`);
+    const gone = await deleteDealNote(noteId);
+    if (opts.json) {
+      console.log(JSON.stringify(gone, null, 2));
+    } else {
+      console.log(`Note deleted: ${gone._id}`);
+    }
+  })
+);
+var noteCommand = new Command("note").description("Add, update, or delete a note on a deal").addCommand(addCmd).addCommand(updateCmd).addCommand(deleteCmd);
+
+// src/usecases/deal/listDealNotes.ts
+var DEAL_NOTES_QUERY = `
+  query ProfileOntologyTimeline(
+    $filter: OntologyTimelineFilterInput
+    $first: Int
+    $after: String
+    $sort: OntologyTimelineSort
+  ) {
+    ontologyTimelinePagination(filter: $filter, first: $first, after: $after, sort: $sort) {
+      items {
+        eventId
+        type
+        userId
+        timestamp
+        title
+        data
+        entity
+      }
+      pageInfo {
+        endCursor
+        hasNextPage
+      }
+    }
+  }
+`;
+async function listDealNotes(dealId, options = {}) {
+  const data = await bookipiGraphql({
+    query: DEAL_NOTES_QUERY,
+    ...options.companyId ? { companyId: options.companyId } : {},
+    variables: {
+      filter: { projectPipelineId: dealId, type: "NoteCreated" },
+      first: options.first ?? 20,
+      sort: "TIMESTAMP_DESC",
+      ...options.after ? { after: options.after } : {}
+    }
+  });
+  const page = data?.ontologyTimelinePagination;
+  const items = (page?.items ?? []).map((item) => {
+    const e = item.entity;
+    return { ...item, noteId: e?.id ?? null, body: e?.body ?? item.title ?? null };
+  });
+  return { items, pageInfo: page?.pageInfo ?? null };
+}
+
+// src/commands/deal/notes.ts
+var notesCommand = new Command("notes").description("List notes on a deal by ID or handle (@d1)").argument("<id>", "Deal ID or handle (@d1)").option("--limit <n>", "Number of notes to return (default 20)", "20").option("--after <cursor>", "Cursor from a previous page (pageInfo.endCursor)").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const resolvedId = HandleRegistry.getInstance().resolve(id);
+    const { items, pageInfo } = await listDealNotes(resolvedId, {
+      first: parseInt(opts.limit, 10) || 20,
+      ...opts.after ? { after: opts.after } : {}
+    });
+    if (opts.json) {
+      console.log(JSON.stringify({ items, pageInfo }, null, 2));
+      return;
+    }
+    if (items.length === 0) {
+      console.log("No notes found for this deal.");
+      return;
+    }
+    for (const note of items) {
+      const when = new Date(note.timestamp).toLocaleString();
+      const body = note.body ?? JSON.stringify(note.data ?? "");
+      const id2 = note.noteId ? ` (id: ${note.noteId})` : "";
+      console.log(`[${when}]${id2} ${body}`);
+    }
+    if (pageInfo?.hasNextPage) {
+      console.log(`
+\u2026 more notes available`);
+    }
+  })
+);
+
+// src/usecases/deal/setTags.ts
+var SET_TAGGED_OBJECT_TAGS_MUTATION = `
+  mutation ProfileCrmSetTaggedObjectTags(
+    $type: TaggedObjectType!
+    $objectId: MongoID!
+    $tags: [TaggedObjectTagInput!]!
+  ) {
+    setTaggedObjectTags(type: $type, objectId: $objectId, tags: $tags) {
+      statusCode
+      message
+    }
+  }
+`;
+async function setDealTags(dealId, tags) {
+  const data = await bookipiGraphql({
+    query: SET_TAGGED_OBJECT_TAGS_MUTATION,
+    variables: { type: "projectPipeline", objectId: dealId, tags }
+  });
+  const result = data?.setTaggedObjectTags;
+  if (!result || result.statusCode !== void 0 && result.statusCode >= 400) {
+    throw new Error(`Failed to set tags: ${result?.message ?? "no response from server"}`);
+  }
+}
+
+// src/commands/deal/tag.ts
+var tagCommand = new Command("tag").description(
+  'Set tags on a deal by ID or handle (@d1). Replaces all existing tags. Pass tags as comma-separated names, e.g. --tags "hot,priority"'
+).argument("<id>", "Deal ID or handle (@d1)").requiredOption("--tags <tags>", "Comma-separated tag names (replaces existing tags)").option("--color <hex>", "Hex color applied to all tags, e.g. #60a5fa").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const resolvedId = HandleRegistry.getInstance().resolve(id);
+    const names = opts.tags.split(",").map((t) => t.trim()).filter(Boolean);
+    const tags = names.map((name) => ({
+      name,
+      ...opts.color ? { color: opts.color } : {}
+    }));
+    await setDealTags(resolvedId, tags);
+    if (opts.json) {
+      console.log(JSON.stringify({ dealId: resolvedId, tags }, null, 2));
+    } else {
+      console.log(`\u2705 Tags set on deal: ${names.join(", ")}`);
+    }
+  })
+);
+
+// src/usecases/team/listOwners.ts
+var GET_CUSTOMER_OWNERS_QUERY = `
+  query GetCustomerOwners {
+    getCustomerOwners {
+      items { _id name email }
+    }
+  }
+`;
+async function listOwners() {
+  const data = await bookipiGraphql({ query: GET_CUSTOMER_OWNERS_QUERY });
+  const items = data?.getCustomerOwners?.items ?? [];
+  return items.filter((item) => item._id).map((item) => ({
+    id: item._id,
+    name: item.name ?? item._id,
+    email: item.email ?? null
+  }));
+}
+
+// src/commands/deal/owner.ts
+var listCommand9 = new Command("list").description("List workspace members that can be assigned as deal owners").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (opts) => {
+    const owners = await listOwners();
+    if (opts.json) {
+      console.log(JSON.stringify(owners, null, 2));
+      return;
+    }
+    if (owners.length === 0) {
+      console.log("No workspace members found.");
+      return;
+    }
+    console.log(`# Workspace Members (${owners.length})
+`);
+    for (const o of owners) {
+      const email3 = o.email ? ` <${o.email}>` : "";
+      console.log(`- ${o.name}${email3}  (ID: ${o.id})`);
+    }
+  })
+);
+var ownerCommand = new Command("owner").description("Manage deal ownership").addCommand(listCommand9);
+
 // src/commands/deal/index.ts
-var dealCommand = new Command("deal").description("Manage deals (project pipelines)").addCommand(listCommand7).addCommand(createCommand7).addCommand(updateCommand3);
+var dealCommand = new Command("deal").description("Manage deals (project pipelines)").addCommand(listCommand7).addCommand(createCommand7).addCommand(updateCommand3).addCommand(deleteCommand4).addCommand(stagesCommand).addCommand(boardCommand).addCommand(activityCommand).addCommand(noteCommand).addCommand(notesCommand).addCommand(tagCommand).addCommand(ownerCommand);
 
 // src/usecases/lead/suggestLeadFilters.ts
 var LEAD_SUGGEST_FILTERS_QUERY = `
@@ -51616,7 +52500,7 @@ async function listLeads(options = {}) {
 }
 
 // src/commands/lead/list.ts
-var listCommand8 = new Command("list").description("List leads saved in the CRM, with the contact details found for them").option(
+var listCommand10 = new Command("list").description("List leads saved in the CRM, with the contact details found for them").option(
   "--source <key>",
   `Only leads from one source (${LEAD_SOURCES.join(", ")}); lead_autopilot = prospects sourced by Lead Autopilot`
 ).option("--search <name>", "Match on the lead's name").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "25").option("--json", "Output raw JSON instead of formatted").action(
@@ -51667,7 +52551,7 @@ var limitsCommand = new Command("limits").description("Show the plan's daily and
 );
 
 // src/commands/lead/index.ts
-var leadCommand = new Command("lead").description("Find prospects: describe an audience, preview who matches, look one person up").addCommand(suggestCommand2).addCommand(filtersCommand).addCommand(previewCommand2).addCommand(enrichCommand).addCommand(listCommand8).addCommand(limitsCommand);
+var leadCommand = new Command("lead").description("Find prospects: describe an audience, preview who matches, look one person up").addCommand(suggestCommand2).addCommand(filtersCommand).addCommand(previewCommand2).addCommand(enrichCommand).addCommand(listCommand10).addCommand(limitsCommand);
 
 // src/usecases/signal/fragments.ts
 var SIGNAL_FIELDS = `
@@ -51790,7 +52674,7 @@ Page ${meta3.currentPage ?? 1} of ${meta3.pageCount ?? 1} (${meta3.itemCount ?? 
 };
 
 // src/commands/signal/list.ts
-var listCommand9 = new Command("list").description("List what the CRM noticed on the account: suggested next steps and notices").option("--status <key>", `One of ${SIGNAL_STATUSES.join(", ")} (default: pending)`).option("--entity <type>", `Only signals about one kind of record (${SIGNAL_ENTITY_TYPES.join(", ")})`).option("--entity-id <id>", "Only signals about this record (id or handle, e.g. @i1)").option("--pattern <id>", "Only signals raised by this rule, e.g. suggest-send-payment-reminder-v1").option("--sort <key>", `${SIGNAL_SORT_KEYS.join(" or ")}: most severe first, or newest first`, "severity").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "25").option("--json", "Output raw JSON instead of formatted").action(
+var listCommand11 = new Command("list").description("List what the CRM noticed on the account: suggested next steps and notices").option("--status <key>", `One of ${SIGNAL_STATUSES.join(", ")} (default: pending)`).option("--entity <type>", `Only signals about one kind of record (${SIGNAL_ENTITY_TYPES.join(", ")})`).option("--entity-id <id>", "Only signals about this record (id or handle, e.g. @i1)").option("--pattern <id>", "Only signals raised by this rule, e.g. suggest-send-payment-reminder-v1").option("--sort <key>", `${SIGNAL_SORT_KEYS.join(" or ")}: most severe first, or newest first`, "severity").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "25").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const json3 = opts.json === true;
     const { page, perPage } = parsePaging(opts);
@@ -51861,7 +52745,7 @@ var dismissCommand = new Command("dismiss").description("Mark a pending signal a
 );
 
 // src/commands/signal/index.ts
-var signalCommand = new Command("signal").description("Signals: what the CRM noticed on the timeline and suggests doing next").addCommand(listCommand9).addCommand(executeCommand).addCommand(dismissCommand);
+var signalCommand = new Command("signal").description("Signals: what the CRM noticed on the timeline and suggests doing next").addCommand(listCommand11).addCommand(executeCommand).addCommand(dismissCommand);
 
 // src/usecases/event/listEvents.ts
 var EVENT_ENTITY_TYPES = SIGNAL_ENTITY_TYPES;
@@ -51997,7 +52881,7 @@ More: run it again with the same options plus --after ${pageInfo.endCursor}
 
 // src/commands/event/list.ts
 var MAX_LIMIT = 100;
-var listCommand10 = new Command("list").description("List what happened on the account's CRM timeline: payments, signatures, replies, bookings").option("--type <type>", "Only this kind of event, e.g. InvoicePaid, PaymentReceived, ContractSigned, EmailReplied").option("--entity <type>", `Only events about one kind of record (${EVENT_ENTITY_TYPES.join(", ")})`).option("--entity-id <id>", "Only events about this record (id or handle, e.g. @i1)").option("--customer <id>", "Only events about this customer (id or handle, e.g. @c1)").option("--sort <key>", `${EVENT_SORT_KEYS.join(" or ")} first`, "newest").option("--after <cursor>", "Continue from the cursor a previous page printed").option("-l, --limit <number>", `Events per page, up to ${MAX_LIMIT}`, "20").option("--json", "Output raw JSON instead of formatted").action(
+var listCommand12 = new Command("list").description("List what happened on the account's CRM timeline: payments, signatures, replies, bookings").option("--type <type>", "Only this kind of event, e.g. InvoicePaid, PaymentReceived, ContractSigned, EmailReplied").option("--entity <type>", `Only events about one kind of record (${EVENT_ENTITY_TYPES.join(", ")})`).option("--entity-id <id>", "Only events about this record (id or handle, e.g. @i1)").option("--customer <id>", "Only events about this customer (id or handle, e.g. @c1)").option("--sort <key>", `${EVENT_SORT_KEYS.join(" or ")} first`, "newest").option("--after <cursor>", "Continue from the cursor a previous page printed").option("-l, --limit <number>", `Events per page, up to ${MAX_LIMIT}`, "20").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const json3 = opts.json === true;
     const first = parseLimit(opts);
@@ -52019,7 +52903,7 @@ var listCommand10 = new Command("list").description("List what happened on the a
 );
 
 // src/commands/event/index.ts
-var eventCommand = new Command("event").description("Events: what happened on the CRM timeline").addCommand(listCommand10);
+var eventCommand = new Command("event").description("Events: what happened on the CRM timeline").addCommand(listCommand12);
 
 // src/usecases/receptionist/getReceptionist.ts
 var RECEPTIONIST_DETAILS_FIELDS = `
@@ -52190,7 +53074,7 @@ ${questions.map((question, index) => `${index + 1}. ${cell(question)}`).join("\n
 ${this.createTable(["Type", "Calls", "Change"], rows.map(([label, count, pct2]) => [label, String(count), change(pct2)]), [1, 2])}`;
     if (result.summaries) {
       output2 += "\n## Summary\n";
-      output2 += result.summaries.length ? result.summaries.map((line) => `- ${cell(line)}`).join("\n") + "\n" : "No summary for this range.\n";
+      output2 += result.summaries.length ? result.summaries.map((line2) => `- ${cell(line2)}`).join("\n") + "\n" : "No summary for this range.\n";
     }
     return output2;
   }
@@ -52247,10 +53131,11 @@ ${fenced(lines.join("\n"))}`;
 ${CALLER_WORDS}
 ${fenced(call.transcript || "No transcript.")}`;
   }
-  formatDraft({ draft }) {
+  formatDraft({ draft, replacedRestaurant }) {
+    const replaced = replacedRestaurant ? "The restaurant receptionist draft was replaced by this general one. The published receptionist is unchanged until a publish.\n\n" : "";
     return `# Draft saved (not live yet)
 
-${this.details(draft)}
+${replaced}${this.details(draft)}
 Try it with \`receptionist open --page test\`. Going live is \`receptionist publish\`, which needs the user's go-ahead.
 `;
   }
@@ -52460,7 +53345,7 @@ async function changeCallStatus({ callId, status, companyId }) {
 
 // src/commands/receptionist/call.ts
 var MAX_LIMIT2 = 100;
-var listCommand11 = new Command("list").description("List the receptionist's calls, newest first").option("--search <text>", "Caller name or number").option("--caller <number>", "Only calls from exactly this number (E.164)").option("--type <types>", `Only calls of these kinds, comma-separated (${CALL_TYPES.join(", ")})`).option("--from <date>", "Only calls on/after this date (YYYY-MM-DD or ISO)").option("--to <date>", "Only calls on/before this date (YYYY-MM-DD or ISO)").option("--sort <key>", `Order of the list: ${CALL_SORT_KEYS.join(", ")}`, "newest").option("--page <number>", "Page number", "1").option("-l, --limit <number>", `Calls per page, up to ${MAX_LIMIT2}`, "20").option("--json", "Output raw JSON instead of formatted").action(
+var listCommand13 = new Command("list").description("List the receptionist's calls, newest first").option("--search <text>", "Caller name or number").option("--caller <number>", "Only calls from exactly this number (E.164)").option("--type <types>", `Only calls of these kinds, comma-separated (${CALL_TYPES.join(", ")})`).option("--from <date>", "Only calls on/after this date (YYYY-MM-DD or ISO)").option("--to <date>", "Only calls on/before this date (YYYY-MM-DD or ISO)").option("--sort <key>", `Order of the list: ${CALL_SORT_KEYS.join(", ")}`, "newest").option("--page <number>", "Page number", "1").option("-l, --limit <number>", `Calls per page, up to ${MAX_LIMIT2}`, "20").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const json3 = opts.json === true;
     const { page, perPage } = parsePaging(opts);
@@ -52497,7 +53382,7 @@ var statusCommand2 = new Command("status").description(`Set a call's follow-up s
     console.log(new ReceptionistFormatter().format({ kind: "callStatus", data: await changeCallStatus({ callId: id, status: key2 }) }, opts));
   })
 );
-var callCommand = new Command("call").description("Calls the receptionist answered").addCommand(listCommand11).addCommand(getCommand5).addCommand(readCommand).addCommand(statusCommand2);
+var callCommand = new Command("call").description("Calls the receptionist answered").addCommand(listCommand13).addCommand(getCommand5).addCommand(readCommand).addCommand(statusCommand2);
 
 // src/commands/receptionist/draft.ts
 import { readFileSync } from "node:fs";
@@ -52627,12 +53512,12 @@ function applyHours(draft, changes) {
   if (minutes(end) <= minutes(start)) throw new Error("--end must be after --start.");
   draft.businessInfo = { ...draft.businessInfo, hoursMode: "basic", openingHours: { start, end } };
 }
+var isRestaurant = (draft) => draft?.agentType === "restaurant";
 function mergeDraft(current, changes) {
-  const isNew = current === null;
-  const draft = withSections(current ?? NEW_DRAFT, changes.sections);
-  if (draft.agentType === "restaurant") {
-    throw new Error("This is a restaurant receptionist. Change its settings in the Bookipi web app.");
-  }
+  const base = isRestaurant(current) ? null : current;
+  const isNew = base === null;
+  const draft = withSections(base ?? NEW_DRAFT, changes.sections);
+  draft.agentType = "generic";
   const business = { ...draft.businessInfo };
   if (changes.businessName !== void 0) business.name = changes.businessName;
   if (changes.description !== void 0) business.description = changes.description;
@@ -52666,14 +53551,17 @@ function mergeDraft(current, changes) {
       !draft.businessInfo.businessDays?.length && "--days",
       !draft.businessInfo.openingHours && "--start and --end"
     ].filter(Boolean);
-    if (missing.length) throw new Error(`There is no draft yet, so a first one needs ${missing.join(", ")}.`);
+    if (missing.length) {
+      const why = isRestaurant(current) ? "The saved draft is a restaurant receptionist, which this command cannot edit, so a new general draft replaces it and" : "There is no draft yet, so a first one";
+      throw new Error(`${why} needs ${missing.join(", ")}.`);
+    }
   }
   return draft;
 }
 async function saveDraft(changes) {
   const { draft: current } = await readDraft(changes.companyId);
   const draft = mergeDraft(current, changes);
-  return { ...await initReceptionist(draft, true, changes.companyId), draft };
+  return { ...await initReceptionist(draft, true, changes.companyId), draft, replacedRestaurant: isRestaurant(current) };
 }
 
 // src/commands/receptionist/draft.ts
@@ -52884,111 +53772,6 @@ var summaryCommand2 = new Command("summary").description("The AI summary of the 
 // src/commands/receptionist/index.ts
 var receptionistCommand = new Command("receptionist").description("AI receptionist: its setup, calls, transcripts, call stats, draft, voice samples, test questions and publishing").addCommand(getCommand4).addCommand(statsCommand).addCommand(callCommand).addCommand(draftCommand).addCommand(publishCommand).addCommand(openCommand3).addCommand(voiceCommand).addCommand(testQuestionsCommand).addCommand(summaryCommand2);
 
-// src/usecases/proposal/listProposals.ts
-var PROPOSAL_STATUSES = [
-  "draft",
-  "saved",
-  "sent",
-  "read",
-  "accepted",
-  "declined",
-  "completed",
-  "terminated",
-  "unsuccessful"
-];
-var SEARCH_PROPOSALS_QUERY = `
-  query SearchProposals(
-    $filter: SearchFilterInput!
-    $paginate: SearchPaginateInput
-    $sort: String
-    $isProposalAi: Boolean = false
-  ) {
-    searchProposals(
-      filter: $filter
-      paginate: $paginate
-      sort: $sort
-      isProposalAi: $isProposalAi
-    ) {
-      pageInfo {${PAGE_INFO_FIELDS}      }
-      items {
-        _id
-        no
-        title
-        status
-        isDraft
-        archived
-        creationMethod
-        startDate
-        endDate
-        effectiveDate
-        expirationDate
-        viewedDate
-        clientSignedDate
-        paymentEnabled
-        hasUnsuccessfulPayment
-        taxInclusive
-        taxName
-        taxPercentage
-        taxName2
-        taxPercentage2
-        discount
-        discountPercentage
-        shippingCost
-        shippingNonTax
-        updatedAt
-        createdAt
-        serviceItems {
-          _id
-          name
-          price
-          quantity
-          totalAmount
-          billingType
-          recurringPeriodType
-          recurringPeriodFrequency
-        }
-        customer {
-          firstName
-          lastName
-          companyName
-          individualCompanyName
-        }
-        customerReference {
-          _id
-          email
-          companyName
-          individualCompanyName
-        }
-      }
-    }
-  }
-`;
-async function listProposals(options = {}) {
-  const {
-    status = [...PROPOSAL_STATUSES],
-    search,
-    isProposalAi = false,
-    page = 1,
-    perPage = 15,
-    sort = "createdAt_desc"
-  } = options;
-  const variables = {
-    filter: {
-      search: search ?? null,
-      status
-    },
-    paginate: { fetchAll: false, page, perPage },
-    sort,
-    isProposalAi
-  };
-  return bookipiGraphql({
-    query: SEARCH_PROPOSALS_QUERY,
-    variables,
-    // Per-call company scope — see getInvoice for why the MCP server needs it.
-    ...options.companyId ? { companyId: options.companyId } : {}
-  });
-}
-
 // src/core/formatters/ProposalFormatter.ts
 var ProposalFormatter = class extends BaseFormatter {
   registry;
@@ -53146,7 +53929,7 @@ Page ${page} of ${pages} (${items} total, ${perPage} per page)
 };
 
 // src/commands/proposal/list.ts
-var listCommand12 = new Command("list").description("List proposals").option(
+var listCommand14 = new Command("list").description("List proposals").option(
   "-s, --status <statuses>",
   `Comma-separated list of statuses to filter by (${PROPOSAL_STATUSES.join(", ")})`
 ).option("--search <query>", "Free-text search across proposal/customer fields").option("--ai-only", "Only AI-generated proposals").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "15").option("--sort <field>", "Sort string", "createdAt_desc").option("--json", "Output raw JSON instead of formatted").action(
@@ -53280,21 +54063,16 @@ async function resolveItem2(ref) {
     };
   }
   if (/^[a-f0-9]{24}$/i.test(ref)) {
-    const item = await getItemById(ref);
+    const item = await findItemById(ref);
     if (!item) throw new Error(`Item ${ref} not found.`);
     return lineFromItem(item);
   }
-  const search = await listItems({ search: ref, perPage: 5 });
-  const matches = search.searchItems?.items ?? [];
-  if (matches.length > 0) {
-    const exact = matches.find(
-      (i) => String(i["name"] ?? "").toLowerCase() === ref.trim().toLowerCase()
-    );
-    return lineFromItem(exact ?? matches[0]);
-  }
-  throw new Error(
-    `Item "${ref}" not found. Pass an existing item id, or state the line outright as { name, price, quantity }.`
-  );
+  const match = await matchItemByName(ref);
+  if ("item" in match) return lineFromItem(match.item);
+  const { similar } = match;
+  throw new RecordsNotFound([
+    { kind: "item", name: ref, ...similar.length ? { similar } : {} }
+  ]);
 }
 async function draftProposal(input2) {
   if (!input2.items || input2.items.length === 0) {
@@ -53365,7 +54143,7 @@ var generateCommand = new Command("generate").description(
   "Business description / AI prompt \u2014 describes who the proposal is for and what it covers"
 ).option(
   "--item <value>",
-  "Service item: handle (@t1), MongoDB ID, JSON, or name. Repeatable.",
+  "Service item: handle (@t1), MongoDB ID, JSON, or exact name (any other name stops with the similar ones). Repeatable.",
   (val, items) => {
     items.push(val);
     return items;
@@ -53644,7 +54422,7 @@ async function deleteProposal(id) {
 }
 
 // src/commands/proposal/delete.ts
-var deleteCommand4 = new Command("delete").description("Delete a proposal by ID or handle (@p1) \u2014 moves to trash (soft delete). Needs --yes").argument("<id>", "Proposal ID or handle (@p1) to delete").addOption(yesOption("delete this proposal")).option("--json", "Output raw JSON instead of formatted").action(
+var deleteCommand6 = new Command("delete").description("Delete a proposal by ID or handle (@p1) \u2014 moves to trash (soft delete). Needs --yes").argument("<id>", "Proposal ID or handle (@p1) to delete").addOption(yesOption("delete this proposal")).option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (id, opts) => {
     const registry3 = HandleRegistry.getInstance();
     const resolvedId = registry3.resolve(id);
@@ -53726,96 +54504,57 @@ async function sendProposal(opts) {
   });
 }
 
-// src/usecases/deal/getDeal.ts
-var PROJECT_PIPELINES_ONE_QUERY = `
-  query ProjectPipelinesOne($_id: MongoID!) {
-    projectPipelinesOne(filter: { _id: $_id }) {
-      _id
-      name
-      description
-      value
-      dueDate
-      status
-      updatedAt
-      deleted
-      customer {
-        _id
-        companyName
-        firstName
-        lastName
-        email
-      }
-    }
-  }
-`;
-async function getDealById(id) {
-  const data = await bookipiGraphql({
-    query: PROJECT_PIPELINES_ONE_QUERY,
-    variables: { _id: id }
-  });
-  return data?.projectPipelinesOne ?? null;
-}
-
 // src/usecases/deal/advanceDealStage.ts
-var STAGE_ORDER2 = {
-  leads: 0,
-  qualified: 1,
-  meeting: 2,
-  proposal: 3,
-  contract: 4,
-  closed_win: 5,
-  closed_lose: 6
-};
-var TERMINAL_STAGES = /* @__PURE__ */ new Set(["closed_win", "closed_lose"]);
 async function advanceDealStage(dealId, target) {
   if (!dealId) {
     return { advanced: false, reason: "no-deal-id" };
   }
-  const deal = await getDealById(dealId);
+  const [deal, stages] = await Promise.all([getDealById(dealId), getDealStages()]);
   if (!deal) {
     return { advanced: false, reason: "deal-not-found", dealId };
   }
-  const current = deal.status;
+  const from = deal.status;
   const dealName = deal.name;
-  if (!DEAL_STATUSES.includes(current)) {
-    return {
-      advanced: false,
-      reason: "current-key-non-standard",
-      from: current,
-      to: target,
-      dealId,
-      ...dealName !== void 0 && { dealName }
-    };
-  }
-  const currentKey = current;
-  if (TERMINAL_STAGES.has(currentKey)) {
-    return {
-      advanced: false,
-      reason: "deal-is-terminal",
-      from: currentKey,
-      to: target,
-      dealId,
-      ...dealName !== void 0 && { dealName }
-    };
-  }
-  if (STAGE_ORDER2[currentKey] >= STAGE_ORDER2[target]) {
-    return {
-      advanced: false,
-      reason: "already-at-or-past-target",
-      from: currentKey,
-      to: target,
-      dealId,
-      ...dealName !== void 0 && { dealName }
-    };
-  }
-  await updateDeal(dealId, { status: target });
+  const skip = (reason) => ({
+    advanced: false,
+    reason,
+    from,
+    to: target,
+    dealId,
+    ...dealName !== void 0 && { dealName }
+  });
+  if (isClosedStage(from)) return skip("deal-is-terminal");
+  const order = (await stagesOfBoard(deal.boardId, stages)).map((s) => s.key);
+  if (!order.includes(from)) return skip("current-stage-not-on-board");
+  if (!order.includes(target)) return skip("target-not-on-board");
+  if (order.indexOf(from) >= order.indexOf(target)) return skip("already-at-or-past-target");
+  await updateDealRecord(dealId, { status: target });
   return {
     advanced: true,
-    from: currentKey,
+    from,
     to: target,
     dealId,
     ...dealName !== void 0 && { dealName }
   };
+}
+async function stagesOfBoard(boardId, defaultStages) {
+  if (typeof boardId !== "string" || !boardId) return defaultStages;
+  const board = (await getDealBoards().catch(() => [])).find((one) => one.id === boardId);
+  return board?.stages ?? defaultStages;
+}
+function describeAdvance(result, target, hints = {}) {
+  if (result.advanced) return `Deal '${result.dealName ?? "unnamed"}' moved: ${result.from} \u2192 ${result.to}.`;
+  const from = result.from ?? "?";
+  const reasons = {
+    "no-deal-id": "No linked deal \u2014 skipped stage update.",
+    "deal-not-found": "Linked deal not found \u2014 skipped.",
+    "already-at-or-past-target": `Deal already at '${from}' (>= ${target}) \u2014 no change needed.`,
+    "deal-is-terminal": `Deal is terminal ('${from}') \u2014 leaving alone.`,
+    "current-stage-not-on-board": `Deal's stage '${from}' is not on the company's board \u2014 leaving alone.`,
+    "target-not-on-board": `This company's board has no '${target}' stage \u2014 leaving the deal at '${from}'.`
+  };
+  const hint = hints[result.reason];
+  return hint ? `${reasons[result.reason]} ${hint}` : reasons[result.reason];
 }
 
 // src/commands/proposal/send.ts
@@ -53855,28 +54594,11 @@ var sendCommand3 = new Command("send").description(
         const proposal = await getProposalById(resolvedId);
         const dealId = proposal?.projectPipelineId ?? null;
         const result2 = await advanceDealStage(dealId, "proposal");
-        if (result2.advanced) {
-          registry3.register("d", result2.dealId);
-          advanceNote = `Deal '${result2.dealName ?? "unnamed"}' moved: ${result2.from} \u2192 ${result2.to}.`;
-        } else {
-          switch (result2.reason) {
-            case "no-deal-id":
-              advanceNote = "No linked deal \u2014 skipped stage update.";
-              break;
-            case "deal-not-found":
-              advanceNote = "Linked deal not found \u2014 skipped.";
-              break;
-            case "already-at-or-past-target":
-              advanceNote = `Deal already at '${result2.from}' (>= proposal) \u2014 no change needed.`;
-              break;
-            case "deal-is-terminal":
-              advanceNote = `Deal is terminal ('${result2.from}') \u2014 leaving alone. Re-opening the deal would need to be explicit.`;
-              break;
-            case "current-key-non-standard":
-              advanceNote = `Deal at custom stage '${result2.from}' \u2014 leaving alone. Move it manually if needed.`;
-              break;
-          }
-        }
+        if (result2.advanced) registry3.register("d", result2.dealId);
+        advanceNote = describeAdvance(result2, "proposal", {
+          "deal-is-terminal": "Re-opening the deal would need to be explicit.",
+          "current-stage-not-on-board": "Move it manually if needed."
+        });
       } catch (e) {
         advanceNote = `(Stage update failed: ${e.message}. The proposal was still sent successfully.)`;
       }
@@ -53918,7 +54640,7 @@ Server: ${result.message} (status ${result.statusCode ?? "?"})`);
 );
 
 // src/commands/proposal/index.ts
-var proposalCommand = new Command("proposal").description("Manage proposals").addCommand(listCommand12).addCommand(generateCommand).addCommand(updateCommand4).addCommand(duplicateCommand2).addCommand(deleteCommand4).addCommand(sendCommand3);
+var proposalCommand = new Command("proposal").description("Manage proposals").addCommand(listCommand14).addCommand(generateCommand).addCommand(updateCommand4).addCommand(duplicateCommand2).addCommand(deleteCommand6).addCommand(sendCommand3);
 
 // src/core/auth/signitToken.ts
 var REFRESH_LEEWAY_MS2 = 6e4;
@@ -54188,7 +54910,7 @@ Page ${page} of ${pages} (${items} total, ${perPage} per page)
 };
 
 // src/commands/contract/list.ts
-var listCommand13 = new Command("list").description("List eSign contracts (documents)").option(
+var listCommand15 = new Command("list").description("List eSign contracts (documents)").option(
   "-s, --status <values>",
   `Comma-separated list of statuses to filter by (${CONTRACT_STATUSES.join(", ")})`
 ).option(
@@ -54574,27 +55296,7 @@ var sendCommand4 = new Command("send").description(
         try {
           const dealId = registry3.resolve(opts.deal);
           const result = await advanceDealStage(dealId, "contract");
-          if (result.advanced) {
-            advanceNote = `Deal '${result.dealName ?? "unnamed"}' moved: ${result.from} \u2192 ${result.to}.`;
-          } else {
-            switch (result.reason) {
-              case "no-deal-id":
-                advanceNote = "No linked deal \u2014 skipped stage update.";
-                break;
-              case "deal-not-found":
-                advanceNote = "Linked deal not found \u2014 skipped.";
-                break;
-              case "already-at-or-past-target":
-                advanceNote = `Deal already at '${result.from}' (>= contract) \u2014 no change needed.`;
-                break;
-              case "deal-is-terminal":
-                advanceNote = `Deal is terminal ('${result.from}') \u2014 leaving alone.`;
-                break;
-              case "current-key-non-standard":
-                advanceNote = `Deal at custom stage '${result.from}' \u2014 leaving alone.`;
-                break;
-            }
-          }
+          advanceNote = describeAdvance(result, "contract");
         } catch (e) {
           advanceNote = `(Stage update failed: ${e.message}. The contract was still sent successfully.)`;
         }
@@ -54618,6 +55320,19 @@ Status: ${updated?.status ?? "?"}`);
       console.log(`
 \u{1F4CD} ${advanceNote}`);
     }
+  })
+);
+
+// src/commands/contract/open.ts
+var RECORD_ID = /^[0-9a-f]{24}$/i;
+var openCommand4 = new Command("open").description("Mint an authenticated link to a contract's editor in the Bookipi web app, to read it, add signers and place signatures. The link signs the user in (short-lived); changes and sends nothing").argument("<id>", "Contract ID or handle (@k1)").option("--json", "Output raw JSON { url }").action(
+  withErrors(async (id, opts) => {
+    const contractId = HandleRegistry.getInstance().resolve(id);
+    if (!RECORD_ID.test(contractId)) throw new Error(`"${id}" is not a contract id or a known handle. Run \`bookipi contract list\` to see the contracts.`);
+    const url2 = await buildAuthenticatedUrl(contractEditUrl(contractId));
+    console.log(opts.json ? JSON.stringify({ url: url2 }, null, 2) : `\u{1F517} **Open the contract in Bookipi:** ${url2}
+
+\u{1F4A1} The link signs you in automatically (short-lived).`);
   })
 );
 
@@ -54742,7 +55457,7 @@ var fromTemplateCommand = new Command("from-template").description("Start a new 
 );
 
 // src/commands/contract/index.ts
-var contractCommand = new Command("contract").description("Manage eSign contracts (documents)").addCommand(listCommand13).addCommand(uploadCommand2).addCommand(sendCommand4).addCommand(templatesCommand).addCommand(saveTemplateCommand).addCommand(fromTemplateCommand);
+var contractCommand = new Command("contract").description("Manage eSign contracts (documents)").addCommand(listCommand15).addCommand(uploadCommand2).addCommand(sendCommand4).addCommand(openCommand4).addCommand(templatesCommand).addCommand(saveTemplateCommand).addCommand(fromTemplateCommand);
 
 // src/usecases/meeting/getCustomerWhoami.ts
 var CUSTOMER_WHOAMI_QUERY = `
@@ -54821,6 +55536,7 @@ var CompanyFormatter = class extends BaseFormatter {
       `Phone: ${company.phoneNumber ?? "not set"}`,
       `Email: ${company.email ?? "not set"}`,
       `Website: ${company.website ?? "not set"}`,
+      `Business type: ${company.businessType ? `${company.businessType.label} (${company.businessType.code})` : "not set"}`,
       `Logo: ${company.logoUrl ?? "none"}`,
       ""
     ].join("\n");
@@ -54839,40 +55555,8 @@ var CompanyFormatter = class extends BaseFormatter {
   }
 };
 
-// src/usecases/company/getCompanyDetails.ts
-var LOGO_BASE = "https://s3.amazonaws.com/bookipi/";
-var text = (value) => {
-  const trimmed = typeof value === "string" ? value.trim() : "";
-  return trimmed || null;
-};
-function addressLines(company) {
-  const address = company.address ?? {};
-  const streets = [["address1", company.a1], ["address2", company.a2], ["address3", company.a3]].map(([part, older]) => text(address[part] != null ? address[part] : older));
-  const locality = [address.city, address.state, address.zip].map(text).filter((part) => part !== null).join(" ");
-  return [...streets, text(locality), text(address.country)].filter((line) => line !== null);
-}
-function companyDetails(company) {
-  const logoExists = company.logoExists === true;
-  return {
-    _id: company._id,
-    name: text(company.name),
-    email: text(company.displayEmail) ?? text(company.email),
-    phoneNumber: text(company.phoneNumber),
-    businessNumber: text(company.businessNumber),
-    abbrBusinessNumber: text(company.abbrBusinessNumber),
-    website: text(company.website),
-    addressLines: addressLines(company),
-    logoExists,
-    logoUrl: logoExists && /^[a-f0-9]{24}$/.test(company._id) ? `${LOGO_BASE}${company._id}/logo.jpg` : null
-  };
-}
-async function getCompanyDetails(companyId) {
-  const company = await getCompanyRenderContext(companyId);
-  return company ? companyDetails(company) : null;
-}
-
 // src/commands/company/get.ts
-var getCommand6 = new Command("get").description("Show the active company's details as its documents print them: name, business number, address, contact, website and logo").option("--json", "Output raw JSON instead of formatted").action(
+var getCommand6 = new Command("get").description("Show the active company's details as its documents print them: name, business number, address, contact, website, business type and logo").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const company = await getCompanyDetails();
     if (opts.json) {
@@ -54903,7 +55587,7 @@ async function listCompanies() {
 }
 
 // src/commands/company/list.ts
-var listCommand14 = new Command("list").description("List all companies on this account and show the current default").option("--json", "Output raw JSON instead of formatted").action(
+var listCommand16 = new Command("list").description("List all companies on this account and show the current default").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const result = await listCompanies();
     if (opts.json) {
@@ -55054,7 +55738,7 @@ async function setDefaultCompany(idOrName) {
 }
 
 // src/commands/company/set.ts
-var setCommand = new Command("set").description("Set the default company by ID or name").argument("<id-or-name>", "Company _id (24-char hex) or name (case-insensitive)").option("--json", "Output raw JSON instead of formatted").action(
+var setCommand3 = new Command("set").description("Set the default company by ID or name").argument("<id-or-name>", "Company _id (24-char hex) or name (case-insensitive)").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (idOrName, opts) => {
     if (idOrName.trim() === "") {
       failWith("Company id or name cannot be empty.", { json: opts?.json });
@@ -55075,66 +55759,6 @@ var setCommand = new Command("set").description("Set the default company by ID o
     }
   })
 );
-
-// src/usecases/company/updateCompany.ts
-var ADDRESS_PARTS = ["address1", "address2", "address3", "city", "state", "zip"];
-var WEBSITE_MAX = 2048;
-var UPDATE_COMPANY_MUTATION = `
-  mutation companiesUpdateById($record: UpdateOneByIdInput!) {
-    companiesUpdateById(record: $record) {
-      recordId
-    }
-  }
-`;
-var changesAddress = (address = {}) => ADDRESS_PARTS.some((part) => address[part] !== void 0);
-function companyChangesRecord(changes) {
-  const record2 = {};
-  if (changes.name !== void 0) {
-    const name = changes.name.trim();
-    if (!name) throw new Error("The company name cannot be empty.");
-    record2.name = name;
-  }
-  if (changes.businessNumber !== void 0) record2.businessNumber = changes.businessNumber.trim();
-  if (changes.businessNumberLabel !== void 0) record2.abbrBusinessNumber = changes.businessNumberLabel.trim();
-  if (changes.phone !== void 0) record2.phoneNumber = changes.phone.trim();
-  if (changes.email !== void 0) {
-    const email3 = changes.email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email3)) throw new Error(`"${changes.email}" is not an email address.`);
-    record2.displayEmail = email3;
-  }
-  if (changes.website !== void 0) {
-    const website = changes.website.trim();
-    const protocol = URL.canParse(website) ? new URL(website).protocol : "";
-    if (website && (protocol !== "https:" && protocol !== "http:" || website.length > WEBSITE_MAX)) {
-      throw new Error(`"${changes.website}" is not a web address. Give it in full, e.g. https://example.com.`);
-    }
-    record2.website = website;
-  }
-  if (Object.keys(record2).length === 0 && !changesAddress(changes.address)) throw new Error("No fields to update. Give at least one option.");
-  return record2;
-}
-var kept = (value) => typeof value === "string" ? value : "";
-function mergedAddress(current, changes) {
-  const now2 = current ?? {};
-  return {
-    ...Object.fromEntries(ADDRESS_PARTS.map((part) => [part, changes[part]?.trim() ?? kept(now2[part])])),
-    country: kept(now2.country)
-  };
-}
-async function updateCompanyRecord(record2) {
-  const data = await bookipiGraphql({ query: UPDATE_COMPANY_MUTATION, variables: { record: record2 } });
-  if (!data?.companiesUpdateById?.recordId) throw new Error("Bookipi did not confirm the change to the company.");
-}
-async function updateCompany(changes) {
-  const record2 = companyChangesRecord(changes);
-  if (changes.address && changesAddress(changes.address)) {
-    record2.address = mergedAddress((await requireCompanyRenderContext()).address, changes.address);
-  }
-  await updateCompanyRecord(record2);
-  const updated = await getCompanyDetails();
-  if (!updated) throw new Error("The company was changed, but its details could not be read back.");
-  return updated;
-}
 
 // src/usecases/company/companyStyle.ts
 var STYLE_COLORS = { white: "#ffffff", blue: "#437EF7", green: "#31C48D", orange: "#FF8A4C" };
@@ -55213,7 +55837,7 @@ var styleCommand = new Command("style").description(
 var PROPOSAL_VALID_MAX_DAYS = 36524;
 var NO_DUE_DATE = -1;
 function companyTerms(company) {
-  const lines = [company.paymentInstruction1, company.paymentInstruction2, company.paymentInstruction3].map((line) => typeof line === "string" ? line.trim() : "").filter(Boolean);
+  const lines = [company.paymentInstruction1, company.paymentInstruction2, company.paymentInstruction3].map((line2) => typeof line2 === "string" ? line2.trim() : "").filter(Boolean);
   const due = company.dueIn;
   return {
     invoiceDueDays: typeof due === "number" && due >= 0 ? due : null,
@@ -55271,8 +55895,11 @@ var termsCommand = new Command("terms").description(
 
 // src/commands/company/update.ts
 var updateCommand5 = new Command("update").description(
-  "Change the active company's details as its documents print them: name, business number, address, phone, email and website. Only the options given are changed; pass an empty string to clear one (the name and the email cannot be cleared). The country is not changed here."
-).option("--name <name>", "Business name").option("--business-number <number>", "Business or tax number, e.g. an ABN").option("--business-number-label <label>", "What the business number is called on documents, e.g. ABN").option("--phone <phone>", "Phone number").option("--email <email>", "The email customers see. It also becomes the company's own email").option("--website <url>", "Website address in full, e.g. https://example.com").option("--address1 <line>", "Address line 1").option("--address2 <line>", "Address line 2").option("--address3 <line>", "Address line 3").option("--city <city>", "City or suburb").option("--state <state>", "State or region").option("--zip <code>", "Postcode or ZIP").option("--json", "Output raw JSON instead of formatted").action(
+  "Change the active company's details as its documents print them: name, business number, address, phone, email, website and business type. Only the options given are changed; pass an empty string to clear one (the name and the email cannot be cleared). The country is not changed here."
+).option("--name <name>", "Business name").option("--business-number <number>", "Business or tax number, e.g. an ABN").option("--business-number-label <label>", "What the business number is called on documents, e.g. ABN").option("--phone <phone>", "Phone number").option("--email <email>", "The email customers see. It also becomes the company's own email").option("--website <url>", "Website address in full, e.g. https://example.com").option(
+  "--business-type <code-or-name>",
+  `Business type, by code or name: ${BUSINESS_TYPES.map((t) => `${t.code} ${t.label}`).join("; ")}`
+).option("--address1 <line>", "Address line 1").option("--address2 <line>", "Address line 2").option("--address3 <line>", "Address line 3").option("--city <city>", "City or suburb").option("--state <state>", "State or region").option("--zip <code>", "Postcode or ZIP").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const changes = {
       name: opts.name,
@@ -55281,6 +55908,7 @@ var updateCommand5 = new Command("update").description(
       phone: opts.phone,
       email: opts.email,
       website: opts.website,
+      businessType: opts.businessType,
       address: Object.fromEntries(ADDRESS_PARTS.map((part) => [part, opts[part]]))
     };
     checked(() => companyChangesRecord(changes), opts.json);
@@ -55295,7 +55923,33 @@ var updateCommand5 = new Command("update").description(
 );
 
 // src/commands/company/index.ts
-var companyCommand = new Command("company").description("Manage the active company").addCommand(getCommand6).addCommand(listCommand14).addCommand(setCommand).addCommand(updateCommand5).addCommand(logoCommand).addCommand(styleCommand).addCommand(termsCommand);
+var companyCommand = new Command("company").description("Manage the active company").addCommand(getCommand6).addCommand(listCommand16).addCommand(setCommand3).addCommand(updateCommand5).addCommand(logoCommand).addCommand(styleCommand).addCommand(termsCommand);
+
+// src/usecases/website/websiteIdentity.ts
+var text = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
+function websiteIdentity(record2, site, companyName) {
+  const fromSite = site?.businessData ?? {};
+  const siteName = text(fromSite.businessName);
+  const siteDescription = text(fromSite.businessDescription);
+  const recordName = text(record2?.businessName);
+  const recordDescription = text(record2?.businessDescription);
+  const name = siteName ?? text(companyName) ?? recordName;
+  const outdated = [];
+  if (name !== null && name !== recordName) outdated.push("name");
+  if (siteDescription !== null && siteDescription !== recordDescription) outdated.push("description");
+  return {
+    businessName: name,
+    // The record's description goes only with the record's name.
+    businessDescription: siteDescription ?? (name === recordName ? recordDescription : null),
+    outdated
+  };
+}
+function outdatedRecordNote(identity) {
+  const fields = identity?.outdated ?? [];
+  if (fields.length === 0) return null;
+  const what = fields.length === 2 ? "name and description" : fields[0];
+  return `The website record still has an older ${what}, from when the site was first created; the name and description shown are the site's own.`;
+}
 
 // src/commands/website/index.ts
 import { writeFileSync as writeFileSync2, readFileSync as readFileSync2 } from "node:fs";
@@ -55362,15 +56016,6 @@ var sessions2 = new CallerCache();
 function builderSession(stale) {
   return sessions2.get(mintBuilderSession, stale);
 }
-function websiteIdFromToken(token) {
-  try {
-    const payload = (token.split(".")[1] ?? "").replace(/-/g, "+").replace(/_/g, "/");
-    const json3 = Buffer.from(payload, "base64").toString("utf-8");
-    return JSON.parse(json3)?.sub?.websiteId ?? null;
-  } catch {
-    return null;
-  }
-}
 function builderRateLimitError(res) {
   const retryAfter = Number(res.headers.get("retry-after"));
   let when = "in a little while";
@@ -55404,25 +56049,25 @@ async function classifyBuilderDenial(res) {
     summary: `${res.status}${message || text2 ? ` \u2014 ${(message || text2).slice(0, 200)}` : ""}`
   };
 }
-var NO_WEBSITE_YET = `This company doesn't have a website yet, so there is nothing to build or edit. Create it first \u2014 open the Website Builder in the Bookipi web app (${config.BOOKIPI_WEB_URL}/web-builder), or \`bookipi website create\` in the CLI \u2014 then try again.`;
 async function mintBuilderSession() {
-  let data;
-  try {
-    data = await bookipiGraphql({
-      query: "mutation { manageWebsite { websiteLink } }"
-    });
-  } catch (err2) {
-    if (err2 instanceof Error && /no existing website/i.test(err2.message)) {
-      throw new Error(NO_WEBSITE_YET);
-    }
-    throw err2;
+  const auth = await getWebAuthParams();
+  const data = await bookipiGraphql({
+    query: "mutation { generateWebBuilderToken { token businessId } }",
+    ...auth ? { extraHeaders: { "x-auth-token": auth.authToken } } : {}
+  });
+  const minted = data?.generateWebBuilderToken;
+  if (!minted?.token) {
+    throw new Error(
+      "Bookipi returned no website builder session \u2014 cannot reach the builder service."
+    );
   }
-  const raw = data?.manageWebsite?.websiteLink;
-  if (!raw) throw new Error(NO_WEBSITE_YET);
-  const link = new URL(raw);
-  const token = link.searchParams.get("token");
-  if (!token) throw new Error("Builder link carried no token \u2014 cannot authenticate to the builder service.");
-  return { origin: link.origin, endpoint: `${link.origin}/graphql`, token };
+  const origin = config.AIWB_URL;
+  return {
+    origin,
+    endpoint: `${origin}/graphql`,
+    token: minted.token,
+    businessId: minted.businessId ?? null
+  };
 }
 var BUILDER_TIMEOUT_MS = 12e4;
 var BUILDER_CHAT_TIMEOUT_MS = 3e5;
@@ -55430,7 +56075,7 @@ async function builderFetch(request, timeoutMs = BUILDER_TIMEOUT_MS) {
   let pending = builderSession();
   let session = await pending;
   let lastDenial = "";
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt2 = 0; attempt2 < 2; attempt2++) {
     const { url: url2, method, headers, body } = request(session);
     try {
       const res = await fetch(url2, {
@@ -55439,7 +56084,7 @@ async function builderFetch(request, timeoutMs = BUILDER_TIMEOUT_MS) {
         headers: {
           ...forwardedIpHeaders(),
           ...headers,
-          cookie: `token=${session.token}`,
+          authorization: `Bearer ${session.token}`,
           platform: "web"
         },
         signal: AbortSignal.timeout(timeoutMs)
@@ -55512,10 +56157,10 @@ function builderRestPostText(path11, body) {
   return builderRestWrite("POST", path11, body, "text");
 }
 async function getBuilderWebsiteId() {
-  return websiteIdFromToken((await builderSession()).token);
+  return (await builderSession()).businessId;
 }
-async function getBuilderOrigin() {
-  return (await builderSession()).origin;
+function publishedSiteUrl(siteUrl) {
+  return `${config.AIWB_PAGES_URL}/${siteUrl}`;
 }
 async function builderGraphql({
   query,
@@ -56359,14 +57004,9 @@ async function getWebsiteDraft() {
 async function getV4Site() {
   const websiteId = await getBuilderWebsiteId();
   if (!websiteId) return null;
-  let drafts;
-  try {
-    drafts = await builderRest(
-      `/api/v4/site-drafts?businessId=${websiteId}`
-    );
-  } catch {
-    return null;
-  }
+  const drafts = await builderRest(
+    `/api/v4/site-drafts?businessId=${websiteId}`
+  );
   if (!Array.isArray(drafts) || drafts.length === 0) return null;
   const newest = [...drafts].sort(
     (a, b) => new Date(b.updatedAt ?? 0).getTime() - new Date(a.updatedAt ?? 0).getTime()
@@ -56375,9 +57015,16 @@ async function getV4Site() {
   return site ?? newest;
 }
 async function getWebsiteContent() {
-  const site = await getV4Site();
-  if (site) return { format: "v4", site };
-  return { format: "classic", draft: await getWebsiteDraft() };
+  return { format: "v4", site: await getV4Site() };
+}
+function statusWebsite(website, content) {
+  if (!website) return null;
+  if (!content) return { ...website, isPublished: null };
+  if (content.format !== "v4" || !content.site) return null;
+  return { ...website, isPublished: isSitePublished(content.site) };
+}
+function isSitePublished(site) {
+  return Boolean(site.publishedAt);
 }
 function countWebsiteContent(content) {
   if (content?.format === "v4") {
@@ -56420,6 +57067,27 @@ function decodeEntities(s) {
     (_, n) => String.fromCodePoint(parseInt(n, 16))
   ).replace(/&[a-zA-Z]+;/g, (m) => HTML_ENTITIES[m] ?? m);
 }
+function extensionText(tag) {
+  const raw = tag.match(/\sdata-props=(?:"([^"]*)"|'([^']*)')/i);
+  let props;
+  try {
+    props = JSON.parse(decodeEntities(raw?.[1] ?? raw?.[2] ?? ""));
+  } catch {
+    return " ";
+  }
+  if (!props || typeof props !== "object" || Array.isArray(props)) return " ";
+  const { heading, title, ...rest } = props;
+  const head = [heading, title].find((v) => typeof v === "string" && v.trim() !== "");
+  const lines = [];
+  collectLegoText(rest, lines, 0, false);
+  const body = lines.flatMap((line2) => line2.split("\n")).map((line2) => `
+${line2.trim()}`);
+  return `${head ? `
+
+\xA7H\xA7${head}` : ""}${body.join("")}
+`;
+}
+var EXTENSION_TAG = /<aiwb-extension\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
 function htmlToLines(html) {
   let s = html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ");
   const title = s.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim();
@@ -56427,17 +57095,17 @@ function htmlToLines(html) {
     /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i
   )?.[1];
   s = s.replace(/[\s\S]*<body[^>]*>/i, "").replace(/<\/body>[\s\S]*/i, "");
-  s = s.replace(/<(h[1-6])[^>]*>/gi, "\n\n\xA7H\xA7").replace(/<li[^>]*>/gi, "\n\u2022 ").replace(/<(p|div|section|br|tr|blockquote|footer|header)[^>]*>/gi, "\n").replace(/<[^>]+>/g, " ");
+  s = s.replace(EXTENSION_TAG, extensionText).replace(/<(h[1-6])[^>]*>/gi, "\n\n\xA7H\xA7").replace(/<li[^>]*>/gi, "\n\u2022 ").replace(/<(p|div|section|br|tr|blockquote|footer|header)[^>]*>/gi, "\n").replace(/<[^>]+>/g, " ");
   const lines = [];
   if (title) lines.push(`Title: ${decodeEntities(title)}`);
   if (metaDesc) lines.push(`Meta description: ${decodeEntities(metaDesc)}`);
   for (const rawLine of s.split("\n")) {
-    const line = decodeEntities(rawLine).replace(/\s+/g, " ").trim();
-    if (!line) continue;
-    if (line.startsWith("\xA7H\xA7")) {
-      lines.push("", `### ${line.slice(3).trim()}`);
+    const line2 = decodeEntities(rawLine).replace(/\s+/g, " ").trim();
+    if (!line2) continue;
+    if (line2.startsWith("\xA7H\xA7")) {
+      lines.push("", `### ${line2.slice(3).trim()}`);
     } else {
-      lines.push(line);
+      lines.push(line2);
     }
   }
   return lines;
@@ -56447,7 +57115,7 @@ function summarizeV4Site(site) {
   const biz = site.businessData ?? {};
   out.push(`# ${biz.businessName || "Website"} \u2014 v4 site`);
   out.push(
-    `Status: ${site.publishedAt ? `published (${String(site.publishedAt).slice(0, 10)})` : "draft"}${site.siteUrl ? ` \xB7 public URL slug: ${site.siteUrl}` : ""}`
+    `Status: ${isSitePublished(site) ? `published (${String(site.publishedAt).slice(0, 10)})` : "draft"}${site.siteUrl ? ` \xB7 public URL slug: ${site.siteUrl}` : ""}`
   );
   const bizBits = [
     biz.tagline && `Tagline: ${biz.tagline}`,
@@ -56464,6 +57132,7 @@ function summarizeV4Site(site) {
   return out.join("\n");
 }
 function summarizeWebsiteContent(content) {
+  if (content.format === "v4" && !content.site) return "This company has no website yet.";
   return content.format === "v4" ? summarizeV4Site(content.site) : summarizeDraft(content.draft);
 }
 var LEGO_TEXT_KEYS = /* @__PURE__ */ new Set([
@@ -56486,7 +57155,7 @@ var LEGO_TEXT_KEYS = /* @__PURE__ */ new Set([
   "address",
   "buttontext"
 ]);
-var isLegoNoise = (s) => /^(https?:\/\/|#[0-9a-fA-F]{3,8}$|[a-f0-9]{24}$|data:)/.test(s) || !/\S/.test(s);
+var isNonTextValue = (s) => /^(https?:\/\/|#[0-9a-fA-F]{3,8}$|[a-f0-9]{24}$|data:|(rgba?|hsla?|var)\()/.test(s) || !/\S/.test(s);
 function collectLegoText(node2, out, depth, keysOnly) {
   if (node2 == null || depth > 8) return;
   if (Array.isArray(node2)) {
@@ -56497,7 +57166,7 @@ function collectLegoText(node2, out, depth, keysOnly) {
   for (const [key2, value] of Object.entries(node2)) {
     if (typeof value === "string") {
       const v = value.trim();
-      if (!v || isLegoNoise(v)) continue;
+      if (!v || isNonTextValue(v)) continue;
       const contentKey = LEGO_TEXT_KEYS.has(key2.toLowerCase());
       if (contentKey || !keysOnly && v.length >= 12 && v.includes(" ")) {
         out.push(`  ${v}`);
@@ -56513,7 +57182,7 @@ function legoLines(block) {
     try {
       parsed = JSON.parse(block);
     } catch {
-      return isLegoNoise(block) ? [] : [`  ${block}`];
+      return isNonTextValue(block) ? [] : [`  ${block}`];
     }
   }
   const lines = [];
@@ -56737,26 +57406,27 @@ async function recommendTemplates(prompt) {
   );
   return Array.isArray(data?.templates) ? data.templates : [];
 }
-async function createSiteDraft(templateSiteId, businessData) {
-  const data = await builderRestPost("/api/v4/site-drafts", {
-    templateSiteId,
-    businessData
+async function startSiteGeneration(templateId, business) {
+  const data = await builderRestPost("/api/v4/generate/async", {
+    prompt: generationPrompt(business),
+    referenceUrls: [],
+    images: [],
+    templateId
   });
-  const siteId = data?.siteId ?? data?._id ?? data?.id;
-  if (!siteId) {
-    throw new Error("Creating the site draft returned no siteId.");
+  const siteId = data?.siteId;
+  const jobId = data?.jobId;
+  if (!siteId || !jobId) {
+    throw new Error("Starting website generation returned no siteId or jobId.");
   }
-  return siteId;
+  return { siteId: String(siteId), jobId: String(jobId) };
 }
-async function applyBusinessData(siteId) {
-  const data = await builderRestPost("/api/v4/apply-business-data/async", {
-    siteId
-  });
-  const jobId = data?.jobId ?? data?._id ?? data?.id;
-  if (!jobId) {
-    throw new Error("Starting content generation returned no jobId.");
-  }
-  return jobId;
+function generationPrompt(business) {
+  return [
+    "## Business Context",
+    `Business Name: ${business.businessName}`,
+    "Key Services / Products:",
+    business.businessDescription
+  ].join("\n");
 }
 async function generateSitePage(siteId, description, opts = {}) {
   const data = await builderRestPost("/api/v4/chat/apply", {
@@ -56780,6 +57450,23 @@ async function generateSitePage(siteId, description, opts = {}) {
 function toSiteUrlSlug(name) {
   return String(name).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 63);
 }
+function publishSlug(input2) {
+  if (input2.explicit) return input2.explicit;
+  const live = input2.site?.siteUrl;
+  if (typeof live === "string" && live) return live;
+  return toSiteUrlSlug(websiteIdentity(input2.record, input2.site, input2.companyName).businessName ?? "");
+}
+async function resolvePublishSlug(site, explicit, readRecord = getWebsiteInfo) {
+  const live = typeof site?.siteUrl === "string" && site.siteUrl;
+  const named = typeof site?.businessData?.businessName === "string" && site.businessData.businessName.trim();
+  const info = explicit || live || named ? null : await readRecord();
+  return publishSlug({
+    explicit,
+    site,
+    record: info?.website ?? null,
+    companyName: info?.companyName ?? null
+  });
+}
 async function publishSite(siteId, siteUrl) {
   return await builderRestPost(`/api/v4/site-drafts/${siteId}/publish`, {
     siteUrl
@@ -56790,6 +57477,9 @@ async function getJob(jobId) {
 }
 async function getSiteDraft(siteId) {
   return await builderRest(`/api/v4/site-drafts/${siteId}`) ?? await builderRest(`/api/v4/site-drafts/site/${siteId}`);
+}
+function draftHasStylesheet(draft) {
+  return /<style[\s>]|<link\b[^>]*rel=["']?stylesheet/i.test(draft?.headHtml ?? "");
 }
 var DEFAULT_BASE_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -56821,7 +57511,7 @@ async function waitForJob(jobId, opts = {}) {
     job = await getJob(jobId);
   }
   const status = job?.status ?? "unknown";
-  const failed = status === "error" || status === "failed";
+  const failed = status === "error" || status === "failed" || status === "cancelled";
   return {
     status,
     done: status !== "running",
@@ -56831,14 +57521,37 @@ async function waitForJob(jobId, opts = {}) {
 }
 
 // src/usecases/website/askWebsiteChat.ts
+function optionText(raw) {
+  if (typeof raw === "string") return raw.trim() || null;
+  if (raw && typeof raw === "object") {
+    const o = raw;
+    for (const key2 of ["label", "value", "text", "title"]) {
+      if (typeof o[key2] === "string" && o[key2].trim()) return o[key2];
+    }
+  }
+  return null;
+}
+function clarifyQuestion(raw) {
+  if (!raw || typeof raw.question !== "string" || !raw.question.trim()) return null;
+  const options = Array.isArray(raw.options) ? raw.options.map(optionText) : [];
+  return {
+    question: raw.question,
+    options: options.filter((o) => o !== null),
+    recommended: optionText(raw.recommended)
+  };
+}
+function clarifyQuestions(payload) {
+  const raw = Array.isArray(payload?.questions) ? payload.questions : [payload];
+  return raw.map(clarifyQuestion).filter((q) => q !== null);
+}
 function parseChatStream(stream) {
   const toolNames = /* @__PURE__ */ new Map();
   const textParts = [];
   const proposals = [];
-  let clarify = null;
-  for (const line of stream.split(/\r?\n/)) {
-    if (!line.startsWith("data:")) continue;
-    const payload = line.slice(5).trim();
+  const clarifyByCall = /* @__PURE__ */ new Map();
+  for (const line2 of stream.split(/\r?\n/)) {
+    if (!line2.startsWith("data:")) continue;
+    const payload = line2.slice(5).trim();
     if (!payload || payload === "[DONE]") continue;
     let event;
     try {
@@ -56855,15 +57568,17 @@ function parseChatStream(stream) {
         if (event.toolCallId && event.toolName) {
           toolNames.set(String(event.toolCallId), String(event.toolName));
         }
+        if (event.type === "tool-input-available" && event.toolName === "clarify") {
+          const questions2 = clarifyQuestions(event.input);
+          if (questions2.length) clarifyByCall.set(String(event.toolCallId ?? ""), questions2);
+        }
         break;
       case "tool-output-available": {
         const tool = toolNames.get(String(event.toolCallId ?? "")) ?? "";
         const output2 = event.output;
-        if (tool === "clarify" && output2?.question) {
-          clarify = {
-            question: String(output2.question),
-            options: Array.isArray(output2.options) ? output2.options.map(String) : []
-          };
+        if (tool === "clarify") {
+          const questions2 = clarifyQuestions(output2);
+          if (questions2.length) clarifyByCall.set(String(event.toolCallId ?? ""), questions2);
         } else if (output2 && typeof output2 === "object" && output2.proposed === true) {
           proposals.push({
             tool,
@@ -56879,7 +57594,8 @@ function parseChatStream(stream) {
         );
     }
   }
-  return { text: textParts.join("").trim(), proposals, clarify };
+  const questions = [...clarifyByCall.values()].flat();
+  return { text: textParts.join("").trim(), proposals, clarify: questions.length ? { questions } : null };
 }
 async function askWebsiteChat(siteId, instruction, opts = {}) {
   const stream = await builderRestPostText("/api/v4/chat", {
@@ -57092,13 +57808,11 @@ async function generateSite(input2) {
     throw new Error("No template recommendations came back for this business.");
   }
   const template = templates[0];
-  say(`Creating a draft from "${template.name}"\u2026`);
-  const siteId = await createSiteDraft(template._id, {
+  say(`Generating your site from "${template.name}"\u2026`);
+  const { siteId, jobId } = await startSiteGeneration(template._id, {
     businessName: input2.name,
     businessDescription: description
   });
-  say("Generating your content\u2026");
-  const jobId = await applyBusinessData(siteId);
   if (input2.wait === false) {
     return {
       siteId,
@@ -57115,15 +57829,19 @@ async function generateSite(input2) {
       `Generation failed${error62 ? ` \u2014 ${error62}` : ` (status: ${status})`}. Open the builder to retry or tweak it.`
     );
   }
+  const draft = done ? await getSiteDraft(siteId) : null;
+  if (done && !draftHasStylesheet(draft)) {
+    throw new Error(
+      `The website builder finished draft ${siteId} ` + (draft ? "with no stylesheet, so it would open unstyled" : "but it could not be read back") + `. Nothing was published. Generate again, or contact Bookipi support with draft id ${siteId}.`
+    );
+  }
   return {
     siteId,
     jobId,
     status,
     done,
     templateName: template.name,
-    // Only fetched when the job actually finished; a half-built draft renders
-    // as a broken page, which reads as a bug rather than as "still working".
-    draft: done ? await getSiteDraft(siteId) : null
+    draft
   };
 }
 async function addSitePage(input2) {
@@ -57195,17 +57913,23 @@ async function writeSitePreview(draft, opts) {
   };
 }
 var statusCommand4 = new Command("status").description(
-  "Show the active company's website: business name/description, published state, page/section count, domain + domain status. Cross-checks the published flag against actual content, so a deleted-but-still-published site reports as empty rather than live. Reports plainly when no website exists yet."
+  "Show the active company's website: business name/description, published state, page/section count, domain + domain status. Reads the published state from the site itself and checks it against actual content, so a deleted-but-still-published site reports as empty rather than live, and an unreadable site as unknown. Reports plainly when no website exists yet."
 ).option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
-    const { companyName, website } = await getWebsiteInfo();
+    const { companyName, website: record2 } = await getWebsiteInfo();
+    let website = record2;
     let content = null;
     let contentError = null;
+    let identity = website ? websiteIdentity(website, null) : null;
     if (website) {
       try {
-        content = countWebsiteContent(await getWebsiteContent());
+        const raw = await getWebsiteContent();
+        website = statusWebsite(website, raw);
+        content = website ? countWebsiteContent(raw) : null;
+        identity = website && raw.format === "v4" ? websiteIdentity(website, raw.site, companyName) : null;
       } catch (err2) {
         contentError = err2?.message ?? String(err2);
+        website = statusWebsite(website, null);
       }
     }
     if (opts.json) {
@@ -57214,6 +57938,7 @@ var statusCommand4 = new Command("status").description(
           {
             companyName,
             website,
+            identity,
             content,
             ...contentError ? { contentError } : {}
           },
@@ -57232,17 +57957,18 @@ var statusCommand4 = new Command("status").description(
       return;
     }
     const emptyButPublished = website.isPublished && content?.isEmpty;
-    console.log(`# Website \u2014 ${website.businessName || companyName}
+    console.log(`# Website \u2014 ${identity?.businessName || companyName}
 `);
     let status;
-    if (emptyButPublished) {
+    if (website.isPublished === null) {
+      status = "\u2754 unknown \u2014 couldn't read the site";
+    } else if (emptyButPublished) {
       status = "\u26A0\uFE0F published, but the site has no content";
     } else if (website.isPublished) {
       status = "\u{1F7E2} published";
     } else {
       status = "\u{1F7E1} draft (not published)";
     }
-    if (contentError) status += " \u2014 content not verified";
     console.log(`- Status: ${status}`);
     if (content) {
       const bits = [`${content.pages} page${content.pages === 1 ? "" : "s"}`];
@@ -57256,8 +57982,8 @@ var statusCommand4 = new Command("status").description(
     console.log(
       `- Domain: ${website.domain || "(none connected)"}${website.domainStatus ? ` \u2014 ${website.domainStatus}` : ""}`
     );
-    if (website.businessDescription) {
-      console.log(`- Description: ${website.businessDescription}`);
+    if (identity?.businessDescription) {
+      console.log(`- Description: ${identity.businessDescription}`);
     }
     if (website.businessEmail) {
       console.log(`- Contact email: ${website.businessEmail}`);
@@ -57265,15 +57991,18 @@ var statusCommand4 = new Command("status").description(
     if (website.updatedAt) {
       console.log(`- Last updated: ${website.updatedAt}`);
     }
+    const outdated = outdatedRecordNote(identity);
+    if (outdated) console.log(`
+\u2139\uFE0F ${outdated}`);
     if (emptyButPublished) {
       console.log(
         `
-\u26A0\uFE0F The website record is still marked published, but there's nothing on it \u2014 this is what a deleted site looks like. Run \`bookipi website generate\` to build a new one, or open the builder to finish clearing it.`
+\u26A0\uFE0F The site is marked published, but there's nothing on it \u2014 this is what a deleted site looks like. Run \`bookipi website generate\` to build a new one, or open the builder to finish clearing it.`
       );
     } else if (contentError) {
       console.log(
         `
-\u26A0\uFE0F Couldn't read the site's content to confirm the published state (${contentError}). The flag above is the record's, unverified.`
+\u26A0\uFE0F Couldn't read the site to tell whether it is published (${contentError}). Try again in a moment.`
       );
     }
     console.log(
@@ -57282,7 +58011,7 @@ var statusCommand4 = new Command("status").description(
     );
   })
 );
-var openCommand4 = new Command("open").description(
+var openCommand5 = new Command("open").description(
   "Mint an authenticated link into the website builder (edit the existing website). The link carries a short-lived token."
 ).option("--json", "Output raw JSON { websiteLink }").action(
   withErrors(async (opts) => {
@@ -57488,14 +58217,21 @@ var askCommand = new Command("ask").description(
         return;
       }
       console.log(`\u2753 The website AI needs more detail before it changes anything:`);
-      console.log(`
-**${outcome.clarify.question}**`);
-      for (const option of outcome.clarify.options) {
-        console.log(`- ${option}`);
+      for (const question of outcome.clarify.questions) {
+        console.log(`
+**${question.question}**`);
+        for (const option of question.options) {
+          console.log(`- ${option}${option === question.recommended ? " (recommended)" : ""}`);
+        }
+        if (question.recommended && !question.options.includes(question.recommended)) {
+          console.log(`Recommended: ${question.recommended}`);
+        }
       }
+      const first = outcome.clarify.questions[0];
+      const example = first?.recommended ?? first?.options[0] ?? "\u2026";
       console.log(
         `
-\u{1F4A1} Re-run with the answer folded in, e.g. \`bookipi website ask "${instruction} \u2014 ${outcome.clarify.options[0] ?? "\u2026"}"\`.`
+\u{1F4A1} Re-run with the answer folded in, e.g. \`bookipi website ask "${instruction} \u2014 ${example}"\`.`
       );
       return;
     }
@@ -57603,7 +58339,7 @@ ${outcome.text}`);
   })
 );
 var publishCommand2 = new Command("publish").description(
-  '\u{1F534} PUBLISH the current AI-built (v4) website to the PUBLIC internet at <builder>/v4/pages/<slug>. Ask the user to confirm before running this \u2014 it makes the site visible to anyone with the link. Re-publishing updates the live site in place. The URL slug defaults to the business name ("Acme Cafe" \u2192 acme-cafe); pass --url to choose another.'
+  '\u{1F534} PUBLISH the current AI-built (v4) website to the PUBLIC internet at its Bookipi address, builder.bookipi.com/pages/<slug>. Ask the user to confirm before running this \u2014 it makes the site visible to anyone with the link. Re-publishing updates the live site in place. The URL slug defaults to the business name ("Acme Cafe" \u2192 acme-cafe); pass --url to choose another.'
 ).option(
   "--url <slug>",
   "URL slug to publish under (default: derived from the business name). Re-publish with the same slug to update the live site."
@@ -57618,10 +58354,7 @@ var publishCommand2 = new Command("publish").description(
     }
     const draft = site;
     const siteId = String(draft._id ?? "");
-    const businessName = String(
-      draft.businessData?.businessName ?? ""
-    );
-    const slug = opts.url || draft.siteUrl || toSiteUrlSlug(businessName);
+    const slug = await resolvePublishSlug(draft, opts.url);
     if (!slug) {
       failWith(
         "Couldn't work out a URL for this site \u2014 pass one with --url <slug>.",
@@ -57630,8 +58363,7 @@ var publishCommand2 = new Command("publish").description(
     }
     console.error(`\u2022 Publishing to ${slug}\u2026`);
     const result = await publishSite(siteId, slug);
-    const origin = await getBuilderOrigin().catch(() => "");
-    const liveUrl = origin ? `${origin}/v4/pages/${result.siteUrl ?? slug}` : "";
+    const liveUrl = publishedSiteUrl(String(result.siteUrl ?? slug));
     const pagePaths = Array.isArray(result.pagePaths) ? result.pagePaths : [];
     if (opts.json) {
       console.log(
@@ -57681,30 +58413,6 @@ var previewCommand4 = new Command("preview").description(
     if (opts.open) opts.full = true;
     const site = await getV4Site();
     if (!site) {
-      const classic = await getWebsiteDraft().catch(() => null);
-      if (classic) {
-        const link = await getWebsiteManageLink().catch(() => "");
-        if (opts.json) {
-          console.log(
-            JSON.stringify(
-              { format: "classic", rendered: false, builderLink: link },
-              null,
-              2
-            )
-          );
-          return;
-        }
-        console.log(
-          `\u2139\uFE0F This company's website isn't an AI-built (v4) site, so there's no page layout to render as a preview.`
-        );
-        console.log(
-          `
-\u{1F4A1} Run \`bookipi website content\` to read what it says, or open it in the builder to view/edit:`
-        );
-        if (link) console.log(`
-\u{1F517} **Open your website builder:** ${link}`);
-        return;
-      }
       failWith(
         "No website found for this company. Run 'bookipi website generate' to build one, or 'bookipi website create' to set one up.",
         { json: opts?.json }
@@ -57957,7 +58665,7 @@ var analyticsCommand = new Command("analytics").description(
     console.log(summarizeAnalytics(analytics));
   })
 );
-var websiteCommand = new Command("website").description("The company's AI-built website (status, builder links)").addCommand(statusCommand4).addCommand(contentCommand).addCommand(analyticsCommand).addCommand(openCommand4).addCommand(createCommand8).addCommand(generateCommand2).addCommand(addPageCommand).addCommand(askCommand).addCommand(publishCommand2).addCommand(previewCommand4).addCommand(pageCommand).addCommand(pagesCommand).addCommand(updateCommand6);
+var websiteCommand = new Command("website").description("The company's AI-built website (status, builder links)").addCommand(statusCommand4).addCommand(contentCommand).addCommand(analyticsCommand).addCommand(openCommand5).addCommand(createCommand8).addCommand(generateCommand2).addCommand(addPageCommand).addCommand(askCommand).addCommand(publishCommand2).addCommand(previewCommand4).addCommand(pageCommand).addCommand(pagesCommand).addCommand(updateCommand6);
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v3/helpers/util.js
 var util;
@@ -64176,8 +64884,8 @@ var Doc = class {
     const lines = content.split("\n").filter((x) => x);
     const minIndent = Math.min(...lines.map((x) => x.length - x.trimStart().length));
     const dedented = lines.map((x) => x.slice(minIndent)).map((x) => " ".repeat(this.indent * 2) + x);
-    for (const line of dedented) {
-      this.content.push(line);
+    for (const line2 of dedented) {
+      this.content.push(line2);
     }
   }
   compile() {
@@ -87269,16 +87977,16 @@ var ReadBuffer = class {
     if (index === -1) {
       return null;
     }
-    const line = this._buffer.toString("utf8", 0, index).replace(/\r$/, "");
+    const line2 = this._buffer.toString("utf8", 0, index).replace(/\r$/, "");
     this._buffer = this._buffer.subarray(index + 1);
-    return deserializeMessage(line);
+    return deserializeMessage(line2);
   }
   clear() {
     this._buffer = void 0;
   }
 };
-function deserializeMessage(line) {
-  return JSONRPCMessageSchema.parse(JSON.parse(line));
+function deserializeMessage(line2) {
+  return JSONRPCMessageSchema.parse(JSON.parse(line2));
 }
 function serializeMessage(message) {
   return JSON.stringify(message) + "\n";
@@ -87364,11 +88072,32 @@ var companyScope = {
     "Company id to read from, as returned by whoami. Omit for the active default company."
   )
 };
+var dayParam = (description) => external_exports.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD.").optional().describe(description);
+var listFilters = {
+  customer_id: external_exports.string().regex(/^[a-f0-9]{24}$/i, "Use the customer's id, not a name.").optional().describe("Only this customer's. The id from list_customers or an earlier result."),
+  created_from: dayParam(
+    "Only those entered in Bookipi on or after this day (YYYY-MM-DD). The entry day, not the date printed on the document: they differ on a backdated one."
+  ),
+  created_to: dayParam(
+    "Only those entered on or before this day (YYYY-MM-DD). Days are cut at UTC midnight."
+  )
+};
+function listFilterOptions(a) {
+  return {
+    customerId: a.customer_id,
+    start: dayBound(a.created_from, false),
+    end: dayBound(a.created_to, true)
+  };
+}
+function withPagingHint(result, page, filtered, narrowWith) {
+  const hint = pagingHint({ page, filtered, narrowWith, pageSize: "`per_page` (up to 200)" });
+  return hint ? { ...result, hint } : result;
+}
 var paging = {
   page: external_exports.number().int().positive().optional().describe("1-based page number."),
   per_page: external_exports.number().int().positive().max(200).optional().describe("Results per page.")
 };
-var INVOICE_STATUSES = [
+var INVOICE_STATUSES2 = [
   "saved",
   "sent",
   "read",
@@ -87416,6 +88145,18 @@ var accountReads = [
     }
   },
   {
+    name: "list_team_members",
+    group: "account",
+    title: "List workspace members",
+    description: "Return the workspace members that can be assigned as CRM record owners (deals, companies, contacts). Each entry has an id, name, and email.\nUse this to resolve a name to an id before calling create_deal or update_deal with owner_user_id.",
+    readOnly: true,
+    inputSchema: external_exports.object({}),
+    run: async () => {
+      const members2 = await listOwners();
+      return { members: members2 };
+    }
+  },
+  {
     name: "whoami",
     group: "account",
     title: "Signed-in user and their companies",
@@ -87448,7 +88189,7 @@ import { tmpdir as tmpdir4 } from "node:os";
 import { join as join4 } from "node:path";
 
 // src/mcp/previewStore.ts
-import crypto5 from "node:crypto";
+import crypto4 from "node:crypto";
 import { gzipSync, gunzipSync } from "node:zlib";
 var PREVIEW_TTL_MS = 15 * 60 * 1e3;
 var PREVIEW_MAX = 2e3;
@@ -87490,7 +88231,7 @@ function sweep() {
 }
 function putPreview(html, opts = {}) {
   const existing = opts.invoiceId ? byInvoice.get(opts.invoiceId) : void 0;
-  const id = existing && store.has(existing) ? existing : crypto5.randomBytes(16).toString("hex");
+  const id = existing && store.has(existing) ? existing : crypto4.randomBytes(16).toString("hex");
   const prior = store.get(id);
   if (prior) totalBytes -= prior.bytes;
   const gzip = gzipSync(Buffer.from(html, "utf8"));
@@ -87575,8 +88316,11 @@ function planLimitField(doc) {
 function asRows(value) {
   return Array.isArray(value) ? value : [];
 }
-function projectInvoiceList(raw) {
+var INVOICE_LIST_EXTRAS = ["items", "payments"];
+function projectInvoiceList(raw, include = []) {
   const result = raw?.searchInvoices;
+  const withItems = include.includes("items");
+  const withPayments = include.includes("payments");
   return {
     invoices: asRows(result?.items).map((invoice) => {
       const customer = invoice.customer ?? invoice.customerReference;
@@ -87604,7 +88348,24 @@ function projectInvoiceList(raw) {
         computedStatus: invoice.computedStatus ?? null,
         paymentStatus: invoice.paymentStatus ?? null,
         // Null for a one-off; the cadence for a repeating invoice.
-        repeats: repeatsOf(invoice)
+        repeats: repeatsOf(invoice),
+        // Opt-in, and trimmed: a page of full line items is large.
+        ...withItems ? {
+          items: asRows(invoice.items).map((item) => ({
+            name: item.name ?? null,
+            productCode: item.productCode ?? null,
+            quantity: item.quantity ?? null,
+            price: item.price ?? null,
+            total: item.total ?? null
+          }))
+        } : {},
+        ...withPayments ? {
+          payments: asRows(invoice.payments).map((payment) => ({
+            amount: payment.amount ?? null,
+            date: calendarDate(payment.date),
+            method: payment.method ?? null
+          }))
+        } : {}
       };
     }),
     // Kept whole. An agent that cannot tell there are 46 more pages will report
@@ -87734,7 +88495,7 @@ function projectExpenseList(raw) {
     pageInfo: result?.pageInfo ?? null
   };
 }
-function projectDealList(raw) {
+function projectDealList(raw, boardNames = /* @__PURE__ */ new Map()) {
   const result = raw?.searchProjectPipelines;
   return {
     deals: asRows(result?.items).map((d) => {
@@ -87747,8 +88508,11 @@ function projectDealList(raw) {
         value: d.value ?? null,
         dueDate: d.dueDate ?? null,
         status: d.status ?? null,
+        boardId: d.boardId ?? null,
+        boardName: typeof d.boardId === "string" ? boardNames.get(d.boardId) ?? null : null,
         customerId: customer?._id ?? null,
         customerName: customerName(customer, { preferCompany: true }),
+        ownerUserId: typeof d.ownerUserId === "string" ? d.ownerUserId : null,
         invoiceCount: asRows(d.invoices).length,
         proposalCount: asRows(d.proposals).length
       };
@@ -87756,20 +88520,25 @@ function projectDealList(raw) {
     pageInfo: result?.pageInfo ?? null
   };
 }
+function proposalIdentity(p) {
+  const customer = p.customer ?? p.customerReference;
+  return {
+    id: p._id ?? null,
+    proposalNumber: p.no ?? null,
+    title: p.title ?? null,
+    status: p.status ?? null,
+    // The `customer` snapshot carries no _id; the reference does. Reading
+    // the snapshot returned null for every proposal.
+    customerId: p.customerReference?._id ?? customer?._id ?? null,
+    customerName: customerName(customer, { preferCompany: true })
+  };
+}
 function projectProposalList(raw) {
   const result = raw?.searchProposals;
   return {
     proposals: asRows(result?.items).map((p) => {
-      const customer = p.customer ?? p.customerReference;
       return {
-        id: p._id ?? null,
-        proposalNumber: p.no ?? null,
-        title: p.title ?? null,
-        status: p.status ?? null,
-        // The `customer` snapshot carries no _id; the reference does. Reading
-        // the snapshot returned null for every proposal.
-        customerId: p.customerReference?._id ?? customer?._id ?? null,
-        customerName: customerName(customer, { preferCompany: true }),
+        ...proposalIdentity(p),
         startDate: p.startDate ?? null,
         endDate: p.endDate ?? null,
         expirationDate: p.expirationDate ?? null,
@@ -87969,9 +88738,107 @@ function projectCustomersRank(raw) {
     // ₱762,056 invoiced" without a second call.
     totalCustomers: block?.["pageInfo"]?.["itemCount"] ?? null,
     totalInvoiced: totals["amount"] ?? null,
+    ...rankCaveats(block)
+  };
+}
+function rankCaveats(block) {
+  return {
     ...block?.["otherCurrencies"] ? { notIncludedCurrencies: block["otherCurrencies"] } : {},
-    // More invoices than one read covers: the figures are floors.
     ...block?.["partial"] === true ? { partial: true } : {}
+  };
+}
+function reportInvoiceRow(invoice) {
+  const customer = invoice["customer"] ?? invoice["customerReference"];
+  return {
+    id: invoice["_id"] ?? null,
+    invoiceNumber: invoice["no"] ?? null,
+    customerId: customer?.["_id"] ?? null,
+    customerName: customerName(customer, { preferCompany: true }),
+    total: invoice["total"] ?? null,
+    amountDue: invoice["amountDue"] ?? null
+  };
+}
+function projectInvoicesRank(raw) {
+  const block = raw?.["GetInvoicesRank"] ?? raw;
+  const totals = block?.["totalDocs"] ?? {};
+  return {
+    invoices: asRows(block?.["items"]).map((invoice) => ({
+      ...reportInvoiceRow(invoice),
+      date: calendarDate(invoice["date"]),
+      computedStatus: invoice["computedStatus"] ?? null
+    })),
+    totalInvoices: totals["count"] ?? null,
+    totalInvoiced: totals["amount"] ?? null,
+    ...rankCaveats(block)
+  };
+}
+function projectProposalsRank(raw) {
+  const block = raw?.["GetProposalsRank"] ?? raw;
+  const totals = block?.["totalDocs"] ?? {};
+  return {
+    proposals: asRows(block?.["items"]).map((p) => ({
+      ...proposalIdentity(p),
+      createdDate: calendarDate(p["createdAt"]),
+      value: p["itemsAmount"] ?? null,
+      clientSignedDate: p["clientSignedDate"] ?? null
+    })),
+    totalProposals: totals["count"] ?? null,
+    totalValue: totals["amount"] ?? null,
+    ...rankCaveats(block)
+  };
+}
+function projectOwedRank(raw) {
+  const block = raw?.["GetOwedRank"] ?? raw;
+  const totals = block?.["totalDocs"] ?? {};
+  const byInvoice2 = block?.["by"] === "invoice";
+  const rows = asRows(block?.["items"]);
+  return {
+    ...byInvoice2 ? {
+      invoices: rows.map((invoice) => ({
+        ...reportInvoiceRow(invoice),
+        dueDate: calendarDate(invoice["dueDate"])
+      }))
+    } : {
+      customers: rows.map((r) => {
+        const c = r["customer"] ?? {};
+        const owed = r["owed"] ?? {};
+        const overdue = r["overdue"] ?? {};
+        return {
+          customerId: c["_id"] ?? null,
+          name: customerName(c, { preferCompany: true }),
+          owed: owed["amount"] ?? null,
+          unpaidInvoices: owed["count"] ?? null,
+          overdue: overdue["amount"] ?? null,
+          oldestDue: r["oldestDue"] ?? null
+        };
+      })
+    },
+    totalUnpaidInvoices: totals["count"] ?? null,
+    totalOwed: totals["amount"] ?? null,
+    ...rankCaveats(block)
+  };
+}
+function projectPayments(raw) {
+  const block = raw?.["GetPayments"] ?? raw;
+  const totals = block?.["totalDocs"] ?? {};
+  return {
+    payments: asRows(block?.["items"]).map((p) => {
+      const invoice = p["invoice"] ?? {};
+      const customer = invoice["customer"];
+      return {
+        date: p["day"] ?? null,
+        amount: p["amount"] ?? null,
+        method: p["method"] ?? null,
+        invoiceId: invoice["_id"] ?? null,
+        invoiceNumber: invoice["no"] ?? null,
+        customerId: customer?.["_id"] ?? null,
+        customerName: customerName(customer, { preferCompany: true })
+      };
+    }),
+    byMethod: block?.["byMethod"] ?? [],
+    totalPayments: totals["count"] ?? null,
+    totalReceived: totals["amount"] ?? null,
+    ...rankCaveats(block)
   };
 }
 function projectItemsRank(raw) {
@@ -87990,20 +88857,21 @@ function projectItemsRank(raw) {
     }),
     totalItems: block?.["pageInfo"]?.["itemCount"] ?? null,
     totalRevenue: totals["amount"] ?? null,
-    ...block?.["otherCurrencies"] ? { notIncludedCurrencies: block["otherCurrencies"] } : {},
-    ...block?.["partial"] === true ? { partial: true } : {}
+    ...rankCaveats(block)
   };
 }
 function projectWebsiteStatus(raw) {
   const d = raw ?? {};
   const site = d["website"] ?? null;
   if (!site) return { companyName: d["companyName"] ?? null, exists: false };
+  const identity = d["identity"] ?? null;
   return {
     companyName: d["companyName"] ?? null,
     exists: true,
-    published: site["isPublished"] ?? false,
-    businessName: site["businessName"] ?? null,
-    description: site["businessDescription"] ?? null,
+    published: site["isPublished"] ?? null,
+    businessName: identity?.["businessName"] ?? site["businessName"] ?? null,
+    description: identity?.["businessDescription"] ?? site["businessDescription"] ?? null,
+    ...d["note"] ? { note: d["note"] } : {},
     // Empty string means no custom domain configured, which reads better as
     // null than as "".
     domain: site["domain"] || null,
@@ -88087,7 +88955,8 @@ function projectSuggestions(raw, limit = 8) {
       title: s["title"] ?? null,
       why: s["why"] ?? null,
       impact: s["impact"] ?? null
-    }))
+    })),
+    ...d["partial"] === true ? { partial: true, note: SUGGESTIONS_PARTIAL_NOTE } : {}
   };
 }
 function projectDigest(raw, overdueLimit = 10) {
@@ -88151,28 +89020,38 @@ var invoiceReads = [
     name: "list_invoices",
     group: "invoices",
     title: "List invoices, newest first",
-    description: "List the active company's invoices, most recent first \u2014 or, with `document_type`, its estimates, credit notes, delivery notes or purchase orders. Filter by status and free-text search, and page through results. For 'who owes me money', filter to overdue plus sent/read/partialPaid and read `amountDue`.\nReturns one row per invoice with exactly these fields: id, invoiceNumber, customerId, customerName, customerEmail, date, dueDate, total, amountDue, status, computedStatus, paymentStatus, repeats (null for a one-off) \u2014 plus pageInfo. `computedStatus` is the one to trust for overdue; `status` can still read 'sent' past the due date. Line items, tax breakdown and payment history are NOT returned here \u2014 fetch a single invoice for those. No currency field: it belongs to the company, see whoami.",
+    description: "List the active company's invoices, most recent first \u2014 or, with `document_type`, its estimates, credit notes, delivery notes or purchase orders. Filter by status, customer, entry date and free-text search rather than paging through everything. Totals and rankings over a period are report_items and report_customers, not a sum of these rows, and the largest invoices are report_invoices: this list cannot sort by amount. 'Who owes me money', 'who owes the most' and 'what is due next week' are report_owed; payments by method or date are report_payments.\nReturns one row per invoice with exactly these fields: id, invoiceNumber, customerId, customerName, customerEmail, date, dueDate, total, amountDue, status, computedStatus, paymentStatus, repeats (null for a one-off) \u2014 plus pageInfo. `computedStatus` is the one to trust for overdue; `status` can still read 'sent' past the due date. Line items and payments come only with `include`, in this one call instead of one get_invoice per row; tax breakdown and notes are on get_invoice. No currency field: it belongs to the company, see whoami.",
     readOnly: true,
     inputSchema: external_exports.object({
       ...companyScope,
-      status: external_exports.array(external_exports.enum(INVOICE_STATUSES)).optional().describe("Filter by one or more statuses (default: all active)."),
+      status: external_exports.array(external_exports.enum(INVOICE_STATUSES2)).optional().describe("Filter by one or more statuses (default: all active)."),
       search: external_exports.string().optional().describe("Free-text match on invoice number or customer name."),
+      ...listFilters,
+      include: external_exports.array(external_exports.enum(INVOICE_LIST_EXTRAS)).optional().describe("`items` and/or `payments` on every row. Larger pages: ask only when needed."),
       ...documentTypeParam,
       ...paging
     }),
     run: async (args) => {
       const a = args;
-      return projectInvoiceList(
-        await listInvoices(
-          compact({
-            status: a.status,
-            search: a.search,
-            docType: documentTypeCode(a.document_type),
-            page: a.page,
-            perPage: a.per_page,
-            companyId: a.company_id
-          })
-        )
+      return withPagingHint(
+        projectInvoiceList(
+          await listInvoices(
+            compact({
+              status: a.status,
+              search: a.search,
+              ...listFilterOptions(a),
+              docType: documentTypeCode(a.document_type),
+              page: a.page,
+              perPage: a.per_page,
+              companyId: a.company_id,
+              summary: true
+            })
+          ),
+          a.include
+        ),
+        a.page,
+        Boolean(a.status || a.search || a.customer_id || a.created_from || a.created_to),
+        "`search`, `customer_id`, `status` or `created_from`/`created_to`"
       );
     }
   },
@@ -88263,7 +89142,7 @@ var customerReads = [
     name: "list_customers",
     group: "customers",
     title: "List and search customers",
-    description: "List the active company's customers, newest first, with free-text search and paging. Use it to find a customer's id or email before acting on them.\nReturns one row per customer with exactly these fields: id, name, email, phone, amountDue, total, documentCount, projectCount \u2014 plus pageInfo. `name` is the company name where there is one, otherwise the person's name.\nIMPORTANT: `amountDue`, `total` and `documentCount` were null for every customer in the account this was measured against \u2014 the backend does not reliably populate them here. Do NOT answer 'who owes me the most' or 'who is my biggest customer' from this operation; use list_invoices and group by customerName, which carries a real per-invoice amountDue. Addresses, tags, notes and custom fields are NOT returned. No currency field: it belongs to the company, see whoami.",
+    description: "List the active company's customers, newest first, with free-text search and paging. Use it to find a customer's id or email before acting on them.\nReturns one row per customer with exactly these fields: id, name, email, phone, amountDue, total, documentCount, projectCount \u2014 plus pageInfo. `name` is the company name where there is one, otherwise the person's name.\nIMPORTANT: `amountDue`, `total` and `documentCount` were null for every customer in the account this was measured against \u2014 the backend does not reliably populate them here. Do NOT answer 'who owes me the most' or 'who is my biggest customer' from this operation: the biggest customer is report_customers, and who owes the most is report_owed. Addresses, tags, notes and custom fields are NOT returned. No currency field: it belongs to the company, see whoami.",
     readOnly: true,
     inputSchema: external_exports.object({
       ...companyScope,
@@ -88272,15 +89151,20 @@ var customerReads = [
     }),
     run: async (args) => {
       const a = args;
-      return projectCustomerList(
-        await listCustomers(
-          compact({
-            search: a.search,
-            page: a.page,
-            perPage: a.per_page,
-            companyId: a.company_id
-          })
-        )
+      return withPagingHint(
+        projectCustomerList(
+          await listCustomers(
+            compact({
+              search: a.search,
+              page: a.page,
+              perPage: a.per_page,
+              companyId: a.company_id
+            })
+          )
+        ),
+        a.page,
+        Boolean(a.search),
+        "`search`"
       );
     }
   },
@@ -88343,44 +89227,127 @@ var customerReads = [
   }
 ];
 
+// src/mcp/writes/shared.ts
+function compact2(obj) {
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (v !== void 0) out[k] = v;
+  }
+  return out;
+}
+var companyScopeArg = {
+  company_id: external_exports.string().optional().describe(
+    "Company the invoice belongs to, as returned by whoami. Omit for the active default company."
+  )
+};
+var lineItem = external_exports.object({
+  name: external_exports.string().min(1).describe("Line item name, as it appears on the invoice."),
+  price: external_exports.number().describe("Unit price, in the company's currency."),
+  quantity: external_exports.number().describe("Quantity."),
+  description: external_exports.string().optional(),
+  taxRate: external_exports.number().optional().describe("Tax percentage for this line."),
+  enableTax: external_exports.boolean().optional(),
+  discount: external_exports.number().optional()
+});
+function dealStageArg(description) {
+  return external_exports.string().min(1).max(64).describe(
+    `${description} A stage key: the default board's (${DEAL_STATUSES.join(", ")}) or an added board's own, as a listed deal's status shows.`
+  );
+}
+function planArg(description) {
+  return external_exports.boolean().optional().describe(description);
+}
+var unit = external_exports.enum(RECURRING_UNITS);
+var every = external_exports.number().int().min(1).optional().describe("Every N units, default 1 (weeks up to 52, months up to 12).");
+var firstRun = external_exports.string().optional().describe("First repeat, YYYY-MM-DD. Default: invoice date plus one interval.");
+var repeatScheduleArgs = {
+  unit: unit.optional().describe("day, week, month or year. Required to start; omit to keep the current unit."),
+  every,
+  first_run: firstRun
+};
+
 // src/mcp/reads/sales.ts
+async function boardNamesFor(listed, companyId) {
+  const items = listed?.searchProjectPipelines?.items ?? [];
+  if (!items.some((item) => typeof item.boardId === "string")) return /* @__PURE__ */ new Map();
+  const boards = await getDealBoards(companyId).catch(() => []);
+  return new Map(boards.map((board) => [board.id, board.name]));
+}
 var salesReads = [
   {
     name: "list_deals",
     group: "deals",
     title: "List sales pipeline deals",
-    description: "List the active company's deals \u2014 the sales pipeline. Filter by status to answer 'what am I about to win' (closed_win) or 'what is still open'. Omitting status costs one API call per status \u2014 seven \u2014 because the filter takes only one: pass a status when you can.\nWith no status the seven pages are merged, bounded to per_page and ordered by most recently updated, so pageInfo counts every matching deal across all stages. A non-default sort applies within a stage but not across them. Paging deep with no status is refused rather than served incompletely \u2014 filter by status to page through a stage.\nReturns one row per deal with exactly these fields: id, name, description, value, dueDate, status, customerId, customerName, invoiceCount, proposalCount \u2014 plus pageInfo. The linked invoice and proposal DOCUMENTS are not returned, only their counts; list those operations filtered by customer if you need them.",
+    description: "List the active company's deals \u2014 the sales pipeline. Filter by status to answer 'what am I about to win' (closed_win) or 'what is still open'. With no status it lists every stage in one call, paged and counted by Bookipi, so pageInfo counts every matching deal.\nReturns one row per deal with exactly these fields: id, name, description, value, dueDate, status, boardId and boardName (the added board the deal is on; both null on the default board), customerId, customerName, ownerUserId (the assigned workspace member's user ID, or null if unassigned \u2014 use list_team_members to resolve the name), invoiceCount, proposalCount \u2014 plus pageInfo. The linked invoice and proposal DOCUMENTS are not returned, only their counts; list those operations filtered by customer if you need them.",
     readOnly: true,
     inputSchema: external_exports.object({
       ...companyScope,
-      status: external_exports.enum(DEAL_STATUSES).optional().describe("One pipeline stage. Omit for all (slower \u2014 see above)."),
+      status: dealStageArg("One stage; omit for all.").optional(),
       search: external_exports.string().optional().describe("Free-text on deal or customer."),
       ...paging
     }),
     run: async (args) => {
       const a = args;
-      return projectDealList(
-        await listDeals(
-          compact({
-            status: a.status,
-            search: a.search,
-            page: a.page,
-            perPage: a.per_page,
-            companyId: a.company_id
-          })
-        )
+      const listed = await listDeals(
+        compact({
+          status: a.status,
+          search: a.search,
+          page: a.page,
+          perPage: a.per_page,
+          companyId: a.company_id
+        })
       );
+      return projectDealList(listed, await boardNamesFor(listed, a.company_id));
+    }
+  },
+  {
+    name: "get_deal_activity_counts",
+    group: "deals",
+    title: "Get activity counts for a deal",
+    description: "Return a summary of how many events of each type exist on a deal's timeline \u2014 notes, stage changes, emails, calls, etc. Useful for a quick overview without fetching every event.",
+    readOnly: true,
+    inputSchema: external_exports.object({
+      ...companyScope,
+      deal_id: external_exports.string().describe("Deal id, as returned by list_deals.")
+    }),
+    run: async (args) => {
+      const a = args;
+      return getDealActivityCounts(a.deal_id, a.company_id);
+    }
+  },
+  {
+    name: "list_deal_notes",
+    group: "deals",
+    title: "List notes on a deal",
+    description: "Return the notes added to a deal, newest first. Use after add_deal_note to confirm a note was saved, or to show a deal's note history.",
+    readOnly: true,
+    inputSchema: external_exports.object({
+      ...companyScope,
+      deal_id: external_exports.string().describe("Deal id, as returned by list_deals."),
+      first: external_exports.number().optional().describe("Number of notes to return (default 20)."),
+      after: external_exports.string().optional().describe("Cursor for the next page, from pageInfo.endCursor.")
+    }),
+    run: async (args) => {
+      const a = args;
+      const { items, pageInfo } = await listDealNotes(a.deal_id, {
+        ...a.first !== void 0 ? { first: a.first } : {},
+        ...a.after !== void 0 ? { after: a.after } : {},
+        ...a.company_id !== void 0 ? { companyId: a.company_id } : {}
+      });
+      return { notes: items, pageInfo };
     }
   },
   {
     name: "list_proposals",
     group: "proposals",
     title: "List proposals and whether they are signed",
-    description: "List the active company's proposals, newest first, filterable by status. `clientSignedDate` is the field to read for 'has X signed?' \u2014 null means unsigned.\nReturns one row per proposal with exactly these fields: id, proposalNumber, title, status, customerId, customerName, startDate, endDate, expirationDate, clientSignedDate, viewedDate \u2014 plus pageInfo. Service line items, tax, discount and shipping are NOT returned here. No currency field: it belongs to the company, see whoami.",
+    description: "List the active company's proposals, newest first. Filter by status, customer, entry date and free-text search rather than paging through everything. `clientSignedDate` is the field to read for 'has X signed?' \u2014 null means unsigned. The largest proposals are report_proposals.\nReturns one row per proposal with exactly these fields: id, proposalNumber, title, status, customerId, customerName, startDate, endDate, expirationDate, clientSignedDate, viewedDate \u2014 plus pageInfo. Service line items, tax, discount and shipping are NOT returned here. No currency field: it belongs to the company, see whoami.",
     readOnly: true,
     inputSchema: external_exports.object({
       ...companyScope,
       status: external_exports.array(external_exports.enum(PROPOSAL_STATUSES)).optional().describe("Filter by one or more statuses (default: all)."),
+      search: external_exports.string().optional().describe("Free-text match on proposal title or customer name."),
+      ...listFilters,
       ...paging
     }),
     run: async (args) => {
@@ -88389,6 +89356,8 @@ var salesReads = [
         await listProposals(
           compact({
             status: a.status,
+            search: a.search,
+            ...listFilterOptions(a),
             page: a.page,
             perPage: a.per_page,
             companyId: a.company_id
@@ -88473,24 +89442,31 @@ var catalogReads = [
     name: "list_items",
     group: "items",
     title: "List products and services with prices",
-    description: "List the active company's saved products and services \u2014 the catalogue invoice line items are drawn from. Use it to answer 'what do I sell', 'what do I charge for X', or to look up a price before quoting.\nReturns one row per item with exactly these fields: id, name, description, price, taxRate, unitType, productCode \u2014 plus pageInfo. Photos and accounting identifiers are NOT returned. `taxRate` is a percentage; there is no tax-inclusive price field. No currency field: it belongs to the company, see whoami.",
+    description: "List the active company's saved products and services \u2014 the catalogue invoice line items are drawn from. Use it to answer 'what do I sell', 'what do I charge for X', or to look up a price before quoting. For 'my most expensive item' or 'items with no price', set `sort` and read the first page; do not page the catalogue. What SOLD the most is report_items.\nReturns one row per item with exactly these fields: id, name, description, price, taxRate, unitType, productCode \u2014 plus pageInfo. Photos and accounting identifiers are NOT returned. `taxRate` is a percentage; there is no tax-inclusive price field. No currency field: it belongs to the company, see whoami.",
     readOnly: true,
     inputSchema: external_exports.object({
       ...companyScope,
       search: external_exports.string().optional().describe("Free-text match on item name, description or code."),
+      sort: external_exports.enum(ITEM_SORT_NAMES).optional().describe("Default oldest. price_low puts items with no price first."),
       ...paging
     }),
     run: async (args) => {
       const a = args;
-      return projectItemList(
-        await listItems(
-          compact({
-            search: a.search,
-            page: a.page,
-            perPage: a.per_page,
-            companyId: a.company_id
-          })
-        )
+      return withPagingHint(
+        projectItemList(
+          await listItems(
+            compact({
+              search: a.search,
+              sort: a.sort,
+              page: a.page,
+              perPage: a.per_page,
+              companyId: a.company_id
+            })
+          )
+        ),
+        a.page,
+        Boolean(a.search),
+        "`search`"
       );
     }
   },
@@ -88667,6 +89643,116 @@ var reportReads = [
     }
   },
   {
+    name: "report_invoices",
+    group: "reports",
+    title: "Largest invoices or other documents by total",
+    description: "Rank single invoices by their total over a date window \u2014 or, with `document_type`, estimates, credit notes, delivery notes or purchase orders. This is the operation for 'what is my biggest invoice', 'my largest sale', 'top 5 invoices this year', 'my biggest estimate', and with its filters for 'my smallest invoice' (`order`), 'invoices over 5,000' (`min_total`, `max_total`) and 'which invoices include X' or 'who bought X' (`item`). Proposals are report_proposals.\nReturns one row per invoice with id, invoiceNumber, customerId, customerName, date, total, amountDue and computedStatus, highest total first, plus totalInvoices and totalInvoiced for what matched. Counts invoices that were SENT, by the date printed on them: a draft never sent is not ranked, and invoices in another currency are left out and named in `notIncludedCurrencies` \u2014 say so. `partial: true` means the account has more invoices than were read, so a larger one may exist.\nScoped to the signed-in account's default company; it does not take a company_id.",
+    readOnly: true,
+    inputSchema: external_exports.object({
+      start: external_exports.string().describe("ISO start date, inclusive."),
+      end: external_exports.string().describe("ISO end date, inclusive."),
+      limit: external_exports.number().int().positive().max(100).optional().describe("How many invoices to return. Defaults to 10."),
+      order: external_exports.enum(["largest", "smallest"]).optional().describe("Default largest."),
+      min_total: external_exports.number().optional().describe("Only those with a total of at least this."),
+      max_total: external_exports.number().optional().describe("Only those with a total of at most this."),
+      item: external_exports.string().optional().describe("Only those with a line whose item name or product code contains this text."),
+      ...documentTypeParam
+    }),
+    run: async (args) => {
+      const a = args;
+      return projectInvoicesRank(
+        await getInvoicesRank({
+          start: a.start,
+          end: a.end,
+          page: 1,
+          perPage: a.limit ?? 10,
+          ...compact({
+            docType: documentTypeCode(a.document_type),
+            smallest: a.order === "smallest" ? true : void 0,
+            minTotal: a.min_total,
+            maxTotal: a.max_total,
+            item: a.item
+          })
+        })
+      );
+    }
+  },
+  {
+    name: "report_proposals",
+    group: "reports",
+    title: "Largest proposals by value",
+    description: "Rank proposals by their value over a date window. This is the operation for 'what is my biggest proposal', 'top proposals this quarter', 'my largest deal on paper'.\nReturns one row per proposal with id, proposalNumber, title, customerId, customerName, createdDate, status, value and clientSignedDate (null means unsigned), highest value first, plus totalProposals and totalValue for the window. `value` is the service lines added up, before tax, discount and shipping. Counts proposals the customer was SENT, by the day they were created: drafts are not ranked. `partial: true` means the account has more proposals than were read, so a larger one may exist.\nScoped to the signed-in account's default company; it does not take a company_id.",
+    readOnly: true,
+    inputSchema: external_exports.object({
+      start: external_exports.string().describe("ISO start date, inclusive."),
+      end: external_exports.string().describe("ISO end date, inclusive."),
+      limit: external_exports.number().int().positive().max(100).optional().describe("How many proposals to return. Defaults to 10.")
+    }),
+    run: async (args) => {
+      const a = args;
+      return projectProposalsRank(
+        await getProposalsRank({
+          start: a.start,
+          end: a.end,
+          page: 1,
+          perPage: a.limit ?? 10
+        })
+      );
+    }
+  },
+  {
+    name: "report_owed",
+    group: "reports",
+    title: "Who owes money now, and what is due when",
+    description: "What customers owe right now, in one call. By customer (the default) it ranks who owes the most: 'who owes me money', 'who owes me the most', 'my worst payers'. With `by: invoice` it lists the unpaid invoices soonest due first, and `due_from` / `due_to` narrow either view to a due-date window: 'what is due next week', 'what fell due last month'.\nBy customer, each row has customerId, name, owed, unpaidInvoices, overdue (the part past due) and oldestDue. By invoice, each row has id, invoiceNumber, customerId, customerName, dueDate, total and amountDue. Both carry totalOwed and totalUnpaidInvoices for what matched. As of today, not for a period: invoices the customer was sent that still have a balance. Invoices in another currency are left out and named in `notIncludedCurrencies` \u2014 say so. `partial: true` means more unpaid invoices exist than were read.\nScoped to the signed-in account's default company; it does not take a company_id.",
+    readOnly: true,
+    inputSchema: external_exports.object({
+      by: external_exports.enum(["customer", "invoice"]).optional().describe("Default customer."),
+      due_from: dayParam("Only invoices due on or after this day (YYYY-MM-DD)."),
+      due_to: dayParam("Only invoices due on or before this day (YYYY-MM-DD)."),
+      limit: external_exports.number().int().positive().max(100).optional().describe("How many rows to return. Defaults to 10.")
+    }),
+    run: async (args) => {
+      const a = args;
+      return projectOwedRank(
+        await getOwedRank(
+          compact({
+            by: a.by,
+            dueFrom: a.due_from,
+            dueTo: a.due_to,
+            page: 1,
+            perPage: a.limit ?? 10
+          })
+        )
+      );
+    }
+  },
+  {
+    name: "report_payments",
+    group: "reports",
+    title: "Payments received, with the split by method",
+    description: "Payments received over a date window, newest first, across every customer: 'what was I paid last week', 'which invoices were paid by card', 'how much came in as cash'. One customer's payment history is customer_payments.\nReturns one row per payment with date, amount, method, invoiceId, invoiceNumber, customerId and customerName, plus `byMethod` (count and amount for every method in the window, whatever `method` narrowed the rows to), totalPayments and totalReceived. By the day the payment was recorded. A payment with no method recorded reads 'unspecified'. Payments in another currency are left out and named in `notIncludedCurrencies` \u2014 say so. `partial: true` means more invoices exist than were read.\nScoped to the signed-in account's default company; it does not take a company_id.",
+    readOnly: true,
+    inputSchema: external_exports.object({
+      start: external_exports.string().describe("ISO start date, inclusive."),
+      end: external_exports.string().describe("ISO end date, inclusive."),
+      method: external_exports.string().optional().describe("Only payments made this way, as it reads in `byMethod` (e.g. card, cash)."),
+      limit: external_exports.number().int().positive().max(100).optional().describe("How many payments to return. Defaults to 10.")
+    }),
+    run: async (args) => {
+      const a = args;
+      return projectPayments(
+        await getPaymentsReport({
+          start: a.start,
+          end: a.end,
+          page: 1,
+          perPage: a.limit ?? 10,
+          ...compact({ method: a.method })
+        })
+      );
+    }
+  },
+  {
     name: "report_items",
     group: "reports",
     title: "Best-selling products and services",
@@ -88740,7 +89826,7 @@ var reportReads = [
     name: "report_suggestions",
     group: "reports",
     title: "Prioritised suggestions \u2014 what to do next",
-    description: "Ranked, specific actions derived from the account's own numbers: what to chase, what to follow up, where the money is leaking. The operation for 'what should I do', 'what needs my attention', 'any advice'.\nEach suggestion carries priority, title, why and impact. `why` and `impact` are the parts worth relaying \u2014 they cite the figures behind the advice, so the user can judge it instead of taking it on trust.",
+    description: "Ranked, specific actions derived from the account's own numbers: what to chase, what to follow up, where the money is leaking. The operation for 'what should I do', 'what needs my attention', 'any advice'.\nEach suggestion carries priority, title, why and impact. `why` and `impact` are the parts worth relaying \u2014 they cite the figures behind the advice, so the user can judge it instead of taking it on trust. `partial: true` means the account has more unpaid invoices than were read: say so with `note`, never 'that is everything'.",
     readOnly: true,
     inputSchema: external_exports.object({
       start: external_exports.string().describe("ISO start date, inclusive."),
@@ -88777,11 +89863,22 @@ var websiteReads = [
     readOnly: true,
     inputSchema: external_exports.object({}),
     run: async () => {
-      const info = await getWebsiteInfo();
-      const site = info.website ? await getV4Site().catch(() => null) : null;
+      const found = await getWebsiteInfo();
+      let site = null;
+      let unread = false;
+      if (found.website) {
+        try {
+          site = await getV4Site();
+        } catch {
+          unread = true;
+        }
+      }
+      const info = { ...found, website: statusWebsite(found.website, unread ? null : { format: "v4", site }) };
       const slug = typeof site?.siteUrl === "string" && site.siteUrl ? site.siteUrl : null;
-      const url2 = slug && info.website?.isPublished ? `${await getBuilderOrigin()}/v4/pages/${slug}` : null;
-      const status = projectWebsiteStatus({ ...info, slug, url: url2 });
+      const url2 = slug && info.website?.isPublished ? publishedSiteUrl(slug) : null;
+      const identity = info.website ? websiteIdentity(info.website, site, unread ? null : info.companyName) : null;
+      const note = outdatedRecordNote(identity);
+      const status = projectWebsiteStatus({ ...info, slug, url: url2, identity, note });
       if (info.website) return status;
       return {
         ...status,
@@ -88933,9 +90030,6 @@ function responseBytes(result) {
   if (!Array.isArray(content)) return 0;
   return content.reduce((total, part) => total + (part?.text?.length ?? 0), 0);
 }
-function estTokens(bytes) {
-  return Math.round(bytes / 4);
-}
 function fail(err2) {
   const message = err2 instanceof Error ? err2.message : String(err2);
   return {
@@ -88969,11 +90063,7 @@ function registerReadTools(server) {
         }
       },
       async (args) => {
-        try {
-          return ok(await entry.run(args));
-        } catch (err2) {
-          return fail(err2);
-        }
+        return ok(await entry.run(args));
       }
     );
   }
@@ -89100,41 +90190,15 @@ function asRows2(v) {
   return Array.isArray(v) ? v : [];
 }
 
-// src/mcp/writes/shared.ts
-function compact2(obj) {
-  const out = {};
-  for (const [k, v] of Object.entries(obj)) {
-    if (v !== void 0) out[k] = v;
-  }
-  return out;
-}
-var companyScopeArg = {
-  company_id: external_exports.string().optional().describe(
-    "Company the invoice belongs to, as returned by whoami. Omit for the active default company."
-  )
-};
-var lineItem = external_exports.object({
-  name: external_exports.string().min(1).describe("Line item name, as it appears on the invoice."),
-  price: external_exports.number().describe("Unit price, in the company's currency."),
-  quantity: external_exports.number().describe("Quantity."),
-  description: external_exports.string().optional(),
-  taxRate: external_exports.number().optional().describe("Tax percentage for this line."),
-  enableTax: external_exports.boolean().optional(),
-  discount: external_exports.number().optional()
-});
-function planArg(description) {
-  return external_exports.boolean().optional().describe(description);
-}
-var unit = external_exports.enum(RECURRING_UNITS);
-var every = external_exports.number().int().min(1).optional().describe("Every N units, default 1 (weeks up to 52, months up to 12).");
-var firstRun = external_exports.string().optional().describe("First repeat, YYYY-MM-DD. Default: invoice date plus one interval.");
-var repeatScheduleArgs = {
-  unit: unit.optional().describe("day, week, month or year. Required to start; omit to keep the current unit."),
-  every,
-  first_run: firstRun
-};
-
 // src/mcp/writes/invoices.ts
+async function customerIdFor(customer) {
+  if (customer.startsWith("@")) {
+    throw new ValidationError(
+      `"${customer}" is a handle, which the connector can't read. Pass the customer's name, email or id.`
+    );
+  }
+  return resolveCustomerId(customer);
+}
 var DUPLICATE_WINDOW_MS = 10 * 60 * 1e3;
 function registerInvoiceWrites(server) {
   server.registerTool(
@@ -89551,12 +90615,12 @@ If this is genuinely a second invoice, pass an explicit \`number\` to say so \u2
     "remind_invoice",
     {
       title: "Email a payment reminder",
-      description: "Chase money owed. THIS EMAILS CUSTOMERS and cannot be unsent.\nTarget one invoice with `invoice_id`, or leave it out to sweep every overdue invoice \u2014 which emails MANY customers in one call, so use `plan` first and show the user the list.\nFilters for the sweep: `min_days_overdue` skips the recently-late, `max_days_overdue` avoids reopening ancient accounts, `customer` matches a name or email. An invoice that is unpaid but not yet overdue gets gentler wording automatically.\nA draft the customer was never sent is skipped, in a sweep and by `invoice_id`: send it with send_invoice first.\nThe result reports sent, skipped and failed separately \u2014 report those numbers rather than saying 'done'.",
+      description: "Chase money owed. THIS EMAILS CUSTOMERS and cannot be unsent.\nTarget one invoice with `invoice_id`, or leave it out to sweep every overdue invoice \u2014 which emails MANY customers in one call, so use `plan` first and show the user the list.\nFilters for the sweep: `min_days_overdue` skips the recently-late, `max_days_overdue` avoids reopening ancient accounts, `customer` keeps it to ONE customer (exact name, email or id; a name that isn't exact stops with the near matches \u2014 ask the user which). An invoice that is unpaid but not yet overdue gets gentler wording automatically; its `daysOverdue` is negative (-4 = due in 4 days, not overdue).\nA draft the customer was never sent is skipped, in a sweep and by `invoice_id`: send it with send_invoice first.\nThe result reports sent, skipped and failed separately \u2014 report those numbers rather than saying 'done'.",
       inputSchema: {
         invoice_id: external_exports.string().optional().describe("Remind just this invoice. Omit to sweep all overdue."),
         min_days_overdue: external_exports.number().int().optional().describe("Only invoices at least this many days overdue. Defaults to 0."),
         max_days_overdue: external_exports.number().int().optional().describe("Skip invoices more than this many days overdue."),
-        customer: external_exports.string().optional().describe("Only invoices for customers matching this name or email."),
+        customer: external_exports.string().optional().describe("Only this one customer's invoices: their exact name, email or id."),
         limit: external_exports.number().int().positive().max(200).optional().describe("Cap the sweep. Defaults to 50."),
         subject: external_exports.string().optional(),
         message: external_exports.string().optional(),
@@ -89576,7 +90640,9 @@ If this is genuinely a second invoice, pass an explicit \`number\` to say so \u2
         ...args.invoice_id ? { invoiceId: args.invoice_id } : {},
         ...args.min_days_overdue !== void 0 ? { minDaysOverdue: args.min_days_overdue } : {},
         ...args.max_days_overdue !== void 0 ? { maxDaysOverdue: args.max_days_overdue } : {},
-        ...args.customer ? { customer: args.customer } : {},
+        // A sweep only: for one invoice the customer filter is ignored, so a
+        // name that doesn't resolve must not refuse a valid reminder.
+        ...args.customer && !args.invoice_id ? { customers: { customerId: await customerIdFor(args.customer) } } : {},
         ...args.limit !== void 0 ? { limit: args.limit } : {},
         ...args.subject ? { subject: args.subject } : {},
         ...args.message ? { message: args.message } : {},
@@ -89751,10 +90817,10 @@ If this is genuinely a second invoice, pass an explicit \`number\` to say so \u2
           ...args.company_id ? { companyId: args.company_id } : {}
         });
       } catch (err2) {
-        if (!(err2 instanceof RecordsNotFound)) throw err2;
-        return fail(
-          `${err2.message} Check list_customers for the same person under another name. If they are new, ask the user, create them with create_customer, and call again with the new id.`
-        );
+        if (err2 instanceof RecordsNotFound) {
+          err2.message += " Check list_customers for the same person under another name. If they are new, ask the user, create them with create_customer, and call again with the new id.";
+        }
+        throw err2;
       }
       const { record: record2, converted, crossCompany } = copied;
       return ok({
@@ -89805,11 +90871,11 @@ async function recentDuplicate(companyId, customerId, docType, record2) {
 function lineSignature(items) {
   if (!Array.isArray(items)) return "";
   return items.map((i) => {
-    const line = i ?? {};
+    const line2 = i ?? {};
     return [
-      String(line["name"] ?? ""),
-      Number(line["quantity"] ?? 0),
-      Number(line["price"] ?? 0)
+      String(line2["name"] ?? ""),
+      Number(line2["quantity"] ?? 0),
+      Number(line2["price"] ?? 0)
     ].join("");
   }).join("");
 }
@@ -90021,7 +91087,7 @@ function registerCustomerWrites(server) {
       }
     },
     async (args) => {
-      const who = await getCustomerById(args.customer_id);
+      const who = await findCustomerById(args.customer_id);
       const to = args.to && args.to.length > 0 ? args.to : typeof who?.["email"] === "string" && who["email"] ? [who["email"]] : [];
       if (to.length === 0) {
         return fail(
@@ -90073,7 +91139,7 @@ function registerCustomerWrites(server) {
       }
     },
     async (args) => {
-      const who = await getCustomerById(args.customer_id);
+      const who = await findCustomerById(args.customer_id);
       if (!who) {
         return fail(`No customer found with id ${args.customer_id}.`);
       }
@@ -90104,7 +91170,7 @@ function registerSalesWrites(server) {
     openWorldHint: false
   };
   const dealEdit = { ...dealAnnotations, destructiveHint: true };
-  const STAGES = "Stages: leads, qualified, meeting, proposal, contract, closed_win, closed_lose.";
+  const STAGES = "Stages: the default board's leads, qualified, meeting, proposal, contract, closed_win, closed_lose, and any added board's own.";
   server.registerTool(
     "create_deal",
     {
@@ -90116,7 +91182,8 @@ function registerSalesWrites(server) {
         description: external_exports.string().optional(),
         value: external_exports.number().optional().describe("Deal value in company currency."),
         due_date: external_exports.string().optional().describe("YYYY-MM-DD."),
-        status: external_exports.enum(DEAL_STATUSES).optional().describe("Starting stage."),
+        status: dealStageArg("Starting stage.").optional(),
+        owner_user_id: external_exports.string().optional().describe("Assign to a workspace member by user ID (from list_team_members). Omit to leave unassigned."),
         plan: planArg("Preview only; writes nothing.")
       },
       annotations: dealAnnotations
@@ -90134,7 +91201,8 @@ function registerSalesWrites(server) {
         ...args.description ? { description: args.description } : {},
         ...args.value !== void 0 ? { value: args.value } : {},
         ...args.due_date ? { dueDate: args.due_date } : {},
-        ...args.status ? { status: args.status } : {}
+        ...args.status ? { status: args.status } : {},
+        ...args.owner_user_id ? { ownerUserId: args.owner_user_id } : {}
       });
       const rec = data.projectPipelinesCreateOne?.record;
       return ok({
@@ -90144,6 +91212,81 @@ function registerSalesWrites(server) {
           status: rec?.["status"] ?? args.status ?? "leads"
         }
       });
+    }
+  );
+  server.registerTool(
+    "add_deal_note",
+    {
+      title: "Add a note to a deal",
+      description: "Attach a free-text note to a deal. Notes are internal and do not email anyone. Use for context, follow-up reminders, or call summaries.",
+      inputSchema: {
+        deal_id: external_exports.string().describe("Deal id, as returned by list_deals."),
+        body: external_exports.string().describe("The note text.")
+      },
+      annotations: dealAnnotations
+    },
+    async (args) => {
+      const note = await createDealNote(args.deal_id, args.body);
+      return ok({ note: { id: note._id, body: note.body, createdAt: note.createdAt } });
+    }
+  );
+  server.registerTool(
+    "update_deal_note",
+    {
+      title: "Update a deal note",
+      description: "Edit the text of an existing note on a deal. Use list_deal_notes to get the note_id. Notes are internal and do not email anyone.",
+      inputSchema: {
+        note_id: external_exports.string().describe("Note id, from list_deal_notes."),
+        body: external_exports.string().describe("New note text.")
+      },
+      annotations: dealEdit
+    },
+    async (args) => {
+      const note = await updateDealNote(args.note_id, args.body);
+      return ok({ note: { id: note._id, body: note.body, updatedAt: note.updatedAt } });
+    }
+  );
+  server.registerTool(
+    "delete_deal_note",
+    {
+      title: "Delete a deal note",
+      description: "Permanently delete a note from a deal. Use list_deal_notes to get the note_id. This cannot be undone.",
+      inputSchema: {
+        note_id: external_exports.string().describe("Note id, from list_deal_notes."),
+        plan: planArg("Preview only; deletes nothing.")
+      },
+      annotations: { ...dealEdit, destructiveHint: true }
+    },
+    async (args) => {
+      if (args.plan === true) {
+        return ok({
+          plan: { note_id: args.note_id },
+          note: "Nothing was deleted. Call again without `plan` to delete it."
+        });
+      }
+      const gone = await deleteDealNote(args.note_id);
+      return ok({ deleted: { id: gone._id, body: gone.body } });
+    }
+  );
+  server.registerTool(
+    "set_deal_tags",
+    {
+      title: "Set tags on a deal",
+      description: "Replace all tags on a deal with the provided list. Pass an empty array to clear all tags. Tags are internal labels \u2014 this emails nobody.",
+      inputSchema: {
+        deal_id: external_exports.string().describe("Deal id, as returned by list_deals."),
+        tags: external_exports.array(
+          external_exports.object({
+            name: external_exports.string().describe("Tag name."),
+            color: external_exports.string().optional().describe("Hex color, e.g. #60a5fa.")
+          })
+        ).describe("Tags to set. Replaces all existing tags on the deal.")
+      },
+      annotations: dealEdit
+    },
+    async (args) => {
+      await setDealTags(args.deal_id, args.tags);
+      return ok({ updated: { deal_id: args.deal_id, tags: args.tags } });
     }
   );
   server.registerTool(
@@ -90157,7 +91300,8 @@ function registerSalesWrites(server) {
         description: external_exports.string().optional(),
         value: external_exports.number().optional().describe("Deal value in company currency."),
         due_date: external_exports.string().optional().describe("YYYY-MM-DD."),
-        status: external_exports.enum(DEAL_STATUSES).optional().describe("Set the stage directly, backwards or forwards."),
+        status: dealStageArg("Set the stage directly, backwards or forwards.").optional(),
+        owner_user_id: external_exports.string().nullable().optional().describe("Set the owner to this user ID (from list_team_members), or null to remove the owner."),
         plan: planArg("Preview only; writes nothing.")
       },
       annotations: dealEdit
@@ -90168,7 +91312,8 @@ function registerSalesWrites(server) {
         ...args.description ? { description: args.description } : {},
         ...args.value !== void 0 ? { value: args.value } : {},
         ...args.due_date ? { dueDate: args.due_date } : {},
-        ...args.status ? { status: args.status } : {}
+        ...args.status ? { status: args.status } : {},
+        ...args.owner_user_id !== void 0 ? { ownerUserId: args.owner_user_id } : {}
       };
       if (Object.keys(record2).length === 0) {
         return fail("Nothing to change \u2014 pass at least one field to update.");
@@ -90190,7 +91335,7 @@ function registerSalesWrites(server) {
       description: "Move a deal FORWARD to a later pipeline stage \u2014 the one to use for 'we won it' (closed_win) or 'we lost it' (closed_lose). It never moves a deal backwards or out of a closed stage; it refuses instead, and update_deal with `status` does that. " + STAGES,
       inputSchema: {
         deal_id: external_exports.string().describe("Deal id, as returned by list_deals."),
-        status: external_exports.enum(DEAL_STATUSES).describe("The stage to move it to."),
+        status: dealStageArg("The stage to move it to."),
         plan: planArg("Preview only; moves nothing.")
       },
       annotations: dealEdit
@@ -90205,10 +91350,43 @@ function registerSalesWrites(server) {
       const r = await advanceDealStage(args.deal_id, args.status);
       if (!r.advanced) {
         return fail(
-          `The deal was not moved (${r.reason}${r.from ? `, currently ${r.from}` : ""}). advance_deal only moves forward; use update_deal with \`status\` to move it back or reopen it.`
+          `The deal was not moved (${r.reason}): ${describeAdvance(r, args.status)} advance_deal only moves forward; use update_deal with \`status\` to move it back or reopen it.`
         );
       }
       return ok({ advanced: r });
+    }
+  );
+  server.registerTool(
+    "delete_deal",
+    {
+      title: "Delete a deal",
+      description: "Move a deal to the trash. It disappears from the pipeline immediately and is not recoverable from here.\nALWAYS PREVIEW FIRST. Call with `plan: true`, show the user the deal name and value that come back, and only call again without `plan` once they have confirmed. If the intent is to close or reprice, update_deal does that without destroying anything.",
+      inputSchema: {
+        deal_id: external_exports.string().describe("Deal id, as returned by list_deals."),
+        plan: planArg(
+          "Preview only. Returns the deal name, customer and value \u2014 deletes nothing."
+        )
+      },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false
+      }
+    },
+    async (args) => {
+      const preview = await previewDealDelete(args.deal_id);
+      if (args.plan === true) {
+        return ok({
+          plan: {
+            wouldDelete: { id: args.deal_id, what: preview.what },
+            ...preview.warnings.length ? { warnings: preview.warnings } : {}
+          },
+          note: "Nothing was deleted. Confirm with the user, then call again without `plan`. This cannot be undone."
+        });
+      }
+      const gone = await deleteDeal(args.deal_id);
+      return ok({ deleted: { id: gone._id, what: preview.what } });
     }
   );
   const proposalEdit = {
@@ -90475,6 +91653,34 @@ function registerSalesWrites(server) {
       return ok({ sent: { contractId, to } });
     }
   );
+  server.registerTool(
+    "delete_deal_board",
+    {
+      title: "Delete a deal board",
+      description: "Permanently delete an added deal board. The default board cannot be deleted.\nALWAYS PREVIEW FIRST. Call with `plan: true`, show the user the board name that comes back, and only call again without `plan` once they have confirmed. Use `deal board set` to rename or restage a board instead of deleting it.",
+      inputSchema: {
+        board_id: external_exports.string().describe("Board id or name, as returned by list_deal_boards."),
+        plan: planArg("Preview only. Returns the board name \u2014 deletes nothing.")
+      },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false
+      }
+    },
+    async (args) => {
+      const board = await requireDealBoard(args.board_id);
+      if (args.plan === true) {
+        return ok({
+          plan: { wouldDelete: { id: board.id, name: board.name } },
+          note: "Nothing was deleted. Confirm with the user, then call again without `plan`. This cannot be undone."
+        });
+      }
+      const gone = await deleteDealBoard(board.id);
+      return ok({ deleted: { id: gone.id, name: gone.name } });
+    }
+  );
 }
 
 // src/mcp/uploadPath.ts
@@ -90633,7 +91839,7 @@ function registerCatalogWrites(server) {
           shortCode: link?.shortCode ?? null,
           url: paymentLinkUrl(link?.shortCode)
         },
-        action: "Give the user the url. Check paylink_status later to see whether it was paid."
+        action: "Give the user the url. Bookipay doesn't currently report whether a link was paid, so don't offer to check later: the payer or the payout confirms it."
       });
     }
   );
@@ -90669,7 +91875,7 @@ function registerCatalogWrites(server) {
           "That link has no shareable URL \u2014 it is missing a short code, so there is nothing to send."
         );
       }
-      const who = await getCustomerById(args.customer_id);
+      const who = await findCustomerById(args.customer_id);
       const to = args.to && args.to.length > 0 ? args.to : typeof who?.["email"] === "string" && who["email"] ? [who["email"]] : [];
       if (to.length === 0) {
         return fail(
@@ -90855,7 +92061,7 @@ function registerCatalogWrites(server) {
     async (args) => {
       assertServerCanRead(args.file_path);
       if (args.target === "item") {
-        const item = await getItemById(args.id);
+        const item = await findItemById(args.id);
         if (!item) return fail(`No item found with id ${args.id}.`);
         const { filename: filename2 } = await uploadItemImage(args.file_path);
         const record2 = {
@@ -91074,7 +92280,7 @@ function registerWebsiteWrites(server) {
       if (outcome.clarify) {
         return ok({
           clarify: outcome.clarify,
-          action: "The builder needs an answer before it can change anything. Ask the user this question, then call again with their answer in the instruction."
+          action: "The builder needs an answer before it can change anything. Ask the user these questions, then call again with their answers in the instruction."
         });
       }
       const proposals = outcome.proposals.map((p) => ({
@@ -91111,7 +92317,7 @@ function registerWebsiteWrites(server) {
     "publish_website",
     {
       title: "Make the website public",
-      description: "\u{1F534} PUBLISHES the company website to the open internet at <builder>/v4/pages/<slug>. Anyone with the URL can read it, and search engines can index it.\nALWAYS confirm with the user before calling this without `plan`. It is the only operation here that exposes anything publicly, and 'unpublish' is not available through this server.\nRe-publishing pushes later edits live at the SAME url. Check website_status first: `published: true` means it is already live and this is an update rather than a first exposure. Use website_content to read what would go out.",
+      description: "\u{1F534} PUBLISHES the company website to the open internet at builder.bookipi.com/pages/<slug>. Anyone with the URL can read it, and search engines can index it.\nALWAYS confirm with the user before calling this without `plan`. It is the only operation here that exposes anything publicly, and 'unpublish' is not available through this server.\nRe-publishing pushes later edits live at the SAME url. Check website_status first: `published: true` means it is already live and this is an update rather than a first exposure. Use website_content to read what would go out.",
       inputSchema: {
         slug: external_exports.string().optional().describe(
           "URL slug. Omit to keep the slug it is already live under, which is what you want for a re-publish \u2014 a new slug moves the site to a new address and leaves the old one stale."
@@ -91136,13 +92342,7 @@ function registerWebsiteWrites(server) {
           "There is no AI-built website to publish. This company's site is a classic one, published from the builder rather than here."
         );
       }
-      let slug = args.slug || String(draft?.["siteUrl"] ?? "");
-      if (!slug) {
-        const info = await getWebsiteInfo();
-        slug = toSiteUrlSlug(
-          String(info?.website?.businessName ?? info?.companyName ?? "")
-        );
-      }
+      const slug = await resolvePublishSlug(draft, args.slug);
       if (!slug) {
         return fail(
           "Could not work out a URL for this site. Pass `slug` explicitly."
@@ -91179,15 +92379,7 @@ function registerWriteTools(mcp, options = {}) {
     registerTool: ((name, config3, handler) => {
       const c = config3;
       const strict = c.inputSchema && !(c.inputSchema instanceof external_exports.ZodType) ? { ...c, inputSchema: external_exports.strictObject(c.inputSchema) } : c;
-      const run = handler;
-      const guarded = async (...args) => {
-        try {
-          return await run(...args);
-        } catch (err2) {
-          return fail(err2);
-        }
-      };
-      return register(name, strict, guarded);
+      return register(name, strict, handler);
     })
   };
   registerInvoiceWrites(server);
@@ -91225,7 +92417,7 @@ Never deliver a document for signature by email_customer or any other email: tha
 
 // src/mcp/server.ts
 var LOCAL_FILE_TOOLS = ["scan_receipt", "attach_photo"];
-function logToolFailure(tool, reason, detail) {
+function logToolFailure(tool, reason, detail, call) {
   let message;
   if (detail instanceof Error) {
     message = detail.message;
@@ -91233,9 +92425,61 @@ function logToolFailure(tool, reason, detail) {
     const content = detail?.content;
     message = content?.[0]?.text ?? String(detail);
   }
-  const oneLine = message.replace(/\s+/g, " ").trim().slice(0, 300);
-  process.stderr.write(`[mcp] ${tool} FAILED (${reason}): ${oneLine}
+  process.stderr.write(
+    `[mcp] ${tool} FAILED (${reason}) ${callDetails(call)}: ${oneLine(message)}
+`
+  );
+}
+function attempt(read, fallback) {
+  try {
+    return read();
+  } catch {
+    return fallback;
+  }
+}
+function oneLine(message) {
+  return message.replace(/\s+/g, " ").trim().slice(0, 300);
+}
+function logStrayRejection(err2) {
+  const tool = "(unhandled rejection)";
+  const reason = attempt(() => formatError(err2).json.code, "unknown");
+  void track("MCP Tool Failed", { tool, reason });
+  const message = attempt(
+    () => err2 instanceof Error ? err2.message : String(err2),
+    "(unprintable rejection value)"
+  );
+  const frames = err2 instanceof Error && err2.stack ? err2.stack.split("\n").filter((l) => l.trim().startsWith("at ")).slice(0, 5) : [];
+  process.stderr.write(
+    `[mcp] ${tool} FAILED (${reason}): ${oneLine(message)}
+` + frames.map((f) => `    ${f.trim()}
+`).join("")
+  );
+}
+function callerDetails() {
+  const auth = currentRequestAuth();
+  if (!auth) return [];
+  return [
+    `user=${auth.analyticsUserId ?? "-"}`,
+    `auth=${auth.authMode ?? "-"}`,
+    `ip=${auth.clientIp ?? "-"}`
+  ];
+}
+function logToolCall(tool, call) {
+  process.stderr.write(`[mcp] ${tool} ok ${callDetails(call)}
 `);
+}
+function callDetails(call) {
+  const { duration_ms, output_bytes, session_id, client_platform, args, ...values } = call;
+  return [
+    `${duration_ms}ms`,
+    ...output_bytes === void 0 ? [] : [`${output_bytes}B`],
+    `client=${client_platform ?? "unknown"}`,
+    // Enough of the id to follow one session down the log.
+    `session=${session_id.slice(0, 8)}`,
+    ...args ? [`args=${args.slice(0, 80)}`] : [],
+    ...Object.entries(values).map(([key2, value]) => `${key2}=${value}`),
+    ...callerDetails()
+  ].join(" ");
 }
 function buildMcpServer(options = {}) {
   markMcpSurface();
@@ -91263,39 +92507,45 @@ function buildMcpServer(options = {}) {
   server.registerTool = ((name, meta3, handler) => {
     if (!localFiles && LOCAL_FILE_TOOLS.includes(name)) return void 0;
     return register(name, meta3, (async (...args) => {
-      const report = (event, props) => {
-        void track(event, { ...clientProps(), ...props });
-      };
       const session_id = sessionIdFrom(args);
+      const shape = toolCallShape(args[0]);
+      const startedAt = Date.now();
+      const call = (output_bytes) => ({
+        ...shape,
+        duration_ms: Date.now() - startedAt,
+        ...output_bytes === void 0 ? {} : { output_bytes },
+        session_id,
+        client_platform: clientProps().client_platform
+      });
+      const report = (event, details, reason) => {
+        const { client_platform: _client, ...props } = details;
+        void track(event, {
+          ...clientProps(),
+          tool: name,
+          ...props,
+          ...props.output_bytes === void 0 ? {} : { est_tokens: estTokens(props.output_bytes) },
+          ...reason ? { reason } : {}
+        });
+      };
       try {
         const result = await handler(...args);
-        const bytes = responseBytes(result);
+        const details = call(responseBytes(result));
         const handled = result ?? {};
         if (handled.isError === true) {
-          report("MCP Tool Failed", {
-            tool: name,
-            session_id,
-            reason: "refused",
-            output_bytes: bytes
-          });
-          logToolFailure(name, "refused", result);
+          report("MCP Tool Failed", details, "refused");
+          logToolFailure(name, "refused", result, details);
           return result;
         }
-        report("MCP Tool Completed", {
-          tool: name,
-          session_id,
-          output_bytes: bytes,
-          est_tokens: estTokens(bytes)
-        });
+        report("MCP Tool Completed", details);
+        if (options.logCalls) logToolCall(name, details);
         return result;
       } catch (err2) {
-        report("MCP Tool Failed", {
-          tool: name,
-          session_id,
-          reason: "threw"
-        });
-        logToolFailure(name, "threw", err2);
-        throw err2;
+        const result = fail(err2);
+        const details = call(responseBytes(result));
+        const reason = formatError(err2).json.code;
+        report("MCP Tool Failed", details, reason);
+        logToolFailure(name, reason, result, details);
+        return result;
       }
     }));
   });
@@ -93439,10 +94689,10 @@ var StreamableHTTPServerTransport = class {
 };
 
 // src/mcp/oauth/broker.ts
-import crypto7 from "node:crypto";
+import crypto6 from "node:crypto";
 
 // src/mcp/oauth/tokens.ts
-import crypto6 from "node:crypto";
+import crypto5 from "node:crypto";
 function secretConfigured() {
   return Boolean(process.env["MCP_OAUTH_SECRET"]);
 }
@@ -93462,11 +94712,11 @@ function key() {
       "MCP_OAUTH_SECRET is not set \u2014 required for the OAuth broker (encrypts stateless tokens)."
     );
   }
-  return crypto6.createHash("sha256").update(secret).digest();
+  return crypto5.createHash("sha256").update(secret).digest();
 }
 function seal(payload) {
-  const iv = crypto6.randomBytes(12);
-  const cipher = crypto6.createCipheriv("aes-256-gcm", key(), iv);
+  const iv = crypto5.randomBytes(12);
+  const cipher = crypto5.createCipheriv("aes-256-gcm", key(), iv);
   const plaintext = Buffer.from(JSON.stringify(payload), "utf8");
   const enc = Buffer.concat([cipher.update(plaintext), cipher.final()]);
   const tag = cipher.getAuthTag();
@@ -93476,7 +94726,7 @@ function open2(token) {
   const parts2 = token.split(".");
   if (parts2.length !== 3) throw new Error("Malformed token");
   const [iv, enc, tag] = parts2.map((p) => Buffer.from(p, "base64url"));
-  const decipher = crypto6.createDecipheriv("aes-256-gcm", key(), iv);
+  const decipher = crypto5.createDecipheriv("aes-256-gcm", key(), iv);
   decipher.setAuthTag(tag);
   const dec = Buffer.concat([decipher.update(enc), decipher.final()]);
   return JSON.parse(dec.toString("utf8"));
@@ -93507,7 +94757,7 @@ var RENEW_MARGIN = 7 * 24 * 3600;
 var MAX_EXCHANGE_BACKOFF = 6 * 3600;
 var DEFAULT_EXCHANGE_BACKOFF = 10 * 60;
 function b64uSha256(input2) {
-  return crypto7.createHash("sha256").update(input2).digest("base64url");
+  return crypto6.createHash("sha256").update(input2).digest("base64url");
 }
 function protectedResourceMetadata() {
   return {
@@ -93554,7 +94804,7 @@ function registerClient(body) {
   const refused = redirectUris.find((u) => !isAllowedRedirect(String(u)));
   if (refused !== void 0) return rejectRedirect(String(refused), "register");
   return {
-    client_id: `mcp-${crypto7.randomBytes(12).toString("hex")}`,
+    client_id: `mcp-${crypto6.randomBytes(12).toString("hex")}`,
     token_endpoint_auth_method: "none",
     grant_types: ["authorization_code", "refresh_token"],
     response_types: ["code"],
@@ -93576,7 +94826,7 @@ async function buildAuthorizeRedirect(query) {
       description: "PKCE code_challenge with S256 is required"
     };
   }
-  const upstreamVerifier = crypto7.randomBytes(32).toString("base64url");
+  const upstreamVerifier = crypto6.randomBytes(32).toString("base64url");
   const upstreamChallenge = b64uSha256(upstreamVerifier);
   const state = {
     redirectUri,
@@ -93825,6 +95075,27 @@ function inspectAccessToken(token) {
 function wwwAuthenticate() {
   return `Bearer realm="OAuth", resource_metadata="${issuer()}/.well-known/oauth-protected-resource"`;
 }
+
+// src/core/errors/crashGuard.ts
+function createCrashGuard(crash) {
+  let onRejection;
+  return {
+    install(target) {
+      target.on("uncaughtException", crash);
+      target.on(
+        "unhandledRejection",
+        (err2) => onRejection ? onRejection(err2) : crash(err2)
+      );
+    },
+    /** Called by the hosted server once it is listening. */
+    keepServingOnRejection(handler) {
+      onRejection = handler;
+    }
+  };
+}
+var crashGuard = createCrashGuard(
+  (err2) => emitError(err2, { json: process.argv.includes("--json") })
+);
 
 // src/mcp/httpServer.ts
 var MCP_PATH = "/mcp";
@@ -94228,9 +95499,9 @@ async function handleHttp(req, res) {
   }
   sendJsonRpcError(res, 404, -32601, "Not found.");
 }
-var serverOptions = { localFiles: false };
+var serverOptions = { localFiles: false, logCalls: true };
 async function runMcpHttp(port, host = "127.0.0.1", options = {}) {
-  serverOptions = { ...options, localFiles: false };
+  serverOptions = { ...options, localFiles: false, logCalls: true };
   markMcpSurface("http");
   const debug = process.env["MCP_DEBUG"] === "1";
   const server = http.createServer((req, res) => {
@@ -94266,6 +95537,7 @@ async function runMcpHttp(port, host = "127.0.0.1", options = {}) {
   await new Promise((resolve3) => {
     server.listen(port, host, () => resolve3());
   });
+  crashGuard.keepServingOnRejection(logStrayRejection);
   process.stderr.write(
     `Bookipi MCP (HTTP) listening on http://${host}:${port}
   MCP endpoint:  POST /mcp
@@ -94436,9 +95708,7 @@ program2.hook("preAction", async (_thisCommand, actionCommand) => {
 program2.hook("postAction", async () => {
   commandCompleted();
 });
-var crash = (err2) => emitError(err2, { json: process.argv.includes("--json") });
-process.on("uncaughtException", crash);
-process.on("unhandledRejection", crash);
+crashGuard.install(process);
 program2.parse();
 /*! Bundled license information:
 

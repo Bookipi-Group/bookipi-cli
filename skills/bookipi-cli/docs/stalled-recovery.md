@@ -120,10 +120,8 @@ bookipi deal list --status proposal --json          [AUTO]
 bookipi proposal list --status sent --json           [AUTO]
 ```
 
-> **Performance:** filter with `--status proposal` — don't run a bare
-> `deal list`. Without a status filter the CLI fans out one API call per stage
-> (~7 calls, ~2.7s). `--status proposal` is a single ~0.8s call. (See the
-> `--status` rationale in `quick-quote.md` step 1+2.)
+> **Filter with `--status proposal`** rather than a bare `deal list`: it returns
+> only the deals this check needs, in one smaller page.
 
 **Decide "stalled" per deal, client-side:**
 

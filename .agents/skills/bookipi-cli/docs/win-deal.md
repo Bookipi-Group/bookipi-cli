@@ -16,7 +16,9 @@ The contract-and-close half of a sales flow. Triggered **after** a proposal has 
 >   in the eSign web app (`${BOOKIPI_WEB_URL}/contract`).
 > - **A PDF the user already has**: `bookipi contract upload <file>`.
 >
-> `contract upload` returns the editor URL. Then prepare it as in
+> `contract upload` returns the editor URL; for a contract that already exists,
+> `bookipi contract open @k1` gives a signed-in link to its editor and changes
+> nothing. Then prepare it as in
 > [§ Preparing for signature](#preparing-for-signature) below, and stop at the
 > Send screen. Never deliver a document for signature by `customer send-email`
 > or any other email — that is a plain email, not an eSign.
