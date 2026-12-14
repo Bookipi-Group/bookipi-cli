@@ -44,12 +44,12 @@ import {
   track,
   updateCompany,
   updateCompanyRecord
-} from "./chunks/chunk-MKYQXEYF.js";
+} from "./chunks/chunk-YIHFLYFF.js";
 import {
   parsePresignFields,
   postToS3,
   uploadItemImage
-} from "./chunks/chunk-V6V22TZB.js";
+} from "./chunks/chunk-4YAV3VRR.js";
 import {
   AxiosError,
   BUILD_ENV,
@@ -96,7 +96,7 @@ import {
   useConfigDir,
   wasBookipiTokenRejected,
   whereSignedIn
-} from "./chunks/chunk-GACGCJYF.js";
+} from "./chunks/chunk-6PJNTZFS.js";
 import {
   __commonJS,
   __export,
@@ -46044,7 +46044,7 @@ var createCommand4 = new Command("create").description("Create a new item/produc
     if (opts.photo) {
       process.stderr.write(`  \u2022 Uploading ${opts.photo}...
 `);
-      const { uploadItemImage: uploadItemImage2 } = await import("./chunks/uploadItemImage-Q6LNAWD7.js");
+      const { uploadItemImage: uploadItemImage2 } = await import("./chunks/uploadItemImage-UXUGQ2H5.js");
       const { filename } = await uploadItemImage2(opts.photo);
       record2.photos = [{ filename }];
     }

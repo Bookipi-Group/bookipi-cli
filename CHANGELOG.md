@@ -9,6 +9,13 @@ under a version you already have will not reach you. `claude plugin update`
 reports "already at the latest version" and keeps serving the cached copy —
 refresh the marketplace first (`/plugin marketplace update bookipi-cli`).
 
+## 0.60.2 — 2026-12-15
+
+### Fixed
+- The directory plugin's README and skill no longer use wording that Claude's
+  plugin directory reads as a setup command. The directory refused 0.60.1 for
+  it. Nothing about how the plugin works has changed.
+
 ## 0.60.1 — 2026-12-15
 
 ### Added

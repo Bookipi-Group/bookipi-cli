@@ -19,7 +19,7 @@ description: >
 Bookipi runs the back office of a small business. This plugin connects the
 Bookipi connector (`https://mcp.bookipi.com/mcp`). The first time a Bookipi tool
 is used, the user signs in with their Bookipi account in the browser. There is
-nothing to install and no key to copy.
+nothing to set up and no key to copy.
 
 The rest of this file is instructions for the assistant.
 
