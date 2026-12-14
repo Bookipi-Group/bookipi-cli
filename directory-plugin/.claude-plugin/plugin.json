@@ -1,12 +1,13 @@
 {
   "name": "bookipi",
-  "version": "0.60.0",
+  "version": "0.60.1",
   "description": "Run your business from chat — invoices, customers, expenses, deals, proposals, eSign contracts, meetings, reports and your website. Connects the hosted Bookipi connector; sign in with your Bookipi account in the browser.",
   "author": {
     "name": "Bookipi",
     "url": "https://github.com/Bookipi-Group/bookipi-cli"
   },
   "homepage": "https://bookipi.com/cli/",
+  "privacyPolicyUrl": "https://bookipi.com/privacy-policy/",
   "license": "Proprietary",
   "keywords": [
     "bookipi",
