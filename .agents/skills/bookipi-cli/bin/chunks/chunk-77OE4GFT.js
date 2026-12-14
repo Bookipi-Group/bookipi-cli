@@ -2,7 +2,7 @@ import { createRequire as __bookipiCreateRequire } from 'node:module';
 const require = __bookipiCreateRequire(import.meta.url);
 import {
   bookipiGraphql
-} from "./chunk-23ZQXUT2.js";
+} from "./chunk-HAXOB2KZ.js";
 
 // src/usecases/item/uploadItemImage.ts
 import fs2 from "node:fs";

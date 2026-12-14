@@ -44,12 +44,12 @@ import {
   track,
   updateCompany,
   updateCompanyRecord
-} from "./chunks/chunk-6RPSVOMF.js";
+} from "./chunks/chunk-PULQ7TGV.js";
 import {
   parsePresignFields,
   postToS3,
   uploadItemImage
-} from "./chunks/chunk-GAACXZQM.js";
+} from "./chunks/chunk-77OE4GFT.js";
 import {
   AxiosError,
   BUILD_ENV,
@@ -96,7 +96,7 @@ import {
   useConfigDir,
   wasBookipiTokenRejected,
   whereSignedIn
-} from "./chunks/chunk-23ZQXUT2.js";
+} from "./chunks/chunk-HAXOB2KZ.js";
 import {
   __commonJS,
   __export,
@@ -45755,8 +45755,119 @@ var openCommand = new Command("open").description(
   })
 );
 
+// src/usecases/deal/createNote.ts
+var NOTES_CREATE_ONE_MUTATION = `
+  mutation ProfileCrmNotesCreateOne($record: CreateOnenotesInput!) {
+    notesCreateOne(record: $record) {
+      record {
+        _id
+        parentType
+        parentId
+        body
+        createdAt
+        updatedAt
+      }
+    }
+  }
+`;
+async function createNote(parentType, parentId, body) {
+  const data = await bookipiGraphql({
+    query: NOTES_CREATE_ONE_MUTATION,
+    variables: { record: { body, parentId, parentType } }
+  });
+  const record2 = data?.notesCreateOne?.record;
+  if (!record2) throw new Error("Note was not created \u2014 check the API response.");
+  return record2;
+}
+var createDealNote = (dealId, body) => createNote("deal", dealId, body);
+var createCustomerNote = (customerId, body) => createNote("customer", customerId, body);
+
+// src/commands/customer/note.ts
+var addCmd = new Command("add").description("Add a note to a customer's timeline").argument("<id>", "Customer ID or handle (@c1)").argument("<body>", "Note text").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, body, opts) => {
+    const note = await createCustomerNote(HandleRegistry.getInstance().resolve(id), body);
+    console.log(opts.json ? JSON.stringify(note, null, 2) : `Note added: "${note.body}"`);
+  })
+);
+var noteCommand = new Command("note").description("Add a note to a customer (edit or delete it with 'deal note update|delete <noteId>')").addCommand(addCmd);
+
+// src/usecases/deal/listDealNotes.ts
+var DEAL_NOTES_QUERY = `
+  query ProfileOntologyTimeline(
+    $filter: OntologyTimelineFilterInput
+    $first: Int
+    $after: String
+    $sort: OntologyTimelineSort
+  ) {
+    ontologyTimelinePagination(filter: $filter, first: $first, after: $after, sort: $sort) {
+      items {
+        eventId
+        type
+        userId
+        timestamp
+        title
+        data
+        entity
+      }
+      pageInfo {
+        endCursor
+        hasNextPage
+      }
+    }
+  }
+`;
+async function listNotes(parent, options) {
+  const data = await bookipiGraphql({
+    query: DEAL_NOTES_QUERY,
+    ...options.companyId ? { companyId: options.companyId } : {},
+    variables: {
+      filter: { ...parent, type: "NoteCreated" },
+      first: options.first ?? 20,
+      sort: "TIMESTAMP_DESC",
+      ...options.after ? { after: options.after } : {}
+    }
+  });
+  const page = data?.ontologyTimelinePagination;
+  const items = (page?.items ?? []).map((item) => {
+    const e = item.entity;
+    return { ...item, noteId: e?.id ?? null, body: e?.body ?? item.title ?? null };
+  });
+  return { items, pageInfo: page?.pageInfo ?? null };
+}
+var listDealNotes = (dealId, options = {}) => listNotes({ projectPipelineId: dealId }, options);
+var listCustomerNotes = (customerId, options = {}) => listNotes({ customerId }, options);
+
+// src/commands/customer/notes.ts
+var customerNotesCommand = new Command("notes").description("List notes on a customer by ID or handle (@c1)").argument("<id>", "Customer ID or handle (@c1)").option("--limit <n>", "Number of notes to return (default 20)", "20").option("--after <cursor>", "Cursor from a previous page (pageInfo.endCursor)").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const resolvedId = HandleRegistry.getInstance().resolve(id);
+    const { items, pageInfo } = await listCustomerNotes(resolvedId, {
+      first: parseInt(opts.limit, 10) || 20,
+      ...opts.after ? { after: opts.after } : {}
+    });
+    if (opts.json) {
+      console.log(JSON.stringify({ items, pageInfo }, null, 2));
+      return;
+    }
+    if (items.length === 0) {
+      console.log("No notes found for this customer.");
+      return;
+    }
+    for (const note of items) {
+      const when = new Date(note.timestamp).toLocaleString();
+      const body = note.body ?? JSON.stringify(note.data ?? "");
+      const id2 = note.noteId ? ` (id: ${note.noteId})` : "";
+      console.log(`[${when}]${id2} ${body}`);
+    }
+    if (pageInfo?.hasNextPage) {
+      console.log(`
+\u2026 more notes available`);
+    }
+  })
+);
+
 // src/commands/customer/index.ts
-var customerCommand = new Command("customer").description("Manage customers").addCommand(listCommand2).addCommand(getCommand2).addCommand(paymentsCommand).addCommand(updateCommand2).addCommand(createCommand3).addCommand(deleteCommand2).addCommand(sendEmailCommand).addCommand(emailsCommand).addCommand(openCommand);
+var customerCommand = new Command("customer").description("Manage customers").addCommand(listCommand2).addCommand(getCommand2).addCommand(paymentsCommand).addCommand(updateCommand2).addCommand(createCommand3).addCommand(deleteCommand2).addCommand(sendEmailCommand).addCommand(emailsCommand).addCommand(openCommand).addCommand(noteCommand).addCommand(customerNotesCommand);
 
 // src/core/formatters/ItemFormatter.ts
 var ItemFormatter = class extends BaseFormatter {
@@ -45933,7 +46044,7 @@ var createCommand4 = new Command("create").description("Create a new item/produc
     if (opts.photo) {
       process.stderr.write(`  \u2022 Uploading ${opts.photo}...
 `);
-      const { uploadItemImage: uploadItemImage2 } = await import("./chunks/uploadItemImage-QRQXE7NG.js");
+      const { uploadItemImage: uploadItemImage2 } = await import("./chunks/uploadItemImage-GRXIGXYD.js");
       const { filename } = await uploadItemImage2(opts.photo);
       record2.photos = [{ filename }];
     }
@@ -51783,31 +51894,6 @@ var activityCommand = new Command("activity").description("Show activity counts 
   })
 );
 
-// src/usecases/deal/createNote.ts
-var NOTES_CREATE_ONE_MUTATION = `
-  mutation ProfileCrmNotesCreateOne($record: CreateOnenotesInput!) {
-    notesCreateOne(record: $record) {
-      record {
-        _id
-        parentType
-        parentId
-        body
-        createdAt
-        updatedAt
-      }
-    }
-  }
-`;
-async function createDealNote(dealId, body) {
-  const data = await bookipiGraphql({
-    query: NOTES_CREATE_ONE_MUTATION,
-    variables: { record: { body, parentId: dealId, parentType: "deal" } }
-  });
-  const record2 = data?.notesCreateOne?.record;
-  if (!record2) throw new Error("Note was not created \u2014 check the API response.");
-  return record2;
-}
-
 // src/usecases/deal/updateNote.ts
 var NOTES_UPDATE_ONE_MUTATION = `
   mutation ProfileCrmNotesUpdateOne($record: UpdateOnenotesInput!, $filter: FilterUpdateOnenotesInput) {
@@ -51853,7 +51939,7 @@ async function deleteDealNote(noteId) {
 }
 
 // src/commands/deal/note.ts
-var addCmd = new Command("add").description("Add a note to a deal").argument("<id>", "Deal ID or handle (@d1)").argument("<body>", "Note text").option("--json", "Output raw JSON instead of formatted").action(
+var addCmd2 = new Command("add").description("Add a note to a deal").argument("<id>", "Deal ID or handle (@d1)").argument("<body>", "Note text").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (id, body, opts) => {
     const resolvedId = HandleRegistry.getInstance().resolve(id);
     const note = await createDealNote(resolvedId, body);
@@ -51885,51 +51971,7 @@ var deleteCmd = new Command("delete").description("Delete a note by note ID").ar
     }
   })
 );
-var noteCommand = new Command("note").description("Add, update, or delete a note on a deal").addCommand(addCmd).addCommand(updateCmd).addCommand(deleteCmd);
-
-// src/usecases/deal/listDealNotes.ts
-var DEAL_NOTES_QUERY = `
-  query ProfileOntologyTimeline(
-    $filter: OntologyTimelineFilterInput
-    $first: Int
-    $after: String
-    $sort: OntologyTimelineSort
-  ) {
-    ontologyTimelinePagination(filter: $filter, first: $first, after: $after, sort: $sort) {
-      items {
-        eventId
-        type
-        userId
-        timestamp
-        title
-        data
-        entity
-      }
-      pageInfo {
-        endCursor
-        hasNextPage
-      }
-    }
-  }
-`;
-async function listDealNotes(dealId, options = {}) {
-  const data = await bookipiGraphql({
-    query: DEAL_NOTES_QUERY,
-    ...options.companyId ? { companyId: options.companyId } : {},
-    variables: {
-      filter: { projectPipelineId: dealId, type: "NoteCreated" },
-      first: options.first ?? 20,
-      sort: "TIMESTAMP_DESC",
-      ...options.after ? { after: options.after } : {}
-    }
-  });
-  const page = data?.ontologyTimelinePagination;
-  const items = (page?.items ?? []).map((item) => {
-    const e = item.entity;
-    return { ...item, noteId: e?.id ?? null, body: e?.body ?? item.title ?? null };
-  });
-  return { items, pageInfo: page?.pageInfo ?? null };
-}
+var noteCommand2 = new Command("note").description("Add, update, or delete a note on a deal").addCommand(addCmd2).addCommand(updateCmd).addCommand(deleteCmd);
 
 // src/commands/deal/notes.ts
 var notesCommand = new Command("notes").description("List notes on a deal by ID or handle (@d1)").argument("<id>", "Deal ID or handle (@d1)").option("--limit <n>", "Number of notes to return (default 20)", "20").option("--after <cursor>", "Cursor from a previous page (pageInfo.endCursor)").option("--json", "Output raw JSON instead of formatted").action(
@@ -52045,7 +52087,7 @@ var listCommand9 = new Command("list").description("List workspace members that 
 var ownerCommand = new Command("owner").description("Manage deal ownership").addCommand(listCommand9);
 
 // src/commands/deal/index.ts
-var dealCommand = new Command("deal").description("Manage deals (project pipelines)").addCommand(listCommand7).addCommand(createCommand7).addCommand(updateCommand3).addCommand(deleteCommand4).addCommand(stagesCommand).addCommand(boardCommand).addCommand(activityCommand).addCommand(noteCommand).addCommand(notesCommand).addCommand(tagCommand).addCommand(ownerCommand);
+var dealCommand = new Command("deal").description("Manage deals (project pipelines)").addCommand(listCommand7).addCommand(createCommand7).addCommand(updateCommand3).addCommand(deleteCommand4).addCommand(stagesCommand).addCommand(boardCommand).addCommand(activityCommand).addCommand(noteCommand2).addCommand(notesCommand).addCommand(tagCommand).addCommand(ownerCommand);
 
 // src/usecases/lead/suggestLeadFilters.ts
 var LEAD_SUGGEST_FILTERS_QUERY = `
@@ -56185,822 +56227,6 @@ async function builderGraphql({
 }
 
 // src/usecases/website/getWebsiteDraft.ts
-var WEBSITE_DRAFT_QUERY_TEMPLATE = `
-  query WebsiteDraft {
-    websiteDraft {
-      _id
-      isDefault
-      generationStatus
-      generatedAt
-      business {
-        _id
-        userId
-        businessName
-        businessLogo
-        businessLang
-        businessEmail
-        businessDescription
-        domain
-        domainStatus
-        domainType
-        status
-        type
-        isPublished
-        domainConnectedAt
-        domainEnabled
-        domainEmailVerified
-        domainEmailVerificationLastSentAt
-        userInfo {
-          phoneNumber
-          address_1
-          city
-          country
-          firstName
-          lastName
-          postal_code
-          state
-        }
-      }
-      subSections {
-        contactMenu {
-          description
-          requiredPhoneNumber
-          requiredYourMessage
-          showPhoneNumber
-          showYourMessage
-          title
-        }
-        customMenu {
-          customCode
-          googleAnalytics4
-          googleTagManager
-          siteUrl
-        }
-        designMenu {
-          colour
-          fontHeading
-          font
-          tone
-          buttonType
-        }
-        footerMenu {
-          visible
-        }
-        __LEGO_SUBSECTIONS__
-        headerMenu {
-          button {
-            isEnable
-            link
-            placeholder
-            text
-            type
-          }
-          logo
-          phoneNumber {
-            isEnable
-            phoneNumber
-          }
-          siteName
-          socialIcons {
-            icons {
-              iconName
-              iconSrc
-              linkSrc
-              provider
-            }
-            isEnable
-          }
-          description
-          makeThisAsTitle
-          shouldUseBackground
-          backgroundImageSrc {
-            small
-            regular
-            downloadLocation
-            userHtml
-            username
-          }
-          style {
-            color
-            fontSize
-            backgroundColorVariant
-          }
-        }
-        webSiteMenu {
-          faviconSrc {
-            thumb
-            regular
-            userHtml
-            username
-          }
-          imageDescription
-          logoSrc {
-            thumb
-            regular
-            userHtml
-            username
-            height
-          }
-          seoDescription
-          seoTitle
-          showFooterLink
-          siteName
-          socialImageSrc {
-            small
-            userHtml
-            username
-          }
-          description
-          style {
-            color
-            fontSize
-            backgroundColorVariant
-          }
-        }
-      }
-      pages {
-        _id
-        business
-        visible
-        
-    contents {
-      _id
-      
-  data {
-    __LEGO_DATA__
-    ... on OCTAMenu {
-      button {
-        isEnable
-        link
-        placeholder
-        text
-        type
-      }
-      description
-      heading
-      showCta
-      subheading
-      type
-    }
-      ... on OCTA2Menu {
-      button {
-        isEnable
-        link
-        placeholder
-        text
-        type
-      }
-      description
-      heading
-      showCta
-      imageDescription
-      imageSrc {
-        downloadLocation
-        full
-        raw
-        regular
-        self
-        small
-        thumb
-        userHtml
-        username
-      }
-      type
-    }
-    ... on OFAQMenu {
-      questions {
-        answer
-        isEnable
-        question
-      }
-      showFaq
-      type
-    }
-    ... on OIntroMenu {
-      button {
-        isEnable
-        link
-        placeholder
-        text
-        type
-      }
-      heading
-      imageDescription
-      imageSrc {
-        downloadLocation
-        full
-        raw
-        regular
-        self
-        small
-        thumb
-        userHtml
-        username
-      }
-      subheading
-      type
-    }
-    ... on OIntro2Menu {
-      button {
-        isEnable
-        link
-        placeholder
-        text
-        type
-      }
-      heading
-      imageDescription
-      imageSrc {
-        downloadLocation
-        full
-        raw
-        regular
-        self
-        small
-        thumb
-        userHtml
-        username
-      }
-      subheading
-      type
-    }
-    ... on OIntro3Menu {
-      button {
-        isEnable
-        link
-        placeholder
-        text
-        type
-      }
-      heading
-      imageDescription
-      imageSrc {
-        downloadLocation
-        full
-        raw
-        regular
-        self
-        small
-        thumb
-        userHtml
-        username
-      }
-      highlights {
-        title
-        description
-        show
-      }
-      subheading
-      type
-    }
-    ... on OIntro4Menu {
-      button {
-        isEnable
-        link
-        placeholder
-        text
-        type
-      }
-      heading
-      imageDescription
-      imageSrc {
-        downloadLocation
-        full
-        raw
-        regular
-        self
-        small
-        thumb
-        userHtml
-        username
-      }
-      subheading
-      type
-    }
-    ... on OIntro5Menu {
-      button {
-        isEnable
-        link
-        placeholder
-        text
-        type
-      }
-      heading
-      imageDescription
-      imageSrc {
-        downloadLocation
-        full
-        raw
-        regular
-        self
-        small
-        thumb
-        userHtml
-        username
-      }
-      subheading
-      type
-    }
-    ... on OIntro6Menu {
-      button {
-        isEnable
-        link
-        placeholder
-        text
-        type
-      }
-      heading
-      imageDescription
-      imageSrc {
-        downloadLocation
-        full
-        raw
-        regular
-        self
-        small
-        thumb
-        userHtml
-        username
-      }
-      subheading
-      type
-    }
-    ... on OIntro7Menu {
-      button {
-        isEnable
-        link
-        placeholder
-        text
-        type
-      }
-      heading
-      imageDescription
-      imageSrc {
-        downloadLocation
-        full
-        raw
-        regular
-        self
-        small
-        thumb
-        userHtml
-        username
-      }
-      subheading
-      type
-    }
-    ... on OLocationMenu {
-      address
-      heading
-      lat
-      lng
-      showLocation
-      showSubheading
-      subheading
-      type
-    }
-    ... on OQuoteMenu {
-      quotos {
-        imageDescription
-        label
-        name
-        placeId
-        rating
-        profileImageSrc {
-          downloadLocation
-          full
-          raw
-          regular
-          self
-          small
-          thumb
-          userHtml
-          username
-        }
-        showFiveStarRating
-        showQuote
-        text
-      }
-      showFiveStarRating
-      heading
-      subheading
-      type
-    }
-    ... on OQuote2Menu {
-      quotos {
-        imageDescription
-        label
-        name
-        placeId
-        rating
-        profileImageSrc {
-          downloadLocation
-          full
-          height
-          regular
-          thumb
-          userHtml
-          username
-        }
-        showFiveStarRating
-        showQuote
-        text
-      }
-      showFiveStarRating
-      type
-    }
-    ... on OServiceMenu {
-      services {
-        button {
-          isEnable
-          link
-          placeholder
-          text
-          type
-        }
-        description
-        heading
-        imageDescription
-        imageSrc {
-          downloadLocation
-          full
-          raw
-          regular
-          self
-          small
-          thumb
-          userHtml
-          username
-        }
-        isEnable
-      }
-      type
-    }
-    ... on OService2Menu {
-        heading
-        button {
-            isEnable
-            link
-            text
-            type
-        }
-        services {
-          description
-          heading
-          subheading
-          imageDescription
-          imageSrc {
-            downloadLocation
-            regular
-            small
-            thumb
-            userHtml
-            username
-          }
-          isEnable
-        }
-        type
-      }
-      ... on OService3Menu {
-        heading
-        subheading
-        button {
-            isEnable
-            link
-            text
-            type
-        }
-        services {
-          description
-          heading
-          subheading
-          imageDescription
-          imageSrc {
-            downloadLocation
-            regular
-            small
-            thumb
-            userHtml
-            username
-          }
-          isEnable
-        }
-        type
-      }
-      ... on OService4Menu {
-        heading
-        subheading
-        button {
-            isEnable
-            link
-            text
-            type
-        }
-        services {
-          description
-          heading
-          imageDescription
-          imageSrc {
-            downloadLocation
-            regular
-            small
-            thumb
-            userHtml
-            username
-          }
-          isEnable
-        }
-        showServices
-        type
-      }
-      ... on OService5Menu {
-        heading
-        button {
-            isEnable
-            link
-            text
-            type
-        }
-        services {
-          description
-          heading
-          subheading
-          isEnable
-        }
-        type
-      }
-        ... on OService6Menu {
-        heading
-        subheading
-        imageDescription
-        imageSrc {
-          downloadLocation
-          regular
-          small
-          thumb
-          userHtml
-          username
-        }
-        services {
-          description
-          heading
-          subheading
-          isEnable
-        }
-        type
-      }
-      ... on OService7Menu {
-        heading
-        subheading
-        button {
-            isEnable
-            link
-            text
-            type
-        }
-        services {
-          heading
-          subheading
-          imageDescription
-          imageSrc {
-            downloadLocation
-            regular
-            small
-            thumb
-            userHtml
-            username
-          }
-          isEnable
-        }
-        type
-      }
-    ... on OGalleryMenu {
-      imageDescription
-      images {
-        downloadLocation
-        userHtml
-        username
-        small
-        regular
-      }
-      showGallery
-      type
-    }
-      ... on OGallery2Menu {
-      imageDescription
-      images {
-        downloadLocation
-        userHtml
-        username
-        small
-        regular
-      }
-      showGallery
-      type
-    }
-    ... on OWhyUsMenu {
-      services {
-        description
-        heading
-      }
-      type
-    }
-    ... on OWhyUs2Menu {
-      heading
-      subheading
-      services {
-        description
-        heading
-        imageDescription
-        imageSrc {
-          downloadLocation
-          full
-          raw
-          regular
-          self
-          small
-          thumb
-          userHtml
-          username
-        }
-      }
-      type
-      button {
-        isEnable
-        link
-        placeholder
-        text
-        type
-      }
-    }
-    ... on OWhyUs3Menu {
-      heading
-      subheading
-      services {
-        description
-        heading
-      }
-      type
-    }
-    ... on OHighlightMenu {
-      heading
-      subheading
-      highlights {
-        title
-        description
-        show
-      }
-      
-      type
-    }
-    ... on OHighlight2Menu {
-      heading
-      subheading
-      imageDescription
-      imageSrc {
-        downloadLocation
-        full
-        raw
-        regular
-        self
-        small
-        thumb
-        userHtml
-        username
-      }
-      highlights {
-        title
-        description
-        show
-      }
-      
-      type
-    }
-    ... on OHighlight3Menu {
-      heading
-      subheading
-      imageDescription
-      imageSrc {
-        downloadLocation
-        full
-        raw
-        regular
-        self
-        small
-        thumb
-        userHtml
-        username
-      }
-      highlights {
-        title
-        description
-        show
-      }
-      button {
-        isEnable
-        link
-        placeholder
-        text
-        type
-      }
-      type
-    }
-      ... on OHighlight4Menu {
-      heading
-      subheading
-      imageDescription
-      imageSrc {
-        downloadLocation
-        full
-        raw
-        regular
-        self
-        small
-        thumb
-        userHtml
-        username
-      }
-      highlights {
-        title
-        description
-        show
-      }
-      button {
-        isEnable
-        link
-        placeholder
-        text
-        type
-      }
-      type
-    }
-    ... on OSchedulerMenu {
-      link
-      type
-    }
-  }
-
-      option {
-        classnames
-        style {
-          color
-          fontSize
-          backgroundColorVariant
-        }
-        visible
-        isGen
-      }
-      order
-      page
-      generationStatus
-      updatedAt
-    }
-
-        name
-        order
-        path
-        seoTitle
-        seoDescription
-        seoImage {
-          small
-          userHtml
-          username
-          regular
-          downloadLocation
-        }
-      }
-    }
-  }
-`;
-function buildDraftQuery(withLego) {
-  return WEBSITE_DRAFT_QUERY_TEMPLATE.replace(
-    "__LEGO_SUBSECTIONS__",
-    withLego ? "legoHeaderMenu { block category }\n        legoFooterMenu { category block }" : ""
-  ).replace(
-    "__LEGO_DATA__",
-    withLego ? "... on OLegoBlockMenu { type category block }" : ""
-  );
-}
-async function getWebsiteDraft() {
-  try {
-    const data = await builderGraphql({
-      query: buildDraftQuery(true),
-      operationName: "WebsiteDraft"
-    });
-    return data?.websiteDraft ?? null;
-  } catch (err2) {
-    if (!/lego|Cannot query field|Unknown type|GRAPHQL_VALIDATION_FAILED/i.test(
-      String(err2?.message)
-    )) {
-      throw err2;
-    }
-    const data = await builderGraphql({
-      query: buildDraftQuery(false),
-      operationName: "WebsiteDraft"
-    });
-    return data?.websiteDraft ?? null;
-  }
-}
 async function getV4Site() {
   const websiteId = await getBuilderWebsiteId();
   if (!websiteId) return null;
@@ -57665,6 +56891,9 @@ function previewImageUrl(url2) {
   } catch {
     return url2;
   }
+}
+function countPageSections(page) {
+  return [...String(page.html ?? "").matchAll(/data-section-title="[^"]*"/g)].length;
 }
 function listSitePages(draft) {
   return Array.isArray(draft?.pages) ? draft.pages : [];
@@ -58532,10 +57761,7 @@ var pagesCommand = new Command("pages").description(
       name: p.name ?? "",
       slug: p.slug ?? "",
       visible: p.visible !== false,
-      // Sections are `data-section-title="…"` blocks within the page HTML.
-      sections: [
-        ...String(p.html ?? "").matchAll(/data-section-title="([^"]*)"/g)
-      ].length
+      sections: countPageSections(p)
     }));
     if (opts.json) {
       console.log(JSON.stringify(pages, null, 2));
@@ -88938,11 +88164,9 @@ function projectWebsitePages(raw) {
     pages: asRows(raw).map((p) => ({
       id: p["_id"] ?? null,
       name: p["name"] ?? null,
-      path: p["path"] ?? null,
-      visible: p["visible"] ?? null,
-      order: p["order"] ?? null,
-      sections: asRows(p["contents"]).length,
-      seoTitle: p["seoTitle"] ?? null
+      slug: p["slug"] ?? null,
+      visible: p["visible"] !== false,
+      sections: countPageSections(p)
     }))
   };
 }
@@ -89223,6 +88447,28 @@ var customerReads = [
           compact({ page: a.page, perPage: a.per_page })
         )
       );
+    }
+  },
+  {
+    name: "list_customer_notes",
+    group: "customers",
+    title: "List notes on a customer",
+    description: "Return the notes on a customer's timeline, newest first. Use after add_customer_note to confirm it saved.",
+    readOnly: true,
+    inputSchema: external_exports.object({
+      ...companyScope,
+      customer_id: external_exports.string().describe("Customer id, as returned by list_customers."),
+      first: external_exports.number().optional().describe("Number of notes to return (default 20)."),
+      after: external_exports.string().optional().describe("Cursor for the next page, from pageInfo.endCursor.")
+    }),
+    run: async (args) => {
+      const a = args;
+      const { items, pageInfo } = await listCustomerNotes(a.customer_id, compact({
+        first: a.first,
+        after: a.after,
+        companyId: a.company_id
+      }));
+      return { notes: items, pageInfo };
     }
   }
 ];
@@ -89993,10 +89239,18 @@ var websiteReads = [
     name: "website_pages",
     group: "website",
     title: "What pages the website has",
-    description: "The page list for the company site \u2014 'what pages do I have', 'is there an about page', 'how many pages'.\nReturns id, name, path, visible, order, section count and seoTitle per page. `visible: false` means the page exists but is hidden from the site's navigation, which is a different thing from the site being unpublished \u2014 see website_status.\nThis is structure, not copy. For what a page SAYS, use website_content.",
+    description: "The page list for the company site \u2014 'what pages do I have', 'is there an about page', 'how many pages'.\nReturns id, name, slug, visible and section count per page of the AI-built (v4) site; pass the slug as `page` to website_page, website_preview or edit_website's find/replace. `visible: false` means the page exists but is hidden from the site's navigation, which is a different thing from the site being unpublished \u2014 see website_status.\nThis is structure, not copy. For what a page SAYS, use website_content.",
     readOnly: true,
     inputSchema: external_exports.object({}),
-    run: async () => projectWebsitePages(listSitePages(await getWebsiteDraft()))
+    run: async () => {
+      const site = await getV4Site();
+      if (!site) {
+        throw new Error(
+          "No AI-built (v4) website to list pages for. Generate one with generate_website first."
+        );
+      }
+      return projectWebsitePages(listSitePages(site));
+    }
   },
   {
     name: "website_content",
@@ -90965,6 +90219,27 @@ function registerCustomerWrites(server) {
     mobile: external_exports.string().optional(),
     notes: external_exports.string().optional()
   };
+  server.registerTool(
+    "add_customer_note",
+    {
+      title: "Add a note to a customer",
+      description: "Attach a free-text note to a customer's timeline. Notes are internal and do not email anyone. Unlike update_customer's `notes` field, each call adds a new entry and nothing is overwritten.",
+      inputSchema: {
+        customer_id: external_exports.string().describe("Customer id, as returned by list_customers."),
+        body: external_exports.string().describe("The note text.")
+      },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false
+      }
+    },
+    async (args) => {
+      const note = await createCustomerNote(args.customer_id, args.body);
+      return ok({ note: { id: note._id, body: note.body, createdAt: note.createdAt } });
+    }
+  );
   server.registerTool(
     "create_customer",
     {
@@ -95367,7 +94642,7 @@ async function handleHttp(req, res) {
     sendJson(res, 200, { status: "ok", service: "bookipi-mcp" });
     return;
   }
-  if (method === "GET" && path11 === "/favicon.ico") {
+  if ((method === "GET" || method === "HEAD") && path11 === "/favicon.ico") {
     const icon = favicon();
     if (!icon) {
       sendJson(res, 404, { error: "not_found" });
@@ -95378,7 +94653,7 @@ async function handleHttp(req, res) {
       "Content-Length": String(icon.length),
       "Cache-Control": "public, max-age=86400"
     });
-    res.end(icon);
+    res.end(method === "HEAD" ? void 0 : icon);
     return;
   }
   if (method === "GET" && path11.startsWith("/preview/")) {

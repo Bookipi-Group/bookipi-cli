@@ -9,6 +9,23 @@ under a version you already have will not reach you. `claude plugin update`
 reports "already at the latest version" and keeps serving the cached copy —
 refresh the marketplace first (`/plugin marketplace update bookipi-cli`).
 
+## 0.60.0 — 2026-12-15
+
+### Added
+- `bookipi customer note add <id> <body>` — add a note to a customer's timeline (`add_customer_note` MCP tool). Unlike `customer update --notes`, each call adds an entry and overwrites nothing. Edit or delete one with `deal note update|delete <noteId>`.
+- `bookipi customer notes <id>` — list a customer's notes, newest first (`list_customer_notes` MCP tool).
+- A Bookipi plugin for Claude's plugin directory, in `directory-plugin/`. It
+  adds the hosted Bookipi connector and a skill for using it, with nothing to
+  install: you sign in with your Bookipi account in the browser. The plugin
+  at the top of this repository, which ships the `bookipi` CLI, is unchanged.
+
+### Fixed
+- The connector's `website_pages` listed the pages of the old classic website
+  draft that stays behind after an AI-built website replaces it. It now lists
+  the current website's pages, as `bookipi website pages` does, and says so
+  when there is no website yet.
+- The hosted connector answers `HEAD /favicon.ico` as well as `GET`. It returned 404 to `HEAD`, so icon fetchers that probe first found no connector icon.
+
 ## 0.59.0 — 2026-12-10
 
 ### Added

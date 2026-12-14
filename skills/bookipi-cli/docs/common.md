@@ -238,6 +238,13 @@ bookipi deal notes @d1 --limit 10
 bookipi deal notes @d1 --after <cursor>
 ```
 
+**Customer notes.** Add a freetext note to a customer's timeline, or list them newest-first. Each `customer note add` adds an entry; unlike `customer update --notes` it overwrites nothing. To edit or delete one, use `deal note update|delete <noteId>`.
+
+```bash
+bookipi customer note add @c1 "Prefers email over phone"
+bookipi customer notes @c1 --limit 10
+```
+
 **Deal activity.** `deal activity` returns a count summary of every event type on a deal's timeline (notes, stage changes, emails, calls) without fetching each event.
 
 ```bash
