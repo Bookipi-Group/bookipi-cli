@@ -1,9 +1,8 @@
 # Bookipi plugin (connector)
 
 The Bookipi plugin for the Claude plugin directory. It adds the hosted Bookipi
-connector and a skill that tells Claude how to use it. There is nothing to
-set up on your computer: the first time Claude uses Bookipi, you sign in with
-your Bookipi account in the browser.
+connector and a skill that tells Claude how to use it. The first time Claude
+uses Bookipi, you sign in with your Bookipi account in the browser.
 
 ## What its tools can do
 
@@ -39,12 +38,8 @@ Bookipi account already holds about other people:
 
 ## More
 
-- The full connector guide, and how to remove it:
-  [the connector guide](https://github.com/Bookipi-Group/bookipi-cli/blob/main/docs/connector.md)
-- Bookipi's other plugin for Claude, which runs the Bookipi CLI on your own
-  computer and is also named `bookipi`:
-  [the repository README](https://github.com/Bookipi-Group/bookipi-cli#readme).
-  Use one or the other, not both.
+The full guide to the connector is
+[the connector guide](https://github.com/Bookipi-Group/bookipi-cli/blob/main/docs/connector.md).
 
 Requires a Bookipi account (free tier included). Questions:
 [support@bookipi.com](mailto:support@bookipi.com).
