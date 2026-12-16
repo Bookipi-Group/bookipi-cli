@@ -13,7 +13,7 @@ import {
   getInternalTesterEmail,
   getReferral,
   getToken
-} from "./chunk-RTSQUWTH.js";
+} from "./chunk-JE5SFBG2.js";
 
 // src/core/analytics.ts
 import crypto from "node:crypto";
@@ -867,7 +867,7 @@ async function getDealStages(companyId) {
 async function requireDealStage(key, companyId) {
   const stages = await getDealStages(companyId);
   if (!stages.some((s) => s.key === key)) {
-    const { getDealBoards: getDealBoards2 } = await import("./dealBoards-5JXBEVPF.js");
+    const { getDealBoards: getDealBoards2 } = await import("./dealBoards-B5UTPRKH.js");
     const boards = await getDealBoards2(companyId).catch(() => []);
     if (boards.some((board2) => board2.stages.some((s) => s.key === key))) return stages;
     const named2 = (list) => list.map((s) => `${s.key} (${s.label})`).join(", ");
@@ -1080,6 +1080,7 @@ export {
   formatError,
   emitError,
   failWith,
+  requireCompanyId,
   requireCompanyRenderContext,
   getCompanyRenderContext,
   BUSINESS_TYPES,

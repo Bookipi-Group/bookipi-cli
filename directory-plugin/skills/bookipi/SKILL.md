@@ -72,6 +72,7 @@ the customer isn't in Bookipi, say so and offer to add them with
 | Insights, trends, risks | `report_insights` |
 | Pipeline, mark the deal won | `list_deals`, `advance_deal` |
 | Note on a deal or customer | `add_deal_note`, `add_customer_note`; read them back with `list_deal_notes`, `list_customer_notes` |
+| Add, convert or delete a saved lead, or note on one | `create_lead`, `convert_lead` (customer + deal, archives the lead; never `create_customer` + `create_deal` for a lead), `delete_lead` (preview both with `plan` first); `add_lead_note`, `update_lead_note`, `delete_lead_note`, read them with `list_lead_notes` |
 | Draft or send a proposal | `draft_proposal` (sends nothing), then `send_proposal` with `plan: true` |
 | Has the client signed | `list_proposals` (`clientSignedDate`) or `list_contracts` (each signer's status) |
 | Meetings and what was said | `list_meetings` (pass a past `from` for earlier meetings) |

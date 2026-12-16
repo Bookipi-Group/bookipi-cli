@@ -9,6 +9,38 @@ under a version you already have will not reach you. `claude plugin update`
 reports "already at the latest version" and keeps serving the cached copy —
 refresh the marketplace first (`/plugin marketplace update bookipi-cli`).
 
+## 0.61.0 — 2026-12-16
+
+### Added
+- `bookipi customer list --parent <id|@handle|name>` lists the people at a company customer, with each
+  one's name, email and role. The `list_customers` MCP tool takes `parent_id` for the same.
+- New `bookipi lead create` adds a person to the CRM's Leads, with company, job
+  title, email, phone, website, note, owner and tags, as the web app's Add lead does.
+- New `bookipi lead update <id>` edits a lead's name, company, job title, email,
+  phone, note, owner and tags; `lead archive <id> --yes` and `lead restore <id>`
+  archive and unarchive it, as the web app does.
+- New `bookipi lead tag <id>` adds (`--tag`, the lead's whole list) or removes (`--remove`, the only way to
+  clear the last tag) tags; `lead update-many <ids...> --owner|--add-tag` assigns an owner or adds tags to up to
+  200 leads and prints an undo token for `lead undo <token>`; `lead to-customer <id> --data <json>` creates a
+  customer from a lead, as the web app's Create customer does.
+- New `bookipi customer tag <id>` adds (`--tag`, the customer's whole list) or removes (`--remove`, the only way to
+  clear the last tag) tags; `customer undo <token>` puts back a customer `customer delete` removed (the delete now
+  prints the token); `customer photo <id> <file>` sets the photo from a PNG, JPEG, WebP or GIF of at most 5 MB;
+  `customer field create --name --type` adds a custom field to every customer, as the web app does.
+- New `bookipi lead delete <id> --yes` deletes a lead: it leaves the Leads list
+  and any sequence it was in stops.
+- New `bookipi lead convert <id> --deal-name` converts a lead to a customer and
+  a deal, as the web app's Convert to deal does; Bookipi then archives the lead.
+- `bookipi lead list --status archived` lists archived leads (converted,
+  disqualified or deleted), as the web app's Archived view does.
+- New `bookipi lead notes <id>` lists a lead's notes, and `bookipi lead note
+  add|update|delete` writes them, the same notes the web app's lead drawer shows.
+- New MCP tools `create_lead`, `convert_lead`, `delete_lead`, `list_lead_notes`, `add_lead_note`,
+  `update_lead_note` and `delete_lead_note` do the same from Claude and ChatGPT.
+- New MCP tools `update_lead`, `archive_lead`, `restore_lead`, `set_lead_tags`, `update_leads`, `undo_lead_update`,
+  `set_customer_tags`, `undo_customer_delete`, `set_customer_photo` and `create_customer_field` cover the lead and
+  customer writes above (converting a lead to a customer is `convert_lead`). `delete_customer` now returns its undo token.
+
 ## 0.60.3 — 2026-12-15
 
 ### Fixed

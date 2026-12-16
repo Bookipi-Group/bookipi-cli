@@ -12031,8 +12031,8 @@ var require_follow_redirects = __commonJS({
 
 // src/config.ts
 var BUILD_ENV = "prod";
-var CLI_VERSION = "0.60.3";
-var BUILD_STAMP = "e93454a 2026-12-14";
+var CLI_VERSION = "0.61.0";
+var BUILD_STAMP = "b0cb186 2026-12-16";
 var config = {
   AUTH_SERVER: process.env["AUTH_SERVER"] ?? "https://auth.bookipi.com",
   APP_ID: process.env["APP_ID"] ?? "1dd166d9569f4f7eb0f08a22c8f0d54a",

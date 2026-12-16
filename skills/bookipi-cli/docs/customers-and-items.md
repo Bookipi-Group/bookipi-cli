@@ -10,6 +10,7 @@
 # List customers (returns formatted table with handles)
 bookipi customer list
 bookipi customer list --search "John" --limit 10 --page 2
+bookipi customer list --parent @c5   # the people (name, email, role) at a company customer
 bookipi customer list --json
 
 # Get a single customer's full details by ID or handle
@@ -38,6 +39,11 @@ bookipi customer update @c1 --data '{"phone":"+61400000000","jobTitle":"CTO"}'
 bookipi customer delete @c1 --yes
 bookipi customer delete 6621a3f4c8b2e10012abc123 --yes
 bookipi customer delete @c1 --yes --json
+bookipi customer undo <token>              # the token `customer delete` printed
+bookipi customer tag @c1 --tag vip --tag new    # the customer's whole tag list
+bookipi customer tag @c1 --remove vip           # the only way to clear the last tag
+bookipi customer photo @c1 ./logo.png           # PNG, JPEG, WebP or GIF, at most 5 MB
+bookipi customer field create --name Tier --type plain_text   # a custom field on every customer
 
 # Send a standalone email to a customer — independent of any invoice/proposal/contract.
 # Use when the user says "email Acme about X", "send a note to @c1", "follow up with

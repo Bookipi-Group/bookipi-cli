@@ -35,6 +35,7 @@ import {
   planDealStages,
   readDealBoards,
   requireBoardStage,
+  requireCompanyId,
   requireCompanyRenderContext,
   requireDealBoard,
   requireDealStage,
@@ -44,12 +45,12 @@ import {
   track,
   updateCompany,
   updateCompanyRecord
-} from "./chunks/chunk-IIOS2SVF.js";
+} from "./chunks/chunk-IS55SP2O.js";
 import {
   parsePresignFields,
   postToS3,
   uploadItemImage
-} from "./chunks/chunk-OAKTJ337.js";
+} from "./chunks/chunk-NNPFXQQG.js";
 import {
   AxiosError,
   BUILD_ENV,
@@ -96,7 +97,7 @@ import {
   useConfigDir,
   wasBookipiTokenRejected,
   whereSignedIn
-} from "./chunks/chunk-RTSQUWTH.js";
+} from "./chunks/chunk-JE5SFBG2.js";
 import {
   __commonJS,
   __export,
@@ -943,8 +944,8 @@ var require_option = __commonJS({
        * @param {(string | string[])} names
        * @return {Option}
        */
-      conflicts(names) {
-        this.conflictsWith = this.conflictsWith.concat(names);
+      conflicts(names2) {
+        this.conflictsWith = this.conflictsWith.concat(names2);
         return this;
       }
       /**
@@ -1112,9 +1113,9 @@ var require_option = __commonJS({
             this.positiveOptions.set(option.attributeName(), option);
           }
         });
-        this.negativeOptions.forEach((value, key2) => {
-          if (this.positiveOptions.has(key2)) {
-            this.dualOptions.add(key2);
+        this.negativeOptions.forEach((value, key3) => {
+          if (this.positiveOptions.has(key3)) {
+            this.dualOptions.add(key3);
           }
         });
       }
@@ -1571,8 +1572,8 @@ var require_command = __commonJS({
        * @param {string} names
        * @return {Command} `this` command for chaining
        */
-      arguments(names) {
-        names.trim().split(/ +/).forEach((detail) => {
+      arguments(names2) {
+        names2.trim().split(/ +/).forEach((detail) => {
           this.argument(detail);
         });
         return this;
@@ -2045,11 +2046,11 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @param {string} key
        * @return {object} value
        */
-      getOptionValue(key2) {
+      getOptionValue(key3) {
         if (this._storeOptionsAsProperties) {
-          return this[key2];
+          return this[key3];
         }
-        return this._optionValues[key2];
+        return this._optionValues[key3];
       }
       /**
        * Store option value.
@@ -2058,8 +2059,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @param {object} value
        * @return {Command} `this` command for chaining
        */
-      setOptionValue(key2, value) {
-        return this.setOptionValueWithSource(key2, value, void 0);
+      setOptionValue(key3, value) {
+        return this.setOptionValueWithSource(key3, value, void 0);
       }
       /**
        * Store option value and where the value came from.
@@ -2069,13 +2070,13 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @param {string} source - expected values are default/config/env/cli/implied
        * @return {Command} `this` command for chaining
        */
-      setOptionValueWithSource(key2, value, source) {
+      setOptionValueWithSource(key3, value, source) {
         if (this._storeOptionsAsProperties) {
-          this[key2] = value;
+          this[key3] = value;
         } else {
-          this._optionValues[key2] = value;
+          this._optionValues[key3] = value;
         }
-        this._optionValueSources[key2] = source;
+        this._optionValueSources[key3] = source;
         return this;
       }
       /**
@@ -2085,8 +2086,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @param {string} key
        * @return {string}
        */
-      getOptionValueSource(key2) {
-        return this._optionValueSources[key2];
+      getOptionValueSource(key3) {
+        return this._optionValueSources[key3];
       }
       /**
        * Get source of option value. See also .optsWithGlobals().
@@ -2095,11 +2096,11 @@ Expecting one of '${allowedValues.join("', '")}'`);
        * @param {string} key
        * @return {string}
        */
-      getOptionValueSourceWithGlobals(key2) {
+      getOptionValueSourceWithGlobals(key3) {
         let source;
         this._getCommandAndAncestors().forEach((cmd) => {
-          if (cmd.getOptionValueSource(key2) !== void 0) {
-            source = cmd.getOptionValueSource(key2);
+          if (cmd.getOptionValueSource(key3) !== void 0) {
+            source = cmd.getOptionValueSource(key3);
           }
         });
         return source;
@@ -2825,8 +2826,8 @@ Expecting one of '${allowedValues.join("', '")}'`);
           const result = {};
           const len = this.options.length;
           for (let i = 0; i < len; i++) {
-            const key2 = this.options[i].attributeName();
-            result[key2] = key2 === this._versionOptionName ? this._version : this[key2];
+            const key3 = this.options[i].attributeName();
+            result[key3] = key3 === this._versionOptionName ? this._version : this[key3];
           }
           return result;
         }
@@ -4365,9 +4366,9 @@ var require_constants = __commonJS({
       return buffer;
     }
     for (let i = 0; i < wellknownHeaderNames.length; ++i) {
-      const key2 = wellknownHeaderNames[i];
-      const lowerCasedKey = key2.toLowerCase();
-      headerNameLowerCasedRecord[key2] = headerNameLowerCasedRecord[lowerCasedKey] = lowerCasedKey;
+      const key3 = wellknownHeaderNames[i];
+      const lowerCasedKey = key3.toLowerCase();
+      headerNameLowerCasedRecord[key3] = headerNameLowerCasedRecord[lowerCasedKey] = lowerCasedKey;
     }
     module.exports = {
       wellknownHeaderNames,
@@ -4401,16 +4402,16 @@ var require_tree = __commonJS({
        * @param {any} value
        * @param {number} index
        */
-      constructor(key2, value, index) {
-        if (index === void 0 || index >= key2.length) {
+      constructor(key3, value, index) {
+        if (index === void 0 || index >= key3.length) {
           throw new TypeError("Unreachable");
         }
-        const code = this.code = key2.charCodeAt(index);
+        const code = this.code = key3.charCodeAt(index);
         if (code > 127) {
           throw new TypeError("key must be ascii string");
         }
-        if (key2.length !== ++index) {
-          this.middle = new _TstNode(key2, value, index);
+        if (key3.length !== ++index) {
+          this.middle = new _TstNode(key3, value, index);
         } else {
           this.value = value;
         }
@@ -4420,15 +4421,15 @@ var require_tree = __commonJS({
        * @param {any} value
        * @returns {void}
        */
-      add(key2, value) {
-        const length = key2.length;
+      add(key3, value) {
+        const length = key3.length;
         if (length === 0) {
           throw new TypeError("Unreachable");
         }
         let index = 0;
         let node2 = this;
         while (true) {
-          const code = key2.charCodeAt(index);
+          const code = key3.charCodeAt(index);
           if (code > 127) {
             throw new TypeError("key must be ascii string");
           }
@@ -4439,20 +4440,20 @@ var require_tree = __commonJS({
             } else if (node2.middle !== null) {
               node2 = node2.middle;
             } else {
-              node2.middle = new _TstNode(key2, value, index);
+              node2.middle = new _TstNode(key3, value, index);
               break;
             }
           } else if (node2.code < code) {
             if (node2.left !== null) {
               node2 = node2.left;
             } else {
-              node2.left = new _TstNode(key2, value, index);
+              node2.left = new _TstNode(key3, value, index);
               break;
             }
           } else if (node2.right !== null) {
             node2 = node2.right;
           } else {
-            node2.right = new _TstNode(key2, value, index);
+            node2.right = new _TstNode(key3, value, index);
             break;
           }
         }
@@ -4461,12 +4462,12 @@ var require_tree = __commonJS({
        * @param {Uint8Array} key
        * @returns {TstNode | null}
        */
-      search(key2) {
-        const keylength = key2.length;
+      search(key3) {
+        const keylength = key3.length;
         let index = 0;
         let node2 = this;
         while (node2 !== null && index < keylength) {
-          let code = key2[index];
+          let code = key3[index];
           if (code <= 90 && code >= 65) {
             code |= 32;
           }
@@ -4492,25 +4493,25 @@ var require_tree = __commonJS({
        * @param {any} value
        * @returns {void}
        * */
-      insert(key2, value) {
+      insert(key3, value) {
         if (this.node === null) {
-          this.node = new TstNode(key2, value, 0);
+          this.node = new TstNode(key3, value, 0);
         } else {
-          this.node.add(key2, value);
+          this.node.add(key3, value);
         }
       }
       /**
        * @param {Uint8Array} key
        * @returns {any}
        */
-      lookup(key2) {
-        return this.node?.search(key2)?.value ?? null;
+      lookup(key3) {
+        return this.node?.search(key3)?.value ?? null;
       }
     };
     var tree = new TernarySearchTree();
     for (let i = 0; i < wellknownHeaderNames.length; ++i) {
-      const key2 = headerNameLowerCasedRecord[wellknownHeaderNames[i]];
-      tree.insert(key2, key2);
+      const key3 = headerNameLowerCasedRecord[wellknownHeaderNames[i]];
+      tree.insert(key3, key3);
     }
     module.exports = {
       TernarySearchTree,
@@ -4743,31 +4744,31 @@ var require_util = __commonJS({
     function parseHeaders(headers, obj) {
       if (obj === void 0) obj = {};
       for (let i = 0; i < headers.length; i += 2) {
-        const key2 = headerNameToString(headers[i]);
-        let val = obj[key2];
+        const key3 = headerNameToString(headers[i]);
+        let val = obj[key3];
         if (val !== void 0) {
-          if (!Object.hasOwn(obj, key2)) {
+          if (!Object.hasOwn(obj, key3)) {
             const headersValue = typeof headers[i + 1] === "string" ? headers[i + 1] : Array.isArray(headers[i + 1]) ? headers[i + 1].map((x) => x.toString("latin1")) : headers[i + 1].toString("latin1");
-            if (key2 === "__proto__") {
-              Object.defineProperty(obj, key2, {
+            if (key3 === "__proto__") {
+              Object.defineProperty(obj, key3, {
                 value: headersValue,
                 enumerable: true,
                 configurable: true,
                 writable: true
               });
             } else {
-              obj[key2] = headersValue;
+              obj[key3] = headersValue;
             }
           } else {
             if (typeof val === "string") {
               val = [val];
-              obj[key2] = val;
+              obj[key3] = val;
             }
             val.push(headers[i + 1].toString("latin1"));
           }
         } else {
           const headersValue = typeof headers[i + 1] === "string" ? headers[i + 1] : Array.isArray(headers[i + 1]) ? headers[i + 1].map((x) => x.toString("latin1")) : headers[i + 1].toString("latin1");
-          obj[key2] = headersValue;
+          obj[key3] = headersValue;
         }
       }
       return obj;
@@ -4775,14 +4776,14 @@ var require_util = __commonJS({
     function parseRawHeaders(headers) {
       const headersLength = headers.length;
       const ret = new Array(headersLength);
-      let key2;
+      let key3;
       let val;
       for (let n = 0; n < headersLength; n += 2) {
-        key2 = headers[n];
+        key3 = headers[n];
         val = headers[n + 1];
-        typeof key2 !== "string" && (key2 = key2.toString());
+        typeof key3 !== "string" && (key3 = key3.toString());
         typeof val !== "string" && (val = val.toString("latin1"));
-        ret[n] = key2;
+        ret[n] = key3;
         ret[n + 1] = val;
       }
       return ret;
@@ -5891,20 +5892,20 @@ var require_request = __commonJS({
           this.endHandler = null;
         }
       }
-      addHeader(key2, value) {
-        processHeader(this, key2, value);
+      addHeader(key3, value) {
+        processHeader(this, key3, value);
         return this;
       }
     };
-    function processHeader(request, key2, val) {
+    function processHeader(request, key3, val) {
       if (val && (typeof val === "object" && !Array.isArray(val))) {
-        throw new InvalidArgumentError2(`invalid ${key2} header`);
+        throw new InvalidArgumentError2(`invalid ${key3} header`);
       } else if (val === void 0) {
         return;
       }
-      let headerName = headerNameLowerCasedRecord[key2];
+      let headerName = headerNameLowerCasedRecord[key3];
       if (headerName === void 0) {
-        headerName = key2.toLowerCase();
+        headerName = key3.toLowerCase();
         if (headerNameLowerCasedRecord[headerName] === void 0 && !isValidHTTPToken(headerName)) {
           throw new InvalidArgumentError2("invalid header key");
         }
@@ -5914,17 +5915,17 @@ var require_request = __commonJS({
         for (let i = 0; i < val.length; i++) {
           if (typeof val[i] === "string") {
             if (!isValidHeaderValue(val[i])) {
-              throw new InvalidArgumentError2(`invalid ${key2} header`);
+              throw new InvalidArgumentError2(`invalid ${key3} header`);
             }
             arr.push(val[i]);
           } else if (val[i] === null) {
             arr.push("");
           } else if (typeof val[i] === "object") {
-            throw new InvalidArgumentError2(`invalid ${key2} header`);
+            throw new InvalidArgumentError2(`invalid ${key3} header`);
           } else {
             const str = `${val[i]}`;
             if (!isValidHeaderValue(str)) {
-              throw new InvalidArgumentError2(`invalid ${key2} header`);
+              throw new InvalidArgumentError2(`invalid ${key3} header`);
             }
             arr.push(str);
           }
@@ -5932,14 +5933,14 @@ var require_request = __commonJS({
         val = arr;
       } else if (typeof val === "string") {
         if (!isValidHeaderValue(val)) {
-          throw new InvalidArgumentError2(`invalid ${key2} header`);
+          throw new InvalidArgumentError2(`invalid ${key3} header`);
         }
       } else if (val === null) {
         val = "";
       } else {
         val = `${val}`;
         if (!isValidHeaderValue(val)) {
-          throw new InvalidArgumentError2(`invalid ${key2} header`);
+          throw new InvalidArgumentError2(`invalid ${key3} header`);
         }
       }
       if (headerName === "host") {
@@ -5960,7 +5961,7 @@ var require_request = __commonJS({
         request.contentLength = parseInt(val, 10);
       } else if (request.contentType === null && headerName === "content-type") {
         request.contentType = val;
-        request.headers.push(key2, val);
+        request.headers.push(key3, val);
       } else if (headerName === "transfer-encoding" || headerName === "keep-alive" || headerName === "upgrade") {
         throw new InvalidArgumentError2(`invalid ${headerName} header`);
       } else if (headerName === "connection") {
@@ -5980,7 +5981,7 @@ var require_request = __commonJS({
       } else if (headerName === "expect") {
         throw new NotSupportedError("expect header not supported");
       } else {
-        request.headers.push(key2, val);
+        request.headers.push(key3, val);
       }
     }
     module.exports = Request2;
@@ -6031,15 +6032,15 @@ var require_wrap_handler = __commonJS({
       }
       onRequestUpgrade(controller, statusCode, headers, socket) {
         const rawHeaders = [];
-        for (const [key2, val] of Object.entries(headers)) {
-          rawHeaders.push(Buffer.from(key2, "latin1"), toRawHeaderValue(val));
+        for (const [key3, val] of Object.entries(headers)) {
+          rawHeaders.push(Buffer.from(key3, "latin1"), toRawHeaderValue(val));
         }
         this.#handler.onUpgrade?.(statusCode, rawHeaders, socket);
       }
       onResponseStart(controller, statusCode, headers, statusMessage) {
         const rawHeaders = [];
-        for (const [key2, val] of Object.entries(headers)) {
-          rawHeaders.push(Buffer.from(key2, "latin1"), toRawHeaderValue(val));
+        for (const [key3, val] of Object.entries(headers)) {
+          rawHeaders.push(Buffer.from(key3, "latin1"), toRawHeaderValue(val));
         }
         if (this.#handler.onHeaders?.(statusCode, rawHeaders, () => controller.resume(), statusMessage) === false) {
           controller.pause();
@@ -6052,8 +6053,8 @@ var require_wrap_handler = __commonJS({
       }
       onResponseEnd(controller, trailers) {
         const rawTrailers = [];
-        for (const [key2, val] of Object.entries(trailers)) {
-          rawTrailers.push(Buffer.from(key2, "latin1"), toRawHeaderValue(val));
+        for (const [key3, val] of Object.entries(trailers)) {
+          rawTrailers.push(Buffer.from(key3, "latin1"), toRawHeaderValue(val));
         }
         this.#handler.onComplete?.(rawTrailers);
       }
@@ -6104,7 +6105,7 @@ var require_dispatcher = __commonJS({
           }
         }
         return new Proxy(this, {
-          get: (target, key2) => key2 === "dispatch" ? dispatch : target[key2]
+          get: (target, key3) => key3 === "dispatch" ? dispatch : target[key3]
         });
       }
     };
@@ -6376,13 +6377,13 @@ var require_connect = __commonJS({
       constructor(maxCachedSessions) {
         this._maxCachedSessions = maxCachedSessions;
         this._sessionCache = /* @__PURE__ */ new Map();
-        this._sessionRegistry = new FinalizationRegistry((key2) => {
+        this._sessionRegistry = new FinalizationRegistry((key3) => {
           if (this._sessionCache.size < this._maxCachedSessions) {
             return;
           }
-          const ref = this._sessionCache.get(key2);
+          const ref = this._sessionCache.get(key3);
           if (ref !== void 0 && ref.deref() === void 0) {
-            this._sessionCache.delete(key2);
+            this._sessionCache.delete(key3);
           }
         });
       }
@@ -6398,9 +6399,9 @@ var require_connect = __commonJS({
           this._sessionCache.delete(sessionKey);
         } else if (this._sessionCache.size >= this._maxCachedSessions) {
           let evicted = false;
-          for (const [key2, ref] of this._sessionCache) {
+          for (const [key3, ref] of this._sessionCache) {
             if (ref.deref() === void 0) {
-              this._sessionCache.delete(key2);
+              this._sessionCache.delete(key3);
               evicted = true;
               break;
             }
@@ -8201,20 +8202,20 @@ var require_webidl = __commonJS({
         const result = {};
         if (!types.isProxy(O)) {
           const keys2 = [...Object.getOwnPropertyNames(O), ...Object.getOwnPropertySymbols(O)];
-          for (const key2 of keys2) {
-            const keyName = webidl.util.Stringify(key2);
-            const typedKey = keyConverter(key2, prefix, `Key ${keyName} in ${argument}`);
-            const typedValue = valueConverter(O[key2], prefix, `${argument}[${keyName}]`);
+          for (const key3 of keys2) {
+            const keyName = webidl.util.Stringify(key3);
+            const typedKey = keyConverter(key3, prefix, `Key ${keyName} in ${argument}`);
+            const typedValue = valueConverter(O[key3], prefix, `${argument}[${keyName}]`);
             result[typedKey] = typedValue;
           }
           return result;
         }
         const keys = Reflect.ownKeys(O);
-        for (const key2 of keys) {
-          const desc = Reflect.getOwnPropertyDescriptor(O, key2);
+        for (const key3 of keys) {
+          const desc = Reflect.getOwnPropertyDescriptor(O, key3);
           if (desc?.enumerable) {
-            const typedKey = keyConverter(key2, prefix, argument);
-            const typedValue = valueConverter(O[key2], prefix, argument);
+            const typedKey = keyConverter(key3, prefix, argument);
+            const typedValue = valueConverter(O[key3], prefix, argument);
             result[typedKey] = typedValue;
           }
         }
@@ -8243,29 +8244,29 @@ var require_webidl = __commonJS({
           });
         }
         for (const options of converters) {
-          const { key: key2, defaultValue, required: required2, converter } = options;
+          const { key: key3, defaultValue, required: required2, converter } = options;
           if (required2 === true) {
-            if (dictionary == null || !Object.hasOwn(dictionary, key2)) {
+            if (dictionary == null || !Object.hasOwn(dictionary, key3)) {
               throw webidl.errors.exception({
                 header: prefix,
-                message: `Missing required key "${key2}".`
+                message: `Missing required key "${key3}".`
               });
             }
           }
-          let value = dictionary?.[key2];
+          let value = dictionary?.[key3];
           const hasDefault = defaultValue !== void 0;
           if (hasDefault && value === void 0) {
             value = defaultValue();
           }
           if (required2 || hasDefault || value !== void 0) {
-            value = converter(value, prefix, `${argument}.${key2}`);
+            value = converter(value, prefix, `${argument}.${key3}`);
             if (options.allowedValues && !options.allowedValues.includes(value)) {
               throw webidl.errors.exception({
                 header: prefix,
                 message: `${value} is not an accepted type. Expected one of ${options.allowedValues.join(", ")}.`
               });
             }
-            dict[key2] = value;
+            dict[key3] = value;
           }
         }
         return dict;
@@ -8912,18 +8913,18 @@ var require_util2 = __commonJS({
               done: true
             };
           }
-          const { [keyIndex]: key2, [valueIndex]: value } = values[index];
+          const { [keyIndex]: key3, [valueIndex]: value } = values[index];
           this.#index = index + 1;
           let result;
           switch (this.#kind) {
             case "key":
-              result = key2;
+              result = key3;
               break;
             case "value":
               result = value;
               break;
             case "key+value":
-              result = [key2, value];
+              result = [key3, value];
               break;
           }
           return {
@@ -8989,8 +8990,8 @@ var require_util2 = __commonJS({
                 `Failed to execute 'forEach' on '${name}': parameter 1 is not of type 'Function'.`
               );
             }
-            for (const { 0: key2, 1: value } of makeIterator(this, "key+value")) {
-              callbackfn.call(thisArg, value, key2, this);
+            for (const { 0: key3, 1: value } of makeIterator(this, "key+value")) {
+              callbackfn.call(thisArg, value, key3, this);
             }
           }
         }
@@ -9987,10 +9988,10 @@ Content-Type: ${value.type || "application/octet-stream"}\r
       return extractBody(object3, keepalive);
     }
     function cloneBody(body) {
-      const { 0: out1, 1: out2 } = body.stream.tee();
+      const { 0: out1, 1: out22 } = body.stream.tee();
       body.stream = out1;
       return {
-        stream: out2,
+        stream: out22,
         length: body.length,
         source: body.source
       };
@@ -10504,15 +10505,15 @@ var require_client_h1 = __commonJS({
         } else {
           this.headers[len - 1] = Buffer.concat([this.headers[len - 1], buf]);
         }
-        const key2 = this.headers[len - 2];
-        if (key2.length === 10) {
-          const headerName = util2.bufferToLowerCasedHeaderName(key2);
+        const key3 = this.headers[len - 2];
+        if (key3.length === 10) {
+          const headerName = util2.bufferToLowerCasedHeaderName(key3);
           if (headerName === "keep-alive") {
             this.keepAlive += buf.toString();
           } else if (headerName === "connection") {
             this.connection += buf.toString();
           }
-        } else if (key2.length === 14 && util2.bufferToLowerCasedHeaderName(key2) === "content-length") {
+        } else if (key3.length === 14 && util2.bufferToLowerCasedHeaderName(key3) === "content-length") {
           this.contentLength += buf.toString();
         }
         this.trackHeader(buf.length);
@@ -11052,15 +11053,15 @@ upgrade: ${upgrade}\r
       }
       if (Array.isArray(headers)) {
         for (let n = 0; n < headers.length; n += 2) {
-          const key2 = headers[n + 0];
+          const key3 = headers[n + 0];
           const val = headers[n + 1];
           if (Array.isArray(val)) {
             for (let i = 0; i < val.length; i++) {
-              header += `${key2}: ${val[i]}\r
+              header += `${key3}: ${val[i]}\r
 `;
             }
           } else {
-            header += `${key2}: ${val}\r
+            header += `${key3}: ${val}\r
 `;
           }
         }
@@ -11718,28 +11719,28 @@ var require_client_h2 = __commonJS({
       }
       const headers = {};
       for (let n = 0; n < reqHeaders.length; n += 2) {
-        const key2 = reqHeaders[n + 0];
+        const key3 = reqHeaders[n + 0];
         const val = reqHeaders[n + 1];
-        if (key2 === "cookie") {
-          if (headers[key2] != null) {
-            headers[key2] = Array.isArray(headers[key2]) ? (headers[key2].push(val), headers[key2]) : [headers[key2], val];
+        if (key3 === "cookie") {
+          if (headers[key3] != null) {
+            headers[key3] = Array.isArray(headers[key3]) ? (headers[key3].push(val), headers[key3]) : [headers[key3], val];
           } else {
-            headers[key2] = val;
+            headers[key3] = val;
           }
           continue;
         }
         if (Array.isArray(val)) {
           for (let i = 0; i < val.length; i++) {
-            if (headers[key2]) {
-              headers[key2] += `, ${val[i]}`;
+            if (headers[key3]) {
+              headers[key3] += `, ${val[i]}`;
             } else {
-              headers[key2] = val[i];
+              headers[key3] = val[i];
             }
           }
-        } else if (headers[key2]) {
-          headers[key2] += `, ${val}`;
+        } else if (headers[key3]) {
+          headers[key3] += `, ${val}`;
         } else {
-          headers[key2] = val;
+          headers[key3] = val;
         }
       }
       let stream = null;
@@ -11865,8 +11866,8 @@ var require_client_h2 = __commonJS({
       session.ref();
       if (channels.sendHeaders.hasSubscribers) {
         let header = "";
-        for (const key2 in headers) {
-          header += `${key2}: ${headers[key2]}\r
+        for (const key3 in headers) {
+          header += `${key3}: ${headers[key3]}\r
 `;
         }
         channels.sendHeaders.publish({ request, headers: header, socket: session[kSocket] });
@@ -13356,33 +13357,33 @@ var require_agent = __commonJS({
         return ret;
       }
       [kDispatch](opts, handler) {
-        let key2;
+        let key3;
         if (opts.origin && (typeof opts.origin === "string" || opts.origin instanceof URL)) {
-          key2 = String(opts.origin);
+          key3 = String(opts.origin);
         } else {
           throw new InvalidArgumentError2("opts.origin must be a non-empty string or URL.");
         }
-        if (this[kOrigins].size >= this[kOptions].maxOrigins && !this[kOrigins].has(key2)) {
+        if (this[kOrigins].size >= this[kOptions].maxOrigins && !this[kOrigins].has(key3)) {
           throw new MaxOriginsReachedError();
         }
-        const result = this[kClients].get(key2);
+        const result = this[kClients].get(key3);
         let dispatcher = result && result.dispatcher;
         if (!dispatcher) {
           const closeClientIfUnused = (connected) => {
-            const result2 = this[kClients].get(key2);
+            const result2 = this[kClients].get(key3);
             if (result2) {
               if (connected) result2.count -= 1;
               if (result2.count <= 0) {
-                this[kClients].delete(key2);
+                this[kClients].delete(key3);
                 if (!result2.dispatcher.destroyed) {
                   result2.dispatcher.close();
                 }
               }
-              this[kOrigins].delete(key2);
+              this[kOrigins].delete(key3);
             }
           };
           dispatcher = this[kFactory](opts.origin, this[kOptions]).on("drain", this[kOnDrain]).on("connect", (origin, targets) => {
-            const result2 = this[kClients].get(key2);
+            const result2 = this[kClients].get(key3);
             if (result2) {
               result2.count += 1;
             }
@@ -13394,8 +13395,8 @@ var require_agent = __commonJS({
             closeClientIfUnused(false);
             this[kOnConnectionError](origin, targets, err2);
           });
-          this[kClients].set(key2, { count: 0, dispatcher });
-          this[kOrigins].add(key2);
+          this[kClients].set(key3, { count: 0, dispatcher });
+          this[kOrigins].add(key3);
         }
         return dispatcher.dispatch(opts, handler);
       }
@@ -14374,7 +14375,7 @@ var require_proxy_agent = __commonJS({
       return headers;
     }
     function throwIfProxyAuthIsSent(headers) {
-      const existProxyAuth = headers && Object.keys(headers).find((key2) => key2.toLowerCase() === "proxy-authorization");
+      const existProxyAuth = headers && Object.keys(headers).find((key3) => key3.toLowerCase() === "proxy-authorization");
       if (existProxyAuth) {
         throw new InvalidArgumentError2("Proxy-Authorization should be sent in ProxyAgent constructor");
       }
@@ -16283,18 +16284,18 @@ var require_mock_utils = __commonJS({
         })
       );
     }
-    function getHeaderByName(headers, key2) {
+    function getHeaderByName(headers, key3) {
       if (Array.isArray(headers)) {
         for (let i = 0; i < headers.length; i += 2) {
-          if (headers[i].toLocaleLowerCase() === key2.toLocaleLowerCase()) {
+          if (headers[i].toLocaleLowerCase() === key3.toLocaleLowerCase()) {
             return headers[i + 1];
           }
         }
         return void 0;
       } else if (typeof headers.get === "function") {
-        return headers.get(key2);
+        return headers.get(key3);
       } else {
-        return lowerCaseEntries(headers)[key2.toLocaleLowerCase()];
+        return lowerCaseEntries(headers)[key3.toLocaleLowerCase()];
       }
     }
     function buildHeadersFromArray(headers) {
@@ -16332,21 +16333,21 @@ var require_mock_utils = __commonJS({
       }
       const originalQp = new URLSearchParams(query);
       const normalizedQp = new URLSearchParams();
-      for (let [key2, value] of originalQp.entries()) {
-        key2 = key2.replace("[]", "");
+      for (let [key3, value] of originalQp.entries()) {
+        key3 = key3.replace("[]", "");
         const valueRepresentsString = /^(['"]).*\1$/.test(value);
         if (valueRepresentsString) {
-          normalizedQp.append(key2, value);
+          normalizedQp.append(key3, value);
           continue;
         }
         if (value.includes(",")) {
           const values = value.split(",");
           for (const v of values) {
-            normalizedQp.append(key2, v);
+            normalizedQp.append(key3, v);
           }
           continue;
         }
-        normalizedQp.append(key2, value);
+        normalizedQp.append(key3, value);
       }
       return normalizedQp;
     }
@@ -16384,8 +16385,8 @@ var require_mock_utils = __commonJS({
         return "";
       }
     }
-    function getMockDispatch(mockDispatches, key2) {
-      const basePath = key2.query ? serializePathWithQuery(key2.path, key2.query) : key2.path;
+    function getMockDispatch(mockDispatches, key3) {
+      const basePath = key3.query ? serializePathWithQuery(key3.path, key3.query) : key3.path;
       const resolvedPath = typeof basePath === "string" ? safeUrl(basePath) : basePath;
       const resolvedPathWithoutTrailingSlash = removeTrailingSlash(resolvedPath);
       let matchedMockDispatches = mockDispatches.filter(({ consumed }) => !consumed).filter(({ path: path11, ignoreTrailingSlash }) => {
@@ -16394,35 +16395,35 @@ var require_mock_utils = __commonJS({
       if (matchedMockDispatches.length === 0) {
         throw new MockNotMatchedError(`Mock dispatch not matched for path '${resolvedPath}'`);
       }
-      matchedMockDispatches = matchedMockDispatches.filter(({ method }) => matchValue(method, key2.method));
+      matchedMockDispatches = matchedMockDispatches.filter(({ method }) => matchValue(method, key3.method));
       if (matchedMockDispatches.length === 0) {
-        throw new MockNotMatchedError(`Mock dispatch not matched for method '${key2.method}' on path '${resolvedPath}'`);
+        throw new MockNotMatchedError(`Mock dispatch not matched for method '${key3.method}' on path '${resolvedPath}'`);
       }
-      matchedMockDispatches = matchedMockDispatches.filter(({ body }) => typeof body !== "undefined" ? matchValue(body, key2.body) : true);
+      matchedMockDispatches = matchedMockDispatches.filter(({ body }) => typeof body !== "undefined" ? matchValue(body, key3.body) : true);
       if (matchedMockDispatches.length === 0) {
-        throw new MockNotMatchedError(`Mock dispatch not matched for body '${key2.body}' on path '${resolvedPath}'`);
+        throw new MockNotMatchedError(`Mock dispatch not matched for body '${key3.body}' on path '${resolvedPath}'`);
       }
-      matchedMockDispatches = matchedMockDispatches.filter((mockDispatch2) => matchHeaders(mockDispatch2, key2.headers));
+      matchedMockDispatches = matchedMockDispatches.filter((mockDispatch2) => matchHeaders(mockDispatch2, key3.headers));
       if (matchedMockDispatches.length === 0) {
-        const headers = typeof key2.headers === "object" ? JSON.stringify(key2.headers) : key2.headers;
+        const headers = typeof key3.headers === "object" ? JSON.stringify(key3.headers) : key3.headers;
         throw new MockNotMatchedError(`Mock dispatch not matched for headers '${headers}' on path '${resolvedPath}'`);
       }
       return matchedMockDispatches[0];
     }
-    function addMockDispatch(mockDispatches, key2, data, opts) {
+    function addMockDispatch(mockDispatches, key3, data, opts) {
       const baseData = { timesInvoked: 0, times: 1, persist: false, consumed: false, ...opts };
       const replyData = typeof data === "function" ? { callback: data } : { ...data };
-      const newMockDispatch = { ...baseData, ...key2, pending: true, data: { error: null, ...replyData } };
+      const newMockDispatch = { ...baseData, ...key3, pending: true, data: { error: null, ...replyData } };
       mockDispatches.push(newMockDispatch);
       mockDispatches[kTotalDispatchCount] = (mockDispatches[kTotalDispatchCount] || 0) + 1;
       return newMockDispatch;
     }
-    function deleteMockDispatch(mockDispatches, key2) {
+    function deleteMockDispatch(mockDispatches, key3) {
       const index = mockDispatches.findIndex((dispatch) => {
         if (!dispatch.consumed) {
           return false;
         }
-        return matchKey(dispatch, key2);
+        return matchKey(dispatch, key3);
       });
       if (index !== -1) {
         mockDispatches.splice(index, 1);
@@ -16451,9 +16452,9 @@ var require_mock_utils = __commonJS({
       const keys = Object.keys(data);
       const result = [];
       for (let i = 0; i < keys.length; ++i) {
-        const key2 = keys[i];
-        const value = data[key2];
-        const name = Buffer.from(`${key2}`);
+        const key3 = keys[i];
+        const value = data[key3];
+        const name = Buffer.from(`${key3}`);
         if (Array.isArray(value)) {
           for (let j = 0; j < value.length; ++j) {
             result.push(name, Buffer.from(`${value[j]}`));
@@ -16475,8 +16476,8 @@ var require_mock_utils = __commonJS({
       return Buffer.concat(buffers).toString("utf8");
     }
     function mockDispatch(opts, handler) {
-      const key2 = buildKey(opts);
-      const mockDispatch2 = getMockDispatch(this[kDispatches], key2);
+      const key3 = buildKey(opts);
+      const mockDispatch2 = getMockDispatch(this[kDispatches], key3);
       mockDispatch2.timesInvoked++;
       if (mockDispatch2.data.callback) {
         mockDispatch2.data = { ...mockDispatch2.data, ...mockDispatch2.data.callback(opts) };
@@ -16486,7 +16487,7 @@ var require_mock_utils = __commonJS({
       mockDispatch2.consumed = !persist && timesInvoked >= times;
       mockDispatch2.pending = timesInvoked < times;
       if (error62 !== null) {
-        deleteMockDispatch(this[kDispatches], key2);
+        deleteMockDispatch(this[kDispatches], key3);
         handler.onError(error62);
         return true;
       }
@@ -16530,7 +16531,7 @@ var require_mock_utils = __commonJS({
         handler.onHeaders?.(statusCode, responseHeaders, resume, getStatusText(statusCode));
         handler.onData?.(Buffer.from(responseData));
         handler.onComplete?.(responseTrailers);
-        deleteMockDispatch(mockDispatches, key2);
+        deleteMockDispatch(mockDispatches, key3);
       }
       function resume() {
       }
@@ -16937,12 +16938,12 @@ var require_mock_call_history = __commonJS({
       toString() {
         const options = { betweenKeyValueSeparator: "->", betweenPairSeparator: "|" };
         let result = "";
-        this.toMap().forEach((value, key2) => {
+        this.toMap().forEach((value, key3) => {
           if (typeof value === "string" || value === void 0 || value === null) {
-            result = `${result}${key2}${options.betweenKeyValueSeparator}${value}${options.betweenPairSeparator}`;
+            result = `${result}${key3}${options.betweenKeyValueSeparator}${value}${options.betweenPairSeparator}`;
           }
           if (typeof value === "object" && value !== null || Array.isArray(value)) {
-            result = `${result}${key2}${options.betweenKeyValueSeparator}${JSON.stringify(value)}${options.betweenPairSeparator}`;
+            result = `${result}${key3}${options.betweenKeyValueSeparator}${JSON.stringify(value)}${options.betweenPairSeparator}`;
           }
         });
         return result.slice(0, -1);
@@ -17378,10 +17379,10 @@ var require_snapshot_utils = __commonJS({
       if (!headers) return normalizedHeaders;
       if (isUndiciHeaders(headers)) {
         for (let i = 0; i < headers.length; i += 2) {
-          const key2 = headers[i];
+          const key3 = headers[i];
           const value = headers[i + 1];
-          if (key2 && value !== void 0) {
-            const keyStr = Buffer.isBuffer(key2) ? key2.toString() : key2;
+          if (key3 && value !== void 0) {
+            const keyStr = Buffer.isBuffer(key3) ? key3.toString() : key3;
             const valueStr = Buffer.isBuffer(value) ? value.toString() : value;
             normalizedHeaders[keyStr.toLowerCase()] = valueStr;
           }
@@ -17389,9 +17390,9 @@ var require_snapshot_utils = __commonJS({
         return normalizedHeaders;
       }
       if (headers && typeof headers === "object") {
-        for (const [key2, value] of Object.entries(headers)) {
-          if (key2 && typeof key2 === "string") {
-            normalizedHeaders[key2.toLowerCase()] = Array.isArray(value) ? value.join(", ") : String(value);
+        for (const [key3, value] of Object.entries(headers)) {
+          if (key3 && typeof key3 === "string") {
+            normalizedHeaders[key3.toLowerCase()] = Array.isArray(value) ? value.join(", ") : String(value);
           }
         }
       }
@@ -17421,7 +17422,7 @@ var require_snapshot_utils = __commonJS({
 var require_snapshot_recorder = __commonJS({
   "node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/mock/snapshot-recorder.js"(exports, module) {
     "use strict";
-    var { writeFile, readFile, mkdir } = __require("node:fs/promises");
+    var { writeFile, readFile: readFile2, mkdir } = __require("node:fs/promises");
     var { dirname, resolve: resolve3 } = __require("node:path");
     var { setTimeout: setTimeout2, clearTimeout: clearTimeout2 } = __require("node:timers");
     var { InvalidArgumentError: InvalidArgumentError2, UndiciError } = require_errors();
@@ -17446,8 +17447,8 @@ var require_snapshot_recorder = __commonJS({
       } = matchOptions;
       const filtered = {};
       const { ignore, exclude, match } = headerFilters;
-      for (const [key2, value] of Object.entries(headers)) {
-        const headerKey = caseSensitive ? key2 : key2.toLowerCase();
+      for (const [key3, value] of Object.entries(headers)) {
+        const headerKey = caseSensitive ? key3 : key3.toLowerCase();
         if (exclude.has(headerKey)) continue;
         if (ignore.has(headerKey)) continue;
         if (match.size !== 0) {
@@ -17464,8 +17465,8 @@ var require_snapshot_recorder = __commonJS({
       } = matchOptions;
       const filtered = {};
       const { exclude: excludeSet } = headerFilters;
-      for (const [key2, value] of Object.entries(headers)) {
-        const headerKey = caseSensitive ? key2 : key2.toLowerCase();
+      for (const [key3, value] of Object.entries(headers)) {
+        const headerKey = caseSensitive ? key3 : key3.toLowerCase();
         if (excludeSet.has(headerKey)) continue;
         filtered[headerKey] = value;
       }
@@ -17478,9 +17479,9 @@ var require_snapshot_recorder = __commonJS({
       ];
       if (formattedRequest.headers && typeof formattedRequest.headers === "object") {
         const headerKeys = Object.keys(formattedRequest.headers).sort();
-        for (const key2 of headerKeys) {
-          const values = Array.isArray(formattedRequest.headers[key2]) ? formattedRequest.headers[key2] : [formattedRequest.headers[key2]];
-          parts2.push(key2);
+        for (const key3 of headerKeys) {
+          const values = Array.isArray(formattedRequest.headers[key3]) ? formattedRequest.headers[key3] : [formattedRequest.headers[key3]];
+          parts2.push(key3);
           for (const value of values.sort()) {
             parts2.push(String(value));
           }
@@ -17623,7 +17624,7 @@ var require_snapshot_recorder = __commonJS({
           throw new InvalidArgumentError2("Snapshot path is required");
         }
         try {
-          const data = await readFile(resolve3(path11), "utf8");
+          const data = await readFile2(resolve3(path11), "utf8");
           const parsed = JSON.parse(data);
           if (Array.isArray(parsed)) {
             this.#snapshots.clear();
@@ -18341,9 +18342,9 @@ var require_redirect_handler = __commonJS({
         }
       } else if (headers && typeof headers === "object") {
         const entries = util2.hasSafeIterator(headers) ? headers : Object.entries(headers);
-        for (const [key2, value] of entries) {
-          if (!shouldRemoveHeader(key2, removeContent, unknownOrigin)) {
-            ret.push(key2, value);
+        for (const [key3, value] of entries) {
+          if (!shouldRemoveHeader(key3, removeContent, unknownOrigin)) {
+            ret.push(key3, value);
           }
         }
       } else {
@@ -18574,8 +18575,8 @@ var require_dns = __commonJS({
       const ownIterator = Object.prototype.hasOwnProperty.call(headers, Symbol.iterator);
       return ownIterator || prototype != null && prototype !== Object.prototype && typeof headers[Symbol.iterator] === "function";
     }
-    function isHostHeader(key2) {
-      return typeof key2 === "string" && key2.toLowerCase() === "host";
+    function isHostHeader(key3) {
+      return typeof key3 === "string" && key3.toLowerCase() === "host";
     }
     function normalizeHeaders(headers) {
       if (headers == null) {
@@ -18624,8 +18625,8 @@ var require_dns = __commonJS({
         return false;
       }
       if (typeof headers === "object") {
-        for (const key2 in headers) {
-          if (isHostHeader(key2)) {
+        for (const key3 in headers) {
+          if (isHostHeader(key3)) {
             return true;
           }
         }
@@ -19089,7 +19090,7 @@ var require_cache = __commonJS({
       });
       return directives;
     }
-    function markInvalidCacheControlDirective(directives, key2) {
+    function markInvalidCacheControlDirective(directives, key3) {
       let invalidDirectives = directives[kInvalidCacheControlDirectives];
       if (invalidDirectives === void 0) {
         invalidDirectives = /* @__PURE__ */ new Set();
@@ -19097,22 +19098,22 @@ var require_cache = __commonJS({
           value: invalidDirectives
         });
       }
-      invalidDirectives.add(key2);
+      invalidDirectives.add(key3);
     }
-    function hasInvalidCacheControlDirective(directives, key2) {
-      return directives[kInvalidCacheControlDirectives]?.has(key2) === true;
+    function hasInvalidCacheControlDirective(directives, key3) {
+      return directives[kInvalidCacheControlDirectives]?.has(key3) === true;
     }
-    function getMalformedRestrictiveDirectiveName(key2) {
+    function getMalformedRestrictiveDirectiveName(key3) {
       for (const directiveName of RESTRICTIVE_DIRECTIVE_NAMES) {
-        if (key2.startsWith(directiveName) && key2.length > directiveName.length && !isValidHTTPToken(key2[directiveName.length])) {
+        if (key3.startsWith(directiveName) && key3.length > directiveName.length && !isValidHTTPToken(key3[directiveName.length])) {
           return directiveName;
         }
       }
       let tokenOnlyKey = "";
       let hasInvalidTokenChar = false;
-      for (let i = 0; i < key2.length; i++) {
-        if (isValidHTTPToken(key2[i])) {
-          tokenOnlyKey += key2[i];
+      for (let i = 0; i < key3.length; i++) {
+        if (isValidHTTPToken(key3[i])) {
+          tokenOnlyKey += key3[i];
         } else {
           hasInvalidTokenChar = true;
         }
@@ -19136,8 +19137,8 @@ var require_cache = __commonJS({
         headers: opts.headers
       };
     }
-    function appendHeader(headers, key2, val) {
-      const headerName = key2.toLowerCase();
+    function appendHeader(headers, key3, val) {
+      const headerName = key3.toLowerCase();
       const current = headers[headerName];
       const values = Array.isArray(val) ? val : [val];
       if (current === void 0) {
@@ -19159,15 +19160,15 @@ var require_cache = __commonJS({
             if (!Array.isArray(x)) {
               throw new Error("opts.headers is not a valid header map");
             }
-            const [key2, val] = x;
-            if (typeof key2 !== "string" || typeof val !== "string") {
+            const [key3, val] = x;
+            if (typeof key3 !== "string" || typeof val !== "string") {
               throw new Error("opts.headers is not a valid header map");
             }
-            appendHeader(headers, key2, val);
+            appendHeader(headers, key3, val);
           }
         } else {
-          for (const key2 of Object.keys(opts.headers)) {
-            appendHeader(headers, key2, opts.headers[key2]);
+          for (const key3 of Object.keys(opts.headers)) {
+            appendHeader(headers, key3, opts.headers[key3]);
           }
         }
       } else {
@@ -19175,17 +19176,17 @@ var require_cache = __commonJS({
       }
       return headers;
     }
-    function assertCacheKey(key2) {
-      if (typeof key2 !== "object") {
-        throw new TypeError(`expected key to be object, got ${typeof key2}`);
+    function assertCacheKey(key3) {
+      if (typeof key3 !== "object") {
+        throw new TypeError(`expected key to be object, got ${typeof key3}`);
       }
       for (const property of ["origin", "method", "path"]) {
-        if (typeof key2[property] !== "string") {
-          throw new TypeError(`expected key.${property} to be string, got ${typeof key2[property]}`);
+        if (typeof key3[property] !== "string") {
+          throw new TypeError(`expected key.${property} to be string, got ${typeof key3[property]}`);
         }
       }
-      if (key2.headers !== void 0 && typeof key2.headers !== "object") {
-        throw new TypeError(`expected headers to be object, got ${typeof key2}`);
+      if (key3.headers !== void 0 && typeof key3.headers !== "object") {
+        throw new TypeError(`expected headers to be object, got ${typeof key3}`);
       }
     }
     function assertCacheValue(value) {
@@ -19220,7 +19221,7 @@ var require_cache = __commonJS({
         const directive = directiveRecord.value.toLowerCase();
         const fromMalformedQuote = directiveRecord.fromMalformedQuote;
         const keyValueDelimiter = directive.indexOf("=");
-        let key2;
+        let key3;
         let value;
         let keyHasTrailingWhitespace = false;
         let valueHasLeadingWhitespace = false;
@@ -19229,59 +19230,59 @@ var require_cache = __commonJS({
           const rawValue = directive.substring(keyValueDelimiter + 1);
           keyHasTrailingWhitespace = trimOWSEnd(rawKey) !== rawKey;
           valueHasLeadingWhitespace = trimOWSStart(rawValue) !== rawValue;
-          key2 = trimOWS(rawKey);
+          key3 = trimOWS(rawKey);
           value = trimOWSStart(rawValue);
         } else {
-          key2 = trimOWS(directive);
+          key3 = trimOWS(directive);
         }
-        const malformedRestrictiveDirectiveName = getMalformedRestrictiveDirectiveName(key2);
+        const malformedRestrictiveDirectiveName = getMalformedRestrictiveDirectiveName(key3);
         if (malformedRestrictiveDirectiveName !== void 0) {
           output2[malformedRestrictiveDirectiveName] = true;
           continue;
         }
-        switch (key2) {
+        switch (key3) {
           case "min-fresh":
           case "max-stale":
           case "max-age":
           case "s-maxage":
           case "stale-while-revalidate":
           case "stale-if-error": {
-            if (fromMalformedQuote || invalidNumericDirectives.has(key2)) {
+            if (fromMalformedQuote || invalidNumericDirectives.has(key3)) {
               continue;
             }
             if (value === void 0 || keyHasTrailingWhitespace || valueHasLeadingWhitespace) {
-              delete output2[key2];
-              invalidNumericDirectives.add(key2);
-              markInvalidCacheControlDirective(output2, key2);
+              delete output2[key3];
+              invalidNumericDirectives.add(key3);
+              markInvalidCacheControlDirective(output2, key3);
               continue;
             }
             if (value.length >= 2 && value[0] === '"' && value[value.length - 1] === '"') {
               value = value.substring(1, value.length - 1);
             }
             if (!/^[0-9]+$/.test(value)) {
-              delete output2[key2];
-              invalidNumericDirectives.add(key2);
-              markInvalidCacheControlDirective(output2, key2);
+              delete output2[key3];
+              invalidNumericDirectives.add(key3);
+              markInvalidCacheControlDirective(output2, key3);
               continue;
             }
             const parsedValue = Math.min(parseInt(value, 10), MAX_DELTA_SECONDS);
-            if (key2 === "min-fresh") {
-              if (!(key2 in output2) || output2[key2] < parsedValue) {
-                output2[key2] = parsedValue;
+            if (key3 === "min-fresh") {
+              if (!(key3 in output2) || output2[key3] < parsedValue) {
+                output2[key3] = parsedValue;
               }
-            } else if (!(key2 in output2) || output2[key2] > parsedValue) {
-              output2[key2] = parsedValue;
+            } else if (!(key3 in output2) || output2[key3] > parsedValue) {
+              output2[key3] = parsedValue;
             }
             break;
           }
           case "private":
           case "no-cache": {
             if (fromMalformedQuote) {
-              output2[key2] = true;
+              output2[key3] = true;
               break;
             }
             if (value !== void 0 && value.length === 0) {
-              output2[key2] = true;
+              output2[key3] = true;
               break;
             }
             if (value) {
@@ -19310,7 +19311,7 @@ var require_cache = __commonJS({
                   fieldList = fieldListParts.join(",");
                 }
                 if (!foundEndingQuote) {
-                  output2[key2] = true;
+                  output2[key3] = true;
                   break;
                 }
                 i = lastQuotedPart;
@@ -19323,23 +19324,23 @@ var require_cache = __commonJS({
                   }
                 }
                 if (!validFieldNames) {
-                  output2[key2] = true;
-                } else if (output2[key2] !== true) {
-                  if (key2 in output2) {
-                    output2[key2] = output2[key2].concat(headers);
+                  output2[key3] = true;
+                } else if (output2[key3] !== true) {
+                  if (key3 in output2) {
+                    output2[key3] = output2[key3].concat(headers);
                   } else {
-                    output2[key2] = headers;
+                    output2[key3] = headers;
                   }
                 }
               } else {
                 const fieldName = trimOWS(value);
                 if (!isValidHTTPToken(fieldName)) {
-                  output2[key2] = true;
-                } else if (output2[key2] !== true) {
-                  if (key2 in output2) {
-                    output2[key2] = output2[key2].concat(fieldName);
+                  output2[key3] = true;
+                } else if (output2[key3] !== true) {
+                  if (key3 in output2) {
+                    output2[key3] = output2[key3].concat(fieldName);
                   } else {
-                    output2[key2] = [fieldName];
+                    output2[key3] = [fieldName];
                   }
                 }
               }
@@ -19354,18 +19355,18 @@ var require_cache = __commonJS({
           case "no-transform":
           case "must-understand":
           case "only-if-cached":
-            if (fromMalformedQuote || invalidNoArgumentDirectives.has(key2)) {
+            if (fromMalformedQuote || invalidNoArgumentDirectives.has(key3)) {
               continue;
             }
             if (value !== void 0) {
-              delete output2[key2];
-              invalidNoArgumentDirectives.add(key2);
+              delete output2[key3];
+              invalidNoArgumentDirectives.add(key3);
               continue;
             }
-            output2[key2] = true;
+            output2[key3] = true;
             break;
           case "no-store":
-            output2[key2] = true;
+            output2[key3] = true;
             break;
           default:
             continue;
@@ -20602,12 +20603,12 @@ var require_memory_cache_store = __commonJS({
        * @param {import('../../types/cache-interceptor.d.ts').default.CacheKey} req
        * @returns {import('../../types/cache-interceptor.d.ts').default.GetResult | undefined}
        */
-      get(key2) {
-        assertCacheKey(key2);
-        const topLevelKey = `${key2.origin}:${key2.path}`;
+      get(key3) {
+        assertCacheKey(key3);
+        const topLevelKey = `${key3.origin}:${key3.path}`;
         const now2 = Date.now();
         const entries = this.#entries.get(topLevelKey);
-        const entry = entries ? findEntry(key2, entries, now2) : null;
+        const entry = entries ? findEntry(key3, entries, now2) : null;
         return entry == null ? void 0 : {
           statusMessage: entry.statusMessage,
           statusCode: entry.statusCode,
@@ -20626,12 +20627,12 @@ var require_memory_cache_store = __commonJS({
        * @param {import('../../types/cache-interceptor.d.ts').default.CacheValue} val
        * @returns {Writable | undefined}
        */
-      createWriteStream(key2, val) {
-        assertCacheKey(key2);
+      createWriteStream(key3, val) {
+        assertCacheKey(key3);
         assertCacheValue(val);
-        const topLevelKey = `${key2.origin}:${key2.path}`;
+        const topLevelKey = `${key3.origin}:${key3.path}`;
         const store2 = this;
-        const entry = { ...key2, ...val, body: [], size: 0 };
+        const entry = { ...key3, ...val, body: [], size: 0 };
         return new Writable({
           write(chunk, encoding, callback) {
             if (typeof chunk === "string") {
@@ -20651,7 +20652,7 @@ var require_memory_cache_store = __commonJS({
               entries = [];
               store2.#entries.set(topLevelKey, entries);
             }
-            const previousEntry = findEntry(key2, entries, Date.now());
+            const previousEntry = findEntry(key3, entries, Date.now());
             if (previousEntry) {
               const index = entries.indexOf(previousEntry);
               entries.splice(index, 1, entry);
@@ -20671,13 +20672,13 @@ var require_memory_cache_store = __commonJS({
                 });
                 store2.#hasEmittedMaxSizeEvent = true;
               }
-              for (const [key3, entries2] of store2.#entries) {
+              for (const [key4, entries2] of store2.#entries) {
                 for (const entry2 of entries2.splice(0, entries2.length / 2)) {
                   store2.#size -= entry2.size;
                   store2.#count -= 1;
                 }
                 if (entries2.length === 0) {
-                  store2.#entries.delete(key3);
+                  store2.#entries.delete(key4);
                 }
               }
               if (store2.#size < store2.#maxSize && store2.#count < store2.#maxCount) {
@@ -20691,11 +20692,11 @@ var require_memory_cache_store = __commonJS({
       /**
        * @param {CacheKey} key
        */
-      delete(key2) {
-        if (typeof key2 !== "object") {
-          throw new TypeError(`expected key to be object, got ${typeof key2}`);
+      delete(key3) {
+        if (typeof key3 !== "object") {
+          throw new TypeError(`expected key to be object, got ${typeof key3}`);
         }
-        const topLevelKey = `${key2.origin}:${key2.path}`;
+        const topLevelKey = `${key3.origin}:${key3.path}`;
         for (const entry of this.#entries.get(topLevelKey) ?? []) {
           this.#size -= entry.size;
           this.#count -= 1;
@@ -20703,20 +20704,20 @@ var require_memory_cache_store = __commonJS({
         this.#entries.delete(topLevelKey);
       }
     };
-    function findEntry(key2, entries, now2) {
+    function findEntry(key3, entries, now2) {
       for (let i = 0; i < entries.length; i++) {
         const entry = entries[i];
-        if (entry.deleteAt > now2 && entry.method === key2.method && varyMatches(key2, entry)) {
+        if (entry.deleteAt > now2 && entry.method === key3.method && varyMatches(key3, entry)) {
           return entry;
         }
       }
     }
-    function varyMatches(key2, entry) {
+    function varyMatches(key3, entry) {
       if (entry.vary == null) {
         return true;
       }
       for (const headerName in entry.vary) {
-        if (Object.hasOwn(entry.vary, headerName) && !headerValueEquals(key2.headers?.[headerName], entry.vary[headerName])) {
+        if (Object.hasOwn(entry.vary, headerName) && !headerValueEquals(key3.headers?.[headerName], entry.vary[headerName])) {
           return false;
         }
       }
@@ -20943,9 +20944,9 @@ var require_cache2 = __commonJS({
         headers["if-none-match"] = result.etag;
       }
       if (result.vary) {
-        for (const key2 in result.vary) {
-          if (result.vary[key2] != null) {
-            headers[key2] = result.vary[key2];
+        for (const key3 in result.vary) {
+          if (result.vary[key3] != null) {
+            headers[key3] = result.vary[key3];
           }
         }
       }
@@ -22380,9 +22381,9 @@ var require_sqlite_cache_store = __commonJS({
        * @param {import('../../types/cache-interceptor.d.ts').default.CacheKey} key
        * @returns {(import('../../types/cache-interceptor.d.ts').default.GetResult & { body?: Buffer }) | undefined}
        */
-      get(key2) {
-        assertCacheKey(key2);
-        const value = this.#findValue(key2);
+      get(key3) {
+        assertCacheKey(key3);
+        const value = this.#findValue(key3);
         return value ? {
           body: value.body ? Buffer.from(value.body.buffer, value.body.byteOffset, value.body.byteLength) : void 0,
           statusCode: value.statusCode,
@@ -22400,15 +22401,15 @@ var require_sqlite_cache_store = __commonJS({
        * @param {import('../../types/cache-interceptor.d.ts').default.CacheKey} key
        * @param {import('../../types/cache-interceptor.d.ts').default.CacheValue & { body: null | Buffer | Array<Buffer>}} value
        */
-      set(key2, value) {
-        assertCacheKey(key2);
-        const url2 = this.#makeValueUrl(key2);
+      set(key3, value) {
+        assertCacheKey(key3);
+        const url2 = this.#makeValueUrl(key3);
         const body = Array.isArray(value.body) ? Buffer.concat(value.body) : value.body;
         const size = body?.byteLength;
         if (size && size > this.#maxEntrySize) {
           return;
         }
-        const existingValue = this.#findValue(key2, true);
+        const existingValue = this.#findValue(key3, true);
         if (existingValue) {
           this.#updateValueQuery.run(
             body,
@@ -22425,7 +22426,7 @@ var require_sqlite_cache_store = __commonJS({
         } else {
           this.#insertValueQuery.run(
             url2,
-            key2.method,
+            key3.method,
             body,
             value.deleteAt,
             value.statusCode,
@@ -22445,8 +22446,8 @@ var require_sqlite_cache_store = __commonJS({
        * @param {import('../../types/cache-interceptor.d.ts').default.CacheValue} value
        * @returns {Writable | undefined}
        */
-      createWriteStream(key2, value) {
-        assertCacheKey(key2);
+      createWriteStream(key3, value) {
+        assertCacheKey(key3);
         assertCacheValue(value);
         let size = 0;
         const body = [];
@@ -22463,7 +22464,7 @@ var require_sqlite_cache_store = __commonJS({
             callback();
           },
           final(callback) {
-            store2.set(key2, { ...value, body });
+            store2.set(key3, { ...value, body });
             callback();
           }
         });
@@ -22471,11 +22472,11 @@ var require_sqlite_cache_store = __commonJS({
       /**
        * @param {import('../../types/cache-interceptor.d.ts').default.CacheKey} key
        */
-      delete(key2) {
-        if (typeof key2 !== "object") {
-          throw new TypeError(`expected key to be object, got ${typeof key2}`);
+      delete(key3) {
+        if (typeof key3 !== "object") {
+          throw new TypeError(`expected key to be object, got ${typeof key3}`);
         }
-        this.#deleteByUrlQuery.run(this.#makeValueUrl(key2));
+        this.#deleteByUrlQuery.run(this.#makeValueUrl(key3));
       }
       #prune() {
         if (Number.isFinite(this.#maxCount) && this.size <= this.#maxCount) {
@@ -22507,17 +22508,17 @@ var require_sqlite_cache_store = __commonJS({
        * @param {import('../../types/cache-interceptor.d.ts').default.CacheKey} key
        * @returns {string}
        */
-      #makeValueUrl(key2) {
-        return `${key2.origin}/${key2.path}`;
+      #makeValueUrl(key3) {
+        return `${key3.origin}/${key3.path}`;
       }
       /**
        * @param {import('../../types/cache-interceptor.d.ts').default.CacheKey} key
        * @param {boolean} [canBeExpired=false]
        * @returns {SqliteStoreValue | undefined}
        */
-      #findValue(key2, canBeExpired = false) {
-        const url2 = this.#makeValueUrl(key2);
-        const { headers, method } = key2;
+      #findValue(key3, canBeExpired = false) {
+        const url2 = this.#makeValueUrl(key3);
+        const { headers, method } = key3;
         const values = this.#getValuesQuery.all(url2, method);
         if (values.length === 0) {
           return void 0;
@@ -22645,13 +22646,13 @@ var require_headers = __commonJS({
         return headersList.sortedMap;
       }
       const headers = [];
-      const names = headersList.toSortedArray();
+      const names2 = headersList.toSortedArray();
       const cookies = headersList.cookies;
       if (cookies === null || cookies.length === 1) {
-        return headersList.sortedMap = names;
+        return headersList.sortedMap = names2;
       }
-      for (let i = 0; i < names.length; ++i) {
-        const { 0: name, 1: value } = names[i];
+      for (let i = 0; i < names2.length; ++i) {
+        const { 0: name, 1: value } = names2[i];
         if (name === "set-cookie") {
           for (let j = 0; j < cookies.length; ++j) {
             headers.push([name, cookies[j]]);
@@ -26341,7 +26342,7 @@ var require_util4 = __commonJS({
       }
       validateCookieName(cookie.name);
       validateCookieValue(cookie.value);
-      const out = [`${cookie.name}=${cookie.value}`];
+      const out3 = [`${cookie.name}=${cookie.value}`];
       if (cookie.name.startsWith("__Secure-")) {
         cookie.secure = true;
       }
@@ -26351,45 +26352,45 @@ var require_util4 = __commonJS({
         cookie.path = "/";
       }
       if (cookie.secure) {
-        out.push("Secure");
+        out3.push("Secure");
       }
       if (cookie.httpOnly) {
-        out.push("HttpOnly");
+        out3.push("HttpOnly");
       }
       if (typeof cookie.maxAge === "number") {
         validateCookieMaxAge(cookie.maxAge);
-        out.push(`Max-Age=${cookie.maxAge}`);
+        out3.push(`Max-Age=${cookie.maxAge}`);
       }
       if (cookie.domain) {
         validateCookieDomain(cookie.domain);
-        out.push(`Domain=${cookie.domain}`);
+        out3.push(`Domain=${cookie.domain}`);
       }
       if (cookie.path) {
         validateCookiePath(cookie.path);
-        out.push(`Path=${cookie.path}`);
+        out3.push(`Path=${cookie.path}`);
       }
       if (cookie.expires != null) {
         const expiresMs = cookie.expires instanceof Date ? cookie.expires.getTime() : cookie.expires;
         const maxTimeValue = 864e13;
         if (typeof expiresMs === "number" && Number.isFinite(expiresMs) && Math.abs(expiresMs) <= maxTimeValue) {
-          out.push(`Expires=${toIMFDate(cookie.expires)}`);
+          out3.push(`Expires=${toIMFDate(cookie.expires)}`);
         }
       }
       if (cookie.sameSite) {
-        out.push(`SameSite=${cookie.sameSite}`);
+        out3.push(`SameSite=${cookie.sameSite}`);
       }
       for (const part of cookie.unparsed) {
         if (!part.includes("=")) {
           throw new Error("Invalid unparsed");
         }
-        const [key2, ...value] = part.split("=");
-        const trimmedKey = key2.trim();
+        const [key3, ...value] = part.split("=");
+        const trimmedKey = key3.trim();
         const joinedValue = value.join("=");
         validateCookieName(trimmedKey);
         validateCookieValue(joinedValue);
-        out.push(`${trimmedKey}=${joinedValue}`);
+        out3.push(`${trimmedKey}=${joinedValue}`);
       }
-      return out.join("; ");
+      return out3.join("; ");
     }
     module.exports = {
       isCTLExcludingHtab,
@@ -26552,15 +26553,15 @@ var require_cookies = __commonJS({
       webidl.argumentLengthCheck(arguments, 1, "getCookies");
       brandChecks(headers);
       const cookie = headers.get("cookie");
-      const out = { __proto__: null };
+      const out3 = { __proto__: null };
       if (!cookie) {
-        return out;
+        return out3;
       }
       for (const piece of cookie.split(";")) {
         const [name, ...value] = piece.split("=");
-        out[name.trim()] = value.join("=");
+        out3[name.trim()] = value.join("=");
       }
-      return out;
+      return out3;
     }
     function deleteCookie(headers, name, attributes) {
       brandChecks(headers);
@@ -28896,7 +28897,7 @@ var require_eventsource_stream = __commonJS({
     var defaultMaxEventSize = buffer.kStringMaxLength;
     var DATA = Buffer.from("data");
     var EVENT = Buffer.from("event");
-    var ID = Buffer.from("id");
+    var ID4 = Buffer.from("id");
     var RETRY = Buffer.from("retry");
     var minParserItems = 1024;
     var maxParserItems = 131072;
@@ -29113,7 +29114,7 @@ ${value}`;
           }
           return;
         }
-        if (isFieldName(line2, fieldLength, ID)) {
+        if (isFieldName(line2, fieldLength, ID4)) {
           if (isValidLastEventIdBytes(line2, valueStart)) {
             this.setEventFieldSize("id", line2.length - valueStart);
             event.id = line2.toString("utf8", valueStart);
@@ -29850,10 +29851,10 @@ var require_code = __commonJS({
       }
       get names() {
         var _a3;
-        return (_a3 = this._names) !== null && _a3 !== void 0 ? _a3 : this._names = this._items.reduce((names, c) => {
+        return (_a3 = this._names) !== null && _a3 !== void 0 ? _a3 : this._names = this._items.reduce((names2, c) => {
           if (c instanceof Name)
-            names[c.str] = (names[c.str] || 0) + 1;
-          return names;
+            names2[c.str] = (names2[c.str] || 0) + 1;
+          return names2;
         }, {});
       }
     };
@@ -29938,15 +29939,15 @@ var require_code = __commonJS({
       return JSON.stringify(x).replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
     }
     exports.safeStringify = safeStringify;
-    function getProperty(key2) {
-      return typeof key2 == "string" && exports.IDENTIFIER.test(key2) ? new _Code(`.${key2}`) : _`[${key2}]`;
+    function getProperty(key3) {
+      return typeof key3 == "string" && exports.IDENTIFIER.test(key3) ? new _Code(`.${key3}`) : _`[${key3}]`;
     }
     exports.getProperty = getProperty;
-    function getEsmExportName(key2) {
-      if (typeof key2 == "string" && exports.IDENTIFIER.test(key2)) {
-        return new _Code(`${key2}`);
+    function getEsmExportName(key3) {
+      if (typeof key3 == "string" && exports.IDENTIFIER.test(key3)) {
+        return new _Code(`${key3}`);
       }
-      throw new Error(`CodeGen: invalid export name: ${key2}, use explicit $id name mapping`);
+      throw new Error(`CodeGen: invalid export name: ${key3}, use explicit $id name mapping`);
     }
     exports.getEsmExportName = getEsmExportName;
     function regexpCode(rx) {
@@ -30179,11 +30180,11 @@ var require_codegen = __commonJS({
         const rhs = this.rhs === void 0 ? "" : ` = ${this.rhs}`;
         return `${varKind} ${this.name}${rhs};` + _n;
       }
-      optimizeNames(names, constants2) {
-        if (!names[this.name.str])
+      optimizeNames(names2, constants2) {
+        if (!names2[this.name.str])
           return;
         if (this.rhs)
-          this.rhs = optimizeExpr(this.rhs, names, constants2);
+          this.rhs = optimizeExpr(this.rhs, names2, constants2);
         return this;
       }
       get names() {
@@ -30200,15 +30201,15 @@ var require_codegen = __commonJS({
       render({ _n }) {
         return `${this.lhs} = ${this.rhs};` + _n;
       }
-      optimizeNames(names, constants2) {
-        if (this.lhs instanceof code_1.Name && !names[this.lhs.str] && !this.sideEffects)
+      optimizeNames(names2, constants2) {
+        if (this.lhs instanceof code_1.Name && !names2[this.lhs.str] && !this.sideEffects)
           return;
-        this.rhs = optimizeExpr(this.rhs, names, constants2);
+        this.rhs = optimizeExpr(this.rhs, names2, constants2);
         return this;
       }
       get names() {
-        const names = this.lhs instanceof code_1.Name ? {} : { ...this.lhs.names };
-        return addExprNames(names, this.rhs);
+        const names2 = this.lhs instanceof code_1.Name ? {} : { ...this.lhs.names };
+        return addExprNames(names2, this.rhs);
       }
     };
     var AssignOp = class extends Assign {
@@ -30264,8 +30265,8 @@ var require_codegen = __commonJS({
       optimizeNodes() {
         return `${this.code}` ? this : void 0;
       }
-      optimizeNames(names, constants2) {
-        this.code = optimizeExpr(this.code, names, constants2);
+      optimizeNames(names2, constants2) {
+        this.code = optimizeExpr(this.code, names2, constants2);
         return this;
       }
       get names() {
@@ -30294,20 +30295,20 @@ var require_codegen = __commonJS({
         }
         return nodes.length > 0 ? this : void 0;
       }
-      optimizeNames(names, constants2) {
+      optimizeNames(names2, constants2) {
         const { nodes } = this;
         let i = nodes.length;
         while (i--) {
           const n = nodes[i];
-          if (n.optimizeNames(names, constants2))
+          if (n.optimizeNames(names2, constants2))
             continue;
-          subtractNames(names, n.names);
+          subtractNames(names2, n.names);
           nodes.splice(i, 1);
         }
         return nodes.length > 0 ? this : void 0;
       }
       get names() {
-        return this.nodes.reduce((names, n) => addNames(names, n.names), {});
+        return this.nodes.reduce((names2, n) => addNames(names2, n.names), {});
       }
     };
     var BlockNode = class extends ParentNode {
@@ -30352,20 +30353,20 @@ var require_codegen = __commonJS({
           return void 0;
         return this;
       }
-      optimizeNames(names, constants2) {
+      optimizeNames(names2, constants2) {
         var _a3;
-        this.else = (_a3 = this.else) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants2);
-        if (!(super.optimizeNames(names, constants2) || this.else))
+        this.else = (_a3 = this.else) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names2, constants2);
+        if (!(super.optimizeNames(names2, constants2) || this.else))
           return;
-        this.condition = optimizeExpr(this.condition, names, constants2);
+        this.condition = optimizeExpr(this.condition, names2, constants2);
         return this;
       }
       get names() {
-        const names = super.names;
-        addExprNames(names, this.condition);
+        const names2 = super.names;
+        addExprNames(names2, this.condition);
         if (this.else)
-          addNames(names, this.else.names);
-        return names;
+          addNames(names2, this.else.names);
+        return names2;
       }
     };
     If.kind = "if";
@@ -30380,10 +30381,10 @@ var require_codegen = __commonJS({
       render(opts) {
         return `for(${this.iteration})` + super.render(opts);
       }
-      optimizeNames(names, constants2) {
-        if (!super.optimizeNames(names, constants2))
+      optimizeNames(names2, constants2) {
+        if (!super.optimizeNames(names2, constants2))
           return;
-        this.iteration = optimizeExpr(this.iteration, names, constants2);
+        this.iteration = optimizeExpr(this.iteration, names2, constants2);
         return this;
       }
       get names() {
@@ -30404,8 +30405,8 @@ var require_codegen = __commonJS({
         return `for(${varKind} ${name}=${from}; ${name}<${to}; ${name}++)` + super.render(opts);
       }
       get names() {
-        const names = addExprNames(super.names, this.from);
-        return addExprNames(names, this.to);
+        const names2 = addExprNames(super.names, this.from);
+        return addExprNames(names2, this.to);
       }
     };
     var ForIter = class extends For {
@@ -30419,10 +30420,10 @@ var require_codegen = __commonJS({
       render(opts) {
         return `for(${this.varKind} ${this.name} ${this.loop} ${this.iterable})` + super.render(opts);
       }
-      optimizeNames(names, constants2) {
-        if (!super.optimizeNames(names, constants2))
+      optimizeNames(names2, constants2) {
+        if (!super.optimizeNames(names2, constants2))
           return;
-        this.iterable = optimizeExpr(this.iterable, names, constants2);
+        this.iterable = optimizeExpr(this.iterable, names2, constants2);
         return this;
       }
       get names() {
@@ -30464,20 +30465,20 @@ var require_codegen = __commonJS({
         (_b = this.finally) === null || _b === void 0 ? void 0 : _b.optimizeNodes();
         return this;
       }
-      optimizeNames(names, constants2) {
+      optimizeNames(names2, constants2) {
         var _a3, _b;
-        super.optimizeNames(names, constants2);
-        (_a3 = this.catch) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names, constants2);
-        (_b = this.finally) === null || _b === void 0 ? void 0 : _b.optimizeNames(names, constants2);
+        super.optimizeNames(names2, constants2);
+        (_a3 = this.catch) === null || _a3 === void 0 ? void 0 : _a3.optimizeNames(names2, constants2);
+        (_b = this.finally) === null || _b === void 0 ? void 0 : _b.optimizeNames(names2, constants2);
         return this;
       }
       get names() {
-        const names = super.names;
+        const names2 = super.names;
         if (this.catch)
-          addNames(names, this.catch.names);
+          addNames(names2, this.catch.names);
         if (this.finally)
-          addNames(names, this.finally.names);
-        return names;
+          addNames(names2, this.finally.names);
+        return names2;
       }
     };
     var Catch = class extends BlockNode {
@@ -30573,11 +30574,11 @@ var require_codegen = __commonJS({
       // returns code for object literal for the passed argument list of key-value pairs
       object(...keyValues) {
         const code = ["{"];
-        for (const [key2, value] of keyValues) {
+        for (const [key3, value] of keyValues) {
           if (code.length > 1)
             code.push(",");
-          code.push(key2);
-          if (key2 !== value || this.opts.es5) {
+          code.push(key3);
+          if (key3 !== value || this.opts.es5) {
             code.push(":");
             (0, code_1.addCodeArg)(code, value);
           }
@@ -30761,15 +30762,15 @@ var require_codegen = __commonJS({
       }
     };
     exports.CodeGen = CodeGen;
-    function addNames(names, from) {
+    function addNames(names2, from) {
       for (const n in from)
-        names[n] = (names[n] || 0) + (from[n] || 0);
-      return names;
+        names2[n] = (names2[n] || 0) + (from[n] || 0);
+      return names2;
     }
-    function addExprNames(names, from) {
-      return from instanceof code_1._CodeOrName ? addNames(names, from.names) : names;
+    function addExprNames(names2, from) {
+      return from instanceof code_1._CodeOrName ? addNames(names2, from.names) : names2;
     }
-    function optimizeExpr(expr, names, constants2) {
+    function optimizeExpr(expr, names2, constants2) {
       if (expr instanceof code_1.Name)
         return replaceName(expr);
       if (!canOptimize(expr))
@@ -30785,18 +30786,18 @@ var require_codegen = __commonJS({
       }, []));
       function replaceName(n) {
         const c = constants2[n.str];
-        if (c === void 0 || names[n.str] !== 1)
+        if (c === void 0 || names2[n.str] !== 1)
           return n;
-        delete names[n.str];
+        delete names2[n.str];
         return c;
       }
       function canOptimize(e) {
-        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants2[c.str] !== void 0);
+        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names2[c.str] === 1 && constants2[c.str] !== void 0);
       }
     }
-    function subtractNames(names, from) {
+    function subtractNames(names2, from) {
       for (const n in from)
-        names[n] = (names[n] || 0) - (from[n] || 0);
+        names2[n] = (names2[n] || 0) - (from[n] || 0);
     }
     function not(x) {
       return typeof x == "boolean" || typeof x == "number" || x === null ? !x : (0, code_1._)`!${par(x)}`;
@@ -30852,17 +30853,17 @@ var require_util7 = __commonJS({
       if (typeof schema === "boolean")
         return;
       const rules = self.RULES.keywords;
-      for (const key2 in schema) {
-        if (!rules[key2])
-          checkStrictMode(it, `unknown keyword: "${key2}"`);
+      for (const key3 in schema) {
+        if (!rules[key3])
+          checkStrictMode(it, `unknown keyword: "${key3}"`);
       }
     }
     exports.checkUnknownRules = checkUnknownRules;
     function schemaHasRules(schema, rules) {
       if (typeof schema == "boolean")
         return !schema;
-      for (const key2 in schema)
-        if (rules[key2])
+      for (const key3 in schema)
+        if (rules[key3])
           return true;
       return false;
     }
@@ -30870,8 +30871,8 @@ var require_util7 = __commonJS({
     function schemaHasRulesButRef(schema, RULES) {
       if (typeof schema == "boolean")
         return !schema;
-      for (const key2 in schema)
-        if (key2 !== "$ref" && RULES.all[key2])
+      for (const key3 in schema)
+        if (key3 !== "$ref" && RULES.all[key3])
           return true;
       return false;
     }
@@ -30994,7 +30995,7 @@ var require_names = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
-    var names = {
+    var names2 = {
       // validation function arguments
       data: new codegen_1.Name("data"),
       // data passed to validation function
@@ -31023,7 +31024,7 @@ var require_names = __commonJS({
       jsonLen: new codegen_1.Name("jsonLen"),
       jsonPart: new codegen_1.Name("jsonPart")
     };
-    exports.default = names;
+    exports.default = names2;
   }
 });
 
@@ -31449,8 +31450,8 @@ var require_defaults = __commonJS({
     function assignDefaults(it, ty) {
       const { properties, items } = it.schema;
       if (ty === "object" && properties) {
-        for (const key2 in properties) {
-          assignDefault(it, key2, properties[key2].default);
+        for (const key3 in properties) {
+          assignDefault(it, key3, properties[key3].default);
         }
       } else if (ty === "array" && Array.isArray(items)) {
         items.forEach((sch, i) => assignDefault(it, i, sch.default));
@@ -31834,8 +31835,8 @@ var require_fast_deep_equal = __commonJS({
         for (i = length; i-- !== 0; )
           if (!Object.prototype.hasOwnProperty.call(b, keys[i])) return false;
         for (i = length; i-- !== 0; ) {
-          var key2 = keys[i];
-          if (!equal(a[key2], b[key2])) return false;
+          var key3 = keys[i];
+          if (!equal(a[key3], b[key3])) return false;
         }
         return true;
       }
@@ -31907,20 +31908,20 @@ var require_json_schema_traverse = __commonJS({
     function _traverse(opts, pre, post, schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex) {
       if (schema && typeof schema == "object" && !Array.isArray(schema)) {
         pre(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
-        for (var key2 in schema) {
-          var sch = schema[key2];
+        for (var key3 in schema) {
+          var sch = schema[key3];
           if (Array.isArray(sch)) {
-            if (key2 in traverse.arrayKeywords) {
+            if (key3 in traverse.arrayKeywords) {
               for (var i = 0; i < sch.length; i++)
-                _traverse(opts, pre, post, sch[i], jsonPtr + "/" + key2 + "/" + i, rootSchema, jsonPtr, key2, schema, i);
+                _traverse(opts, pre, post, sch[i], jsonPtr + "/" + key3 + "/" + i, rootSchema, jsonPtr, key3, schema, i);
             }
-          } else if (key2 in traverse.propsKeywords) {
+          } else if (key3 in traverse.propsKeywords) {
             if (sch && typeof sch == "object") {
               for (var prop in sch)
-                _traverse(opts, pre, post, sch[prop], jsonPtr + "/" + key2 + "/" + escapeJsonPtr(prop), rootSchema, jsonPtr, key2, schema, prop);
+                _traverse(opts, pre, post, sch[prop], jsonPtr + "/" + key3 + "/" + escapeJsonPtr(prop), rootSchema, jsonPtr, key3, schema, prop);
             }
-          } else if (key2 in traverse.keywords || opts.allKeys && !(key2 in traverse.skipKeywords)) {
-            _traverse(opts, pre, post, sch, jsonPtr + "/" + key2, rootSchema, jsonPtr, key2, schema);
+          } else if (key3 in traverse.keywords || opts.allKeys && !(key3 in traverse.skipKeywords)) {
+            _traverse(opts, pre, post, sch, jsonPtr + "/" + key3, rootSchema, jsonPtr, key3, schema);
           }
         }
         post(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
@@ -31977,10 +31978,10 @@ var require_resolve = __commonJS({
       "$dynamicAnchor"
     ]);
     function hasRef(schema) {
-      for (const key2 in schema) {
-        if (REF_KEYWORDS.has(key2))
+      for (const key3 in schema) {
+        if (REF_KEYWORDS.has(key3))
           return true;
-        const sch = schema[key2];
+        const sch = schema[key3];
         if (Array.isArray(sch) && sch.some(hasRef))
           return true;
         if (typeof sch == "object" && hasRef(sch))
@@ -31990,14 +31991,14 @@ var require_resolve = __commonJS({
     }
     function countKeys(schema) {
       let count = 0;
-      for (const key2 in schema) {
-        if (key2 === "$ref")
+      for (const key3 in schema) {
+        if (key3 === "$ref")
           return Infinity;
         count++;
-        if (SIMPLE_INLINED.has(key2))
+        if (SIMPLE_INLINED.has(key3))
           continue;
-        if (typeof schema[key2] == "object") {
-          (0, util_1.eachItem)(schema[key2], (sch) => count += countKeys(sch));
+        if (typeof schema[key3] == "object") {
+          (0, util_1.eachItem)(schema[key3], (sch) => count += countKeys(sch));
         }
         if (count === Infinity)
           return Infinity;
@@ -32186,8 +32187,8 @@ var require_validate = __commonJS({
     function schemaCxtHasRules({ schema, self }) {
       if (typeof schema == "boolean")
         return !schema;
-      for (const key2 in schema)
-        if (self.RULES.all[key2])
+      for (const key3 in schema)
+        if (self.RULES.all[key3])
           return true;
       return false;
     }
@@ -34282,7 +34283,7 @@ var require_core = __commonJS({
         }
       }
       // Adds schema to the instance
-      addSchema(schema, key2, _meta, _validateSchema = this.opts.validateSchema) {
+      addSchema(schema, key3, _meta, _validateSchema = this.opts.validateSchema) {
         if (Array.isArray(schema)) {
           for (const sch of schema)
             this.addSchema(sch, void 0, _meta, _validateSchema);
@@ -34296,15 +34297,15 @@ var require_core = __commonJS({
             throw new Error(`schema ${schemaId} must be string`);
           }
         }
-        key2 = (0, resolve_1.normalizeId)(key2 || id);
-        this._checkUnique(key2);
-        this.schemas[key2] = this._addSchema(schema, _meta, key2, _validateSchema, true);
+        key3 = (0, resolve_1.normalizeId)(key3 || id);
+        this._checkUnique(key3);
+        this.schemas[key3] = this._addSchema(schema, _meta, key3, _validateSchema, true);
         return this;
       }
       // Add schema that will be used to validate other schemas
       // options in META_IGNORE_OPTIONS are alway set to false
-      addMetaSchema(schema, key2, _validateSchema = this.opts.validateSchema) {
-        this.addSchema(schema, key2, true, _validateSchema);
+      addMetaSchema(schema, key3, _validateSchema = this.opts.validateSchema) {
+        this.addSchema(schema, key3, true, _validateSchema);
         return this;
       }
       //  Validate schema against its meta-schema
@@ -34460,14 +34461,14 @@ var require_core = __commonJS({
           let keywords = metaSchema;
           for (const seg of segments)
             keywords = keywords[seg];
-          for (const key2 in rules) {
-            const rule = rules[key2];
+          for (const key3 in rules) {
+            const rule = rules[key3];
             if (typeof rule != "object")
               continue;
             const { $data } = rule.definition;
-            const schema = keywords[key2];
+            const schema = keywords[key3];
             if ($data && schema)
-              keywords[key2] = schemaOrData(schema);
+              keywords[key3] = schemaOrData(schema);
           }
         }
         return metaSchema;
@@ -34540,10 +34541,10 @@ var require_core = __commonJS({
     Ajv2.MissingRefError = ref_error_1.default;
     exports.default = Ajv2;
     function checkOptions(checkOpts, options, msg, log = "error") {
-      for (const key2 in checkOpts) {
-        const opt = key2;
+      for (const key3 in checkOpts) {
+        const opt = key3;
         if (opt in options)
-          this.logger[log](`${msg}: option ${key2}. ${checkOpts[opt]}`);
+          this.logger[log](`${msg}: option ${key3}. ${checkOpts[opt]}`);
       }
     }
     function getSchEnv(keyRef) {
@@ -34557,8 +34558,8 @@ var require_core = __commonJS({
       if (Array.isArray(optsSchemas))
         this.addSchema(optsSchemas);
       else
-        for (const key2 in optsSchemas)
-          this.addSchema(optsSchemas[key2], key2);
+        for (const key3 in optsSchemas)
+          this.addSchema(optsSchemas[key3], key3);
     }
     function addInitialFormats() {
       for (const name in this.opts.formats) {
@@ -35606,11 +35607,11 @@ var require_dependencies = __commonJS({
     function splitDependencies({ schema }) {
       const propertyDeps = {};
       const schemaDeps = {};
-      for (const key2 in schema) {
-        if (key2 === "__proto__")
+      for (const key3 in schema) {
+        if (key3 === "__proto__")
           continue;
-        const deps = Array.isArray(schema[key2]) ? propertyDeps : schemaDeps;
-        deps[key2] = schema[key2];
+        const deps = Array.isArray(schema[key3]) ? propertyDeps : schemaDeps;
+        deps[key3] = schema[key3];
       }
       return [propertyDeps, schemaDeps];
     }
@@ -35687,13 +35688,13 @@ var require_propertyNames = __commonJS({
         if ((0, util_1.alwaysValidSchema)(it, schema))
           return;
         const valid = gen.name("valid");
-        gen.forIn("key", data, (key2) => {
-          cxt.setParams({ propertyName: key2 });
+        gen.forIn("key", data, (key3) => {
+          cxt.setParams({ propertyName: key3 });
           cxt.subschema({
             keyword: "propertyNames",
-            data: key2,
+            data: key3,
             dataTypes: ["string"],
-            propertyName: key2,
+            propertyName: key3,
             compositeRule: true
           }, valid);
           gen.if((0, codegen_1.not)(valid), () => {
@@ -35742,38 +35743,38 @@ var require_additionalProperties = __commonJS({
         checkAdditionalProperties();
         cxt.ok((0, codegen_1._)`${errsCount} === ${names_1.default.errors}`);
         function checkAdditionalProperties() {
-          gen.forIn("key", data, (key2) => {
+          gen.forIn("key", data, (key3) => {
             if (!props.length && !patProps.length)
-              additionalPropertyCode(key2);
+              additionalPropertyCode(key3);
             else
-              gen.if(isAdditional(key2), () => additionalPropertyCode(key2));
+              gen.if(isAdditional(key3), () => additionalPropertyCode(key3));
           });
         }
-        function isAdditional(key2) {
+        function isAdditional(key3) {
           let definedProp;
           if (props.length > 8) {
             const propsSchema = (0, util_1.schemaRefOrVal)(it, parentSchema.properties, "properties");
-            definedProp = (0, code_1.isOwnProperty)(gen, propsSchema, key2);
+            definedProp = (0, code_1.isOwnProperty)(gen, propsSchema, key3);
           } else if (props.length) {
-            definedProp = (0, codegen_1.or)(...props.map((p) => (0, codegen_1._)`${key2} === ${p}`));
+            definedProp = (0, codegen_1.or)(...props.map((p) => (0, codegen_1._)`${key3} === ${p}`));
           } else {
             definedProp = codegen_1.nil;
           }
           if (patProps.length) {
-            definedProp = (0, codegen_1.or)(definedProp, ...patProps.map((p) => (0, codegen_1._)`${(0, code_1.usePattern)(cxt, p)}.test(${key2})`));
+            definedProp = (0, codegen_1.or)(definedProp, ...patProps.map((p) => (0, codegen_1._)`${(0, code_1.usePattern)(cxt, p)}.test(${key3})`));
           }
           return (0, codegen_1.not)(definedProp);
         }
-        function deleteAdditional(key2) {
-          gen.code((0, codegen_1._)`delete ${data}[${key2}]`);
+        function deleteAdditional(key3) {
+          gen.code((0, codegen_1._)`delete ${data}[${key3}]`);
         }
-        function additionalPropertyCode(key2) {
+        function additionalPropertyCode(key3) {
           if (opts.removeAdditional === "all" || opts.removeAdditional && schema === false) {
-            deleteAdditional(key2);
+            deleteAdditional(key3);
             return;
           }
           if (schema === false) {
-            cxt.setParams({ additionalProperty: key2 });
+            cxt.setParams({ additionalProperty: key3 });
             cxt.error();
             if (!allErrors)
               gen.break();
@@ -35782,22 +35783,22 @@ var require_additionalProperties = __commonJS({
           if (typeof schema == "object" && !(0, util_1.alwaysValidSchema)(it, schema)) {
             const valid = gen.name("valid");
             if (opts.removeAdditional === "failing") {
-              applyAdditionalSchema(key2, valid, false);
+              applyAdditionalSchema(key3, valid, false);
               gen.if((0, codegen_1.not)(valid), () => {
                 cxt.reset();
-                deleteAdditional(key2);
+                deleteAdditional(key3);
               });
             } else {
-              applyAdditionalSchema(key2, valid);
+              applyAdditionalSchema(key3, valid);
               if (!allErrors)
                 gen.if((0, codegen_1.not)(valid), () => gen.break());
             }
           }
         }
-        function applyAdditionalSchema(key2, valid, errors) {
+        function applyAdditionalSchema(key3, valid, errors) {
           const subschema = {
             keyword: "additionalProperties",
-            dataProp: key2,
+            dataProp: key3,
             dataPropType: util_1.Type.Str
           };
           if (errors === false) {
@@ -35922,19 +35923,19 @@ var require_patternProperties = __commonJS({
           }
         }
         function validateProperties(pat) {
-          gen.forIn("key", data, (key2) => {
-            gen.if((0, codegen_1._)`${(0, code_1.usePattern)(cxt, pat)}.test(${key2})`, () => {
+          gen.forIn("key", data, (key3) => {
+            gen.if((0, codegen_1._)`${(0, code_1.usePattern)(cxt, pat)}.test(${key3})`, () => {
               const alwaysValid = alwaysValidPatterns.includes(pat);
               if (!alwaysValid) {
                 cxt.subschema({
                   keyword: "patternProperties",
                   schemaProp: pat,
-                  dataProp: key2,
+                  dataProp: key3,
                   dataPropType: util_2.Type.Str
                 }, valid);
               }
               if (it.opts.unevaluated && props !== true) {
-                gen.assign((0, codegen_1._)`${props}[${key2}]`, true);
+                gen.assign((0, codegen_1._)`${props}[${key3}]`, true);
               } else if (!alwaysValid && !it.allErrors) {
                 gen.if((0, codegen_1.not)(valid), () => gen.break());
               }
@@ -37074,7 +37075,7 @@ var require_content_type = __commonJS({
       }
       var obj = new ContentType(type.toLowerCase());
       if (index !== -1) {
-        var key2;
+        var key3;
         var match;
         var value;
         PARAM_REGEXP.lastIndex = index;
@@ -37083,7 +37084,7 @@ var require_content_type = __commonJS({
             throw new TypeError("invalid parameter format");
           }
           index += match[0].length;
-          key2 = match[1].toLowerCase();
+          key3 = match[1].toLowerCase();
           value = match[2];
           if (value.charCodeAt(0) === 34) {
             value = value.slice(1, -1);
@@ -37091,7 +37092,7 @@ var require_content_type = __commonJS({
               value = value.replace(QESC_REGEXP, "$1");
             }
           }
-          obj.parameters[key2] = value;
+          obj.parameters[key3] = value;
         }
         if (index !== header.length) {
           throw new TypeError("invalid parameter format");
@@ -39079,8 +39080,8 @@ function resolveDocumentType(input2) {
     }
     return byCode;
   }
-  const key2 = String(input2).trim().toLowerCase().replace(/\s+/g, "-");
-  const canonical = ALIASES[key2] ?? ALIASES[key2.replace(/-/g, "")] ?? key2;
+  const key3 = String(input2).trim().toLowerCase().replace(/\s+/g, "-");
+  const canonical = ALIASES[key3] ?? ALIASES[key3.replace(/-/g, "")] ?? key3;
   const byName = DOCUMENT_TYPES.find((d) => d.name === canonical);
   if (!byName) {
     throw new Error(
@@ -39971,7 +39972,7 @@ function isJapanInvoice(invoiceDoc, company) {
 }
 
 // src/core/format/renderInvoiceHtml.ts
-var passthroughT = (key2) => typeof key2 === "string" ? key2 : "";
+var passthroughT = (key3) => typeof key3 === "string" ? key3 : "";
 async function renderInvoiceHtml(invoiceDoc, company) {
   const { InvoiceCompatHtml, InvoiceCompatJapanHtml } = await import("./chunks/index.modern-X2BHH3HW.js");
   const render = isJapanInvoice(invoiceDoc, company) ? InvoiceCompatJapanHtml : InvoiceCompatHtml;
@@ -40061,19 +40062,19 @@ async function inlineRemoteImages(html, opts = {}) {
     running += img.bytes;
     toInline.push(img);
   }
-  let out = html;
+  let out3 = html;
   for (const { url: url2, dataUri } of toInline) {
-    out = out.split(url2).join(dataUri);
+    out3 = out3.split(url2).join(dataUri);
   }
-  return { html: out, inlined: toInline.length, failed, skipped };
+  return { html: out3, inlined: toInline.length, failed, skipped };
 }
 function escapeNonAscii(text2) {
-  let out = "";
+  let out3 = "";
   for (const ch of text2) {
     const cp = ch.codePointAt(0);
-    out += cp > 127 ? `&#${cp};` : ch;
+    out3 += cp > 127 ? `&#${cp};` : ch;
   }
-  return out;
+  return out3;
 }
 function toEmbeddableFragment(html) {
   const STYLE_RE = /<style[\s\S]*?<\/style>/gi;
@@ -40137,13 +40138,13 @@ function sweepTempRenders(opts = {}) {
   const maxAgeMs = opts.maxAgeMs ?? TEMP_RENDER_MAX_AGE_MS;
   const cutoff = Date.now() - maxAgeMs;
   let removed = 0;
-  let names;
+  let names2;
   try {
-    names = readdirSync(dir);
+    names2 = readdirSync(dir);
   } catch {
     return 0;
   }
-  for (const name of names) {
+  for (const name of names2) {
     if (!RENDER_FILE.test(name)) continue;
     const path11 = join(dir, name);
     if (opts.keep && path11 === opts.keep) continue;
@@ -42193,9 +42194,9 @@ function findItemIndex(items, match, flag) {
   const normalized = match.trim().toLowerCase();
   const hits = items.map((item, idx) => ({ item, idx })).filter(({ item }) => String(item["name"] ?? "").toLowerCase() === normalized);
   if (hits.length === 0) {
-    const names = items.map((i, n) => `  ${n + 1}. ${String(i["name"])}`).join("\n");
+    const names2 = items.map((i, n) => `  ${n + 1}. ${String(i["name"])}`).join("\n");
     throw new Error(`${flag}: no line item named "${match}". Current items:
-${names}`);
+${names2}`);
   }
   if (hits.length > 1) {
     throw new Error(
@@ -42205,19 +42206,19 @@ ${names}`);
   return hits[0].idx;
 }
 function applyLineItemEdits(items, edits) {
-  const out = [...items];
+  const out3 = [...items];
   for (const match of edits.remove ?? []) {
-    out.splice(findItemIndex(out, match, "--remove-item"), 1);
+    out3.splice(findItemIndex(out3, match, "--remove-item"), 1);
   }
   for (const patch of edits.set ?? []) {
-    const idx = findItemIndex(out, String(patch["_id"] ?? patch["name"]), "--set-item");
-    const merged = { ...out[idx], ...patch };
+    const idx = findItemIndex(out3, String(patch["_id"] ?? patch["name"]), "--set-item");
+    const merged = { ...out3[idx], ...patch };
     if (patch["total"] == null && (patch["price"] != null || patch["quantity"] != null)) {
       merged.total = (Number(merged.price) || 0) * (Number(merged.quantity) || 0);
     }
-    out[idx] = merged;
+    out3[idx] = merged;
   }
-  return out;
+  return out3;
 }
 
 // src/usecases/invoice/planScheduleChange.ts
@@ -43095,11 +43096,11 @@ async function companyCurrency(companyId) {
   if (known) return known;
   const id = companyId ?? getDefaultCompany();
   if (!id) return null;
-  const key2 = `${getToken() ?? ""}|${id}`;
-  const inFlight = currencyLookups.get(key2);
+  const key3 = `${getToken() ?? ""}|${id}`;
+  const inFlight = currencyLookups.get(key3);
   if (inFlight) return inFlight;
-  const lookup = getCompanyRenderContext(id).then((company) => company?.currency ?? null, () => null).finally(() => currencyLookups.delete(key2));
-  currencyLookups.set(key2, lookup);
+  const lookup = getCompanyRenderContext(id).then((company) => company?.currency ?? null, () => null).finally(() => currencyLookups.delete(key3));
+  currencyLookups.set(key3, lookup);
   return lookup;
 }
 var currencyLookups = /* @__PURE__ */ new Map();
@@ -43228,11 +43229,11 @@ function enteredSince(startDay) {
 }
 var invoicedReads = /* @__PURE__ */ new Map();
 function readInvoicedBetween(startDay, endDay, companyId, docType = 1) {
-  const key2 = [getToken() ?? "", companyId ?? getDefaultCompany() ?? "", startDay, endDay, docType].join("|");
-  const inFlight = invoicedReads.get(key2);
+  const key3 = [getToken() ?? "", companyId ?? getDefaultCompany() ?? "", startDay, endDay, docType].join("|");
+  const inFlight = invoicedReads.get(key3);
   if (inFlight) return inFlight;
-  const read = readInvoiced(startDay, endDay, companyId, docType).finally(() => invoicedReads.delete(key2));
-  invoicedReads.set(key2, read);
+  const read = readInvoiced(startDay, endDay, companyId, docType).finally(() => invoicedReads.delete(key3));
+  invoicedReads.set(key3, read);
   return read;
 }
 async function readInvoiced(startDay, endDay, companyId, docType) {
@@ -43307,11 +43308,11 @@ var PAID_INVOICES_DETAIL_QUERY = `
 var paidReads = /* @__PURE__ */ new Map();
 var PAID_STATUSES = ["paid", "partialPaid", "overdue"];
 function readPaidBetween(startDay, endDay, companyId, detail = false) {
-  const key2 = [getToken() ?? "", companyId ?? getDefaultCompany() ?? "", startDay, endDay, detail].join("|");
-  const inFlight = paidReads.get(key2);
+  const key3 = [getToken() ?? "", companyId ?? getDefaultCompany() ?? "", startDay, endDay, detail].join("|");
+  const inFlight = paidReads.get(key3);
   if (inFlight) return inFlight;
-  const read = readPaid(startDay, endDay, companyId, detail).finally(() => paidReads.delete(key2));
-  paidReads.set(key2, read);
+  const read = readPaid(startDay, endDay, companyId, detail).finally(() => paidReads.delete(key3));
+  paidReads.set(key3, read);
   return read;
 }
 async function readPaid(startDay, endDay, companyId, detail) {
@@ -43418,20 +43419,20 @@ function invoiceIsForCustomer(invoice, customerId) {
 }
 var sameId = (id) => /^[a-f0-9]{24}$/i.test(id) ? id.toLowerCase() : id;
 function invoiceMatchesCustomer(invoice, filter) {
-  const names = [invoice?.customer, invoice?.customerReference].filter(Boolean).map(
+  const names2 = [invoice?.customer, invoice?.customerReference].filter(Boolean).map(
     (c) => [c.firstName, c.lastName, c.companyName, c.individualCompanyName].filter(Boolean).join(" ")
   );
-  const haystack = `${names.join(" ")} ${customerEmailFromInvoice(invoice) ?? ""}`;
+  const haystack = `${names2.join(" ")} ${customerEmailFromInvoice(invoice) ?? ""}`;
   return haystack.toLowerCase().includes(filter.toLowerCase());
 }
 
 // src/core/format/template.ts
 function renderTemplate(template, vars) {
-  let out = template;
-  for (const [key2, value] of Object.entries(vars)) {
-    out = out.split(`{${key2}}`).join(String(value));
+  let out3 = template;
+  for (const [key3, value] of Object.entries(vars)) {
+    out3 = out3.split(`{${key3}}`).join(String(value));
   }
-  return out;
+  return out3;
 }
 
 // src/usecases/company/getCompanyDateFormat.ts
@@ -43631,8 +43632,8 @@ function reachedCustomers(text2, entries) {
   for (const e of entries) {
     const customerName2 = e.customerName || "Unknown";
     const customerId = e.customerId ?? null;
-    const key2 = customerId ?? `name:${customerName2}`;
-    if (!byKey.has(key2)) byKey.set(key2, { customerId, customerName: customerName2 });
+    const key3 = customerId ?? `name:${customerName2}`;
+    if (!byKey.has(key3)) byKey.set(key3, { customerId, customerName: customerName2 });
   }
   return [...byKey.values()];
 }
@@ -43719,7 +43720,7 @@ async function getRevenueSummary(options) {
       0
     )
   );
-  const key2 = (r) => r.quarter ?? r.week ?? r.month ?? r.year ?? "unknown";
+  const key3 = (r) => r.quarter ?? r.week ?? r.month ?? r.year ?? "unknown";
   const buckets = /* @__PURE__ */ new Map();
   const bucket = (period) => {
     let b = buckets.get(period);
@@ -43732,7 +43733,7 @@ async function getRevenueSummary(options) {
     invoicedAmount += amount;
     bucket(bucketOf(calendarDate(inv.date), cycle)).invoiced += amount;
   }
-  for (const r of data?.totalPaidMetrics ?? []) bucket(key2(r)).paid = r?.total?.amount || 0;
+  for (const r of data?.totalPaidMetrics ?? []) bucket(key3(r)).paid = r?.total?.amount || 0;
   return {
     period: { start: options.start, end: options.end, cycle },
     invoiced: {
@@ -43789,9 +43790,9 @@ function rankPage(rows, options) {
 }
 var invoiceAmount = (inv) => Number(inv.total) || 0;
 var invoicedTotal = (invoices) => invoices.reduce((s, inv) => s + invoiceAmount(inv), 0);
-function tally(map2, key2, init, add) {
-  let v = map2.get(key2);
-  if (!v) map2.set(key2, v = init());
+function tally(map2, key3, init, add) {
+  let v = map2.get(key3);
+  if (!v) map2.set(key3, v = init());
   add(v);
 }
 
@@ -43803,9 +43804,9 @@ async function getCustomersRank(options) {
       const byCustomer = /* @__PURE__ */ new Map();
       for (const inv of invoices) {
         const customer = inv.customer ?? inv.customerReference ?? {};
-        const key2 = String(customer["_id"] ?? customerName(customer, { fallback: "" }));
+        const key3 = String(customer["_id"] ?? customerName(customer, { fallback: "" }));
         const amount = invoiceAmount(inv);
-        tally(byCustomer, key2, () => ({ customer, total: { count: 0, amount: 0 } }), (row) => {
+        tally(byCustomer, key3, () => ({ customer, total: { count: 0, amount: 0 } }), (row) => {
           row.total.count++;
           row.total.amount = round2(row.total.amount + amount);
         });
@@ -43828,10 +43829,10 @@ async function getItemsRank(options) {
         for (const line2 of inv.items ?? []) {
           const name = String(line2?.name ?? "").trim();
           if (!name) continue;
-          const key2 = line2._id ? `id:${line2._id}` : `name:${name.toLowerCase()}`;
+          const key3 = line2._id ? `id:${line2._id}` : `name:${name.toLowerCase()}`;
           tally(
             byItem,
-            key2,
+            key3,
             () => ({
               item: {
                 _id: line2._id ?? null,
@@ -44994,6 +44995,35 @@ var recurringCommand = new Command("recurring").description("Repeating invoices 
 // src/commands/invoice/index.ts
 var invoiceCommand = new Command("invoice").description("Manage invoices").addCommand(listCommand).addCommand(countCommand).addCommand(getCommand).addCommand(previewCommand).addCommand(createCommand2).addCommand(createFromProposalCommand).addCommand(duplicateCommand).addCommand(updateCommand).addCommand(deleteCommand).addCommand(sendCommand).addCommand(sendReceiptCommand).addCommand(markPaidCommand).addCommand(voidCommand).addCommand(remindCommand).addCommand(collectionsCommand).addCommand(attachPhotoCommand).addCommand(recurringCommand);
 
+// src/usecases/customer/listCompanyPeople.ts
+var SEARCH_COMPANY_PEOPLE_QUERY = `
+  query SearchCompanyPeople($filter: SearchCustomersV2FilterInput, $paginate: SearchPaginateInput) {
+    searchCustomersV2(type: people, filter: $filter, paginate: $paginate) {
+      items {
+        _id
+        firstName
+        lastName
+        email
+        jobTitle
+      }
+      pageInfo {${PAGE_INFO_FIELDS}      }
+    }
+  }
+`;
+async function listCompanyPeople(parentCustomerId, options = {}) {
+  const { page = 1, perPage = 15, companyId } = options;
+  return bookipiGraphql({
+    query: SEARCH_COMPANY_PEOPLE_QUERY,
+    variables: {
+      filter: {
+        filters: [{ fid: "parentCustomer", op: "is", values: [parentCustomerId] }]
+      },
+      paginate: { fetchAll: false, page, perPage }
+    },
+    ...companyId ? { companyId } : {}
+  });
+}
+
 // src/core/formatters/CustomerFormatter.ts
 var CustomerFormatter = class extends BaseFormatter {
   registry;
@@ -45013,9 +45043,36 @@ var CustomerFormatter = class extends BaseFormatter {
         data.searchCustomers.items,
         data.searchCustomers.pageInfo
       );
+    } else if (Array.isArray(data.searchCustomersV2?.items)) {
+      return this.formatPeople(
+        data.searchCustomersV2.items,
+        data.searchCustomersV2.pageInfo
+      );
     } else {
       return this.formatSingle(data);
     }
+  }
+  formatPeople(people, meta3) {
+    let output2 = `# People (${people.length} found)
+`;
+    if (people.length === 0) {
+      output2 += "\nNo people found.\n";
+      return output2;
+    }
+    const rows = people.map((person) => [
+      this.registry.register("c", person._id || "unknown"),
+      customerName(person),
+      person.email || "N/A",
+      person.jobTitle || "N/A"
+    ]);
+    output2 += "\n";
+    output2 += this.createTable(["Handle", "Name", "Email", "Role"], rows);
+    if (meta3) {
+      output2 += `
+Page ${meta3.currentPage} of ${meta3.pageCount} (${meta3.itemCount} total)
+`;
+    }
+    return output2;
   }
   formatSingle(customer) {
     const customerId = customer._id || "unknown";
@@ -45117,10 +45174,13 @@ Page ${meta3.currentPage} of ${meta3.pageCount} (${meta3.itemCount} total)
 };
 
 // src/commands/customer/list.ts
-var listCommand2 = new Command("list").description("List customers").option("--search <query>", "Search customers by name, email, or company").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "15").option("--sort <field>", "Sort order", "createdAt_desc").option("--json", "Output raw JSON instead of formatted").action(
+var listCommand2 = new Command("list").description("List customers").option("--search <query>", "Search customers by name, email, or company").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "15").option("--parent <customer>", "List the people at this company customer (ID, handle, or name) instead").option("--sort <field>", "Sort order", "createdAt_desc").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const { page, perPage } = parsePaging(opts);
-    const data = await listCustomers({
+    const data = opts.parent ? await listCompanyPeople(await resolveCustomerId(opts.parent), {
+      page,
+      perPage
+    }) : await listCustomers({
       search: opts.search,
       page,
       perPage,
@@ -45303,6 +45363,7 @@ function unwrapRemoveMany(value) {
 var CUSTOMERS_REMOVE_MANY_MUTATION = `
   mutation CustomersRemoveMany($filter: CompatRemoveOnecustomersInput!) {
     customersRemoveMany(filter: $filter) {
+      undoToken
       records {
         recordId
         record {
@@ -45327,7 +45388,7 @@ async function deleteCustomer(id) {
     data.customersRemoveMany?.records
   );
   if (!removed) throw new Error(`Customer not found: ${id}`);
-  return removed.record ?? { _id: removed.recordId };
+  return { ...removed.record ?? { _id: removed.recordId }, undoToken: data.customersRemoveMany?.undoToken ?? null };
 }
 
 // src/commands/customer/delete.ts
@@ -45342,7 +45403,7 @@ var deleteCommand2 = new Command("delete").description("Delete a customer by ID 
     } else {
       const fullName = [record2.firstName, record2.lastName].filter(Boolean).join(" ").trim();
       const label = record2.companyName || fullName || record2.individualCompanyName || record2._id || resolvedId;
-      console.log(`\u2705 Customer moved to trash: ${label}`);
+      console.log(`\u2705 Customer moved to trash: ${label}${record2.undoToken ? `. Undo: bookipi customer undo ${record2.undoToken}` : ""}`);
     }
   })
 );
@@ -45866,8 +45927,267 @@ var customerNotesCommand = new Command("notes").description("List notes on a cus
   })
 );
 
+// src/usecases/customer/customerWrites.ts
+import { readFile } from "node:fs/promises";
+import { extname } from "node:path";
+
+// src/usecases/deal/setTags.ts
+var SET_TAGGED_OBJECT_TAGS_MUTATION = `
+  mutation ProfileCrmSetTaggedObjectTags(
+    $type: TaggedObjectType!
+    $objectId: MongoID!
+    $tags: [TaggedObjectTagInput!]!
+  ) {
+    setTaggedObjectTags(type: $type, objectId: $objectId, tags: $tags) {
+      statusCode
+      message
+    }
+  }
+`;
+async function setDealTags(dealId, tags) {
+  return setObjectTags("projectPipeline", dealId, tags);
+}
+async function setObjectTags(type, objectId, tags) {
+  const data = await bookipiGraphql({
+    query: SET_TAGGED_OBJECT_TAGS_MUTATION,
+    variables: { type, objectId, tags }
+  });
+  const result = data?.setTaggedObjectTags;
+  if (!result || result.statusCode !== void 0 && result.statusCode >= 400) {
+    throw new Error(`Failed to set tags: ${result?.message ?? "no response from server"}`);
+  }
+}
+
+// src/usecases/lead/leadBulk.ts
+var ID = /^[0-9a-f]{24}$/i;
+var TAG_COLOR = "#6366F1";
+var MAX_BULK_LEADS = 200;
+var key = (name) => name.trim().toLowerCase();
+var names = (values) => [...new Map(values.map((v) => v.trim()).filter(Boolean).map((v) => [key(v), v])).values()];
+var TAGS_QUERY = `
+  query CrmTagsList($filter: FilterFindManytagsInput, $perPage: Int) {
+    tagsPagination(filter: $filter, perPage: $perPage) { items { _id color name } }
+  }
+`;
+var REMOVE_TAGS_MUTATION = `
+  mutation RemoveObjectTags($type: TaggedObjectType!, $objectId: MongoID!, $tagIds: [MongoID!]!) {
+    removeTaggedObjectTags(type: $type, objectId: $objectId, tagIds: $tagIds) { message statusCode }
+  }
+`;
+var UPDATE_MANY_MUTATION = `
+  mutation CrmLeadsUpdateMany($leadIds: [MongoID!]!, $record: CrmLeadsUpdateManyRecordInput!) {
+    crmLeadsUpdateMany(leadIds: $leadIds, record: $record) { updatedIds skippedIds failed { id reason } undoToken }
+  }
+`;
+var UNDO_MUTATION = `
+  mutation CrmLeadsUndoOperations($undoToken: String!) {
+    crmLeadsUndoOperations(undoToken: $undoToken) { restoredCount failedIds }
+  }
+`;
+var CREATE_CUSTOMER_MUTATION = `
+  mutation CrmCustomerCreateFromLeadV2($record: CompatCreateOnecustomersInput!) {
+    customersCreateOne(record: $record) { recordId }
+  }
+`;
+async function catalogue() {
+  const data = await bookipiGraphql({ query: TAGS_QUERY, variables: { filter: { companyId: requireCompanyId() }, perPage: 500 } });
+  const items = data?.tagsPagination?.items ?? [];
+  return new Map(items.map((tag) => [key(tag.name), tag]));
+}
+async function tagObject(type, id, input2) {
+  if (!ID.test(id)) throw new Error(`${type === "lead" ? "Lead" : "Customer"} not found: ${id}`);
+  const remove = names(input2.remove ?? []);
+  const tags = input2.tags && names(input2.tags);
+  if (!remove.length && !tags?.length) throw new Error("Nothing to change: pass --tag or --remove.");
+  const known = await catalogue();
+  const changed = [];
+  if (remove.length) {
+    const missing = remove.filter((name) => !known.has(key(name)));
+    if (missing.length) throw new Error(`Couldn't find ${missing.join(", ")} in Bookipi's tags.`);
+    const data = await bookipiGraphql({ query: REMOVE_TAGS_MUTATION, variables: { type, objectId: id, tagIds: remove.map((name) => known.get(key(name))._id) } });
+    const result = data?.removeTaggedObjectTags;
+    if (!result || result.statusCode != null && result.statusCode >= 300) throw new Error(result?.message || "Bookipi did not remove the tag.");
+    changed.push(...remove.map((name) => `-${name}`));
+  }
+  if (tags?.length) {
+    await setObjectTags(type, id, tags.map((name) => ({ name, color: known.get(key(name))?.color || TAG_COLOR })));
+    changed.push(...tags.map((name) => `+${name}`));
+  }
+  return { _id: id, changed };
+}
+var tagLead = (id, input2) => tagObject("lead", id, input2);
+async function updateLeads(ids, input2) {
+  const leadIds = [...new Set(ids)];
+  if (!leadIds.length) throw new Error("Pass at least one lead id.");
+  if (leadIds.length > MAX_BULK_LEADS) throw new Error(`Bookipi updates at most ${MAX_BULK_LEADS} leads at a time.`);
+  const bad = leadIds.find((id) => !ID.test(id));
+  if (bad) throw new Error(`Lead not found: ${bad}`);
+  const addTags = input2.addTags && names(input2.addTags);
+  if (input2.ownerUserId !== void 0 === Boolean(addTags?.length)) throw new Error("Pass either --owner or --add-tag, not both and not neither.");
+  let record2;
+  if (addTags?.length) {
+    const known = await catalogue();
+    record2 = { tagMode: "add", tags: addTags.map((name) => ({ name, color: known.get(key(name))?.color || TAG_COLOR })) };
+  } else {
+    const owner = (input2.ownerUserId ?? "").trim();
+    if (owner && !ID.test(owner)) throw new Error(`Not a user id: ${owner} (see bookipi deal owner list).`);
+    record2 = { ownerUserId: owner || null };
+  }
+  const data = await bookipiGraphql({ query: UPDATE_MANY_MUTATION, variables: { leadIds, record: record2 } });
+  const answer = data?.crmLeadsUpdateMany;
+  if (!answer) throw new Error("Bookipi did not update the leads.");
+  const done = [...answer.updatedIds ?? [], ...answer.skippedIds ?? []].filter((id) => leadIds.includes(id));
+  return { done, failed: (answer.failed ?? []).map((f) => f.reason || f.id || "refused"), undoToken: answer.undoToken ?? null };
+}
+async function undoLeadUpdate(undoToken) {
+  if (!undoToken.trim()) throw new Error("An undo token is required.");
+  const data = await bookipiGraphql({ query: UNDO_MUTATION, variables: { undoToken } });
+  const answer = data?.crmLeadsUndoOperations;
+  if (!answer) throw new Error("Bookipi did not undo the change.");
+  return { failedIds: answer.failedIds ?? [] };
+}
+var CUSTOMER_FIELDS = [
+  "companyName",
+  "firstName",
+  "lastName",
+  "individualCompanyName",
+  "type",
+  "email",
+  "phone",
+  "country",
+  "website",
+  "jobTitle",
+  "linkedInUrl",
+  "photoUrl",
+  "timezone",
+  "leadAutopilotId",
+  "ownerUserId",
+  "source",
+  "parentCustomerId"
+];
+async function createCustomerFromLead(leadId, fields) {
+  if (!ID.test(leadId)) throw new Error(`Lead not found: ${leadId}`);
+  const record2 = { leadId };
+  for (const field of CUSTOMER_FIELDS) {
+    const value = fields[field];
+    if (typeof value === "string" && value.trim()) record2[field] = value.trim();
+  }
+  if (!record2["companyName"]) throw new Error("A customer needs a companyName (a person's is their full name).");
+  const data = await bookipiGraphql({ query: CREATE_CUSTOMER_MUTATION, variables: { record: record2 } });
+  const customerId = data?.customersCreateOne?.recordId;
+  if (!customerId) throw new Error("Bookipi did not create the customer.");
+  return { customerId };
+}
+
+// src/usecases/customer/customerWrites.ts
+var ID2 = /^[0-9a-f]{24}$/i;
+var PHOTO_MAX_BYTES = 5e6;
+var PHOTO_TYPES = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif" };
+var FIELD_TYPES = ["plain_text", "amount", "numeric", "date", "url", "checkbox", "multiple_choice"];
+var tagCustomer = (id, input2) => tagObject("customer", id, input2);
+var UNDO_MUTATION2 = `
+  mutation CustomersUndoOperations($undoToken: String!) {
+    customersUndoOperations(undoToken: $undoToken) { restoredCount }
+  }
+`;
+async function undoCustomerDelete(undoToken) {
+  if (!undoToken.trim()) throw new Error("An undo token is required.");
+  const data = await bookipiGraphql({ query: UNDO_MUTATION2, variables: { undoToken } });
+  const answer = data?.customersUndoOperations;
+  if (!answer) throw new Error("Bookipi did not undo the change.");
+  return { restoredCount: answer.restoredCount ?? 0 };
+}
+var FIELD_MUTATION = `
+  mutation CustomFieldCreate($record: CreateOnecustomFieldsInput!) {
+    customFieldsCreateOne(record: $record) { record { internalName name type options { label value color } } }
+  }
+`;
+async function createCustomerField(input2) {
+  const name = input2.name.trim();
+  if (!name) throw new Error("A custom field needs a name.");
+  if (!FIELD_TYPES.includes(input2.type)) throw new Error(`type must be one of: ${FIELD_TYPES.join(", ")}`);
+  const record2 = { name, type: input2.type, ...input2.options?.length ? { options: input2.options } : {}, parent: "customer" };
+  const data = await bookipiGraphql({ query: FIELD_MUTATION, variables: { record: record2 } });
+  const made = data?.customFieldsCreateOne?.record;
+  if (!made) throw new Error("Bookipi did not make the field.");
+  return made;
+}
+var PHOTO_URL_QUERY = `
+  query CustomerProfilePictureUploadUrl($customerId: MongoID!, $contentType: String!) {
+    getCustomerProfilePictureUploadUrl(customerId: $customerId, contentType: $contentType) { url fields }
+  }
+`;
+var isS3 = (url2) => {
+  try {
+    const { protocol, hostname: hostname3 } = new URL(url2);
+    return protocol === "https:" && hostname3.endsWith(".amazonaws.com");
+  } catch {
+    return false;
+  }
+};
+async function setCustomerPhoto(id, file2) {
+  if (!ID2.test(id)) throw new Error(`Customer not found: ${id}`);
+  const contentType3 = PHOTO_TYPES[extname(file2).toLowerCase()];
+  if (!contentType3) throw new Error("The photo must be a PNG, JPEG, WebP or GIF file.");
+  const bytes = await readFile(file2);
+  if (bytes.length > PHOTO_MAX_BYTES) throw new Error("The photo must be at most 5 MB.");
+  const data = await bookipiGraphql({ query: PHOTO_URL_QUERY, variables: { customerId: id, contentType: contentType3 } });
+  const form = data?.getCustomerProfilePictureUploadUrl;
+  let fields = {};
+  try {
+    fields = form ? JSON.parse(form.fields) : {};
+  } catch {
+  }
+  if (!form || !isS3(form.url) || typeof fields["key"] !== "string") throw new Error("Bookipi gave no place to upload the image.");
+  const upload = new FormData();
+  for (const [name, value] of Object.entries(fields)) if (typeof value === "string") upload.append(name, value);
+  upload.append("file", new Blob([bytes], { type: contentType3 }));
+  const sent = await fetch(form.url, { method: "POST", body: upload, redirect: "error", signal: AbortSignal.timeout(3e4) }).catch(() => void 0);
+  if (!sent?.ok) throw new Error("The image could not be uploaded.");
+  const url2 = `https://s3.amazonaws.com/bookipi/${fields["key"]}`;
+  await updateCustomer(id, { photoUrl: url2 });
+  return { url: url2 };
+}
+
+// src/commands/customer/writes.ts
+var out = (opts, value, text2) => console.log(opts.json ? JSON.stringify(value, null, 2) : text2);
+var tagCommand = new Command("tag").description("Change a customer's tags: --remove drops tags (the only way to clear the last one); --tag sets the whole list the customer ends with").argument("<id>", "Customer ID or handle (@c1)").option("--tag <name>", "The customer's full tag list after the change; repeat for more", collectValues, []).option("--remove <name>", "Remove this tag first; repeat for more", collectValues, []).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const result = await tagCustomer(HandleRegistry.getInstance().resolve(id), { tags: opts.tag.length ? opts.tag : void 0, remove: opts.remove });
+    out(opts, result, `\u2705 Customer tags changed: ${result._id} (${result.changed.join(", ")})`);
+  })
+);
+var undoCommand = new Command("undo").description("Put back customers a `customer delete` removed, with the undo token it printed").argument("<token>", "Undo token").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (token, opts) => {
+    const result = await undoCustomerDelete(token);
+    out(opts, result, `\u2705 Restored ${result.restoredCount} customer(s).`);
+  })
+);
+var photoCommand = new Command("photo").description("Set a customer's photo from an image file (PNG, JPEG, WebP or GIF, at most 5 MB)").argument("<id>", "Customer ID or handle (@c1)").argument("<file>", "Path to the image").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, file2, opts) => {
+    const result = await setCustomerPhoto(HandleRegistry.getInstance().resolve(id), file2);
+    out(opts, result, `\u2705 Customer photo set: ${result.url}`);
+  })
+);
+var fieldCreate = new Command("create").description("Add a custom field to every customer").requiredOption("--name <name>", "The field's name").requiredOption("--type <type>", `One of: ${FIELD_TYPES.join(", ")}`).option("--options <json>", 'multiple_choice choices as JSON: [{"label":"Hot","value":"hot","color":"#FF0000"}]').option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (opts) => {
+    let options;
+    if (opts.options) {
+      try {
+        options = JSON.parse(opts.options);
+      } catch {
+        throw new Error("Invalid JSON provided for --options");
+      }
+      if (!Array.isArray(options)) throw new Error("--options must be a JSON array");
+    }
+    const field = await createCustomerField({ name: opts.name, type: opts.type, ...options ? { options } : {} });
+    out(opts, field, `\u2705 Custom field created: ${field.name} (${field.internalName})`);
+  })
+);
+var fieldCommand = new Command("field").description("Customer custom fields").addCommand(fieldCreate);
+
 // src/commands/customer/index.ts
-var customerCommand = new Command("customer").description("Manage customers").addCommand(listCommand2).addCommand(getCommand2).addCommand(paymentsCommand).addCommand(updateCommand2).addCommand(createCommand3).addCommand(deleteCommand2).addCommand(sendEmailCommand).addCommand(emailsCommand).addCommand(openCommand).addCommand(noteCommand).addCommand(customerNotesCommand);
+var customerCommand = new Command("customer").description("Manage customers").addCommand(listCommand2).addCommand(getCommand2).addCommand(paymentsCommand).addCommand(updateCommand2).addCommand(createCommand3).addCommand(deleteCommand2).addCommand(sendEmailCommand).addCommand(emailsCommand).addCommand(openCommand).addCommand(noteCommand).addCommand(customerNotesCommand).addCommand(tagCommand).addCommand(undoCommand).addCommand(photoCommand).addCommand(fieldCommand);
 
 // src/core/formatters/ItemFormatter.ts
 var ItemFormatter = class extends BaseFormatter {
@@ -46044,7 +46364,7 @@ var createCommand4 = new Command("create").description("Create a new item/produc
     if (opts.photo) {
       process.stderr.write(`  \u2022 Uploading ${opts.photo}...
 `);
-      const { uploadItemImage: uploadItemImage2 } = await import("./chunks/uploadItemImage-YFHJBMAP.js");
+      const { uploadItemImage: uploadItemImage2 } = await import("./chunks/uploadItemImage-AZGQ6JRJ.js");
       const { filename } = await uploadItemImage2(opts.photo);
       record2.photos = [{ filename }];
     }
@@ -46829,11 +47149,11 @@ var CallerCache = class {
   entries = /* @__PURE__ */ new Map();
   /** The caller's value, minting it when absent, expired or `stale`. */
   get(mint, stale) {
-    const key2 = callerKey();
-    const hit = this.entries.get(key2);
-    this.entries.delete(key2);
+    const key3 = callerKey();
+    const hit = this.entries.get(key3);
+    this.entries.delete(key3);
     if (hit && hit.value !== stale && hit.expires > Date.now()) {
-      this.entries.set(key2, hit);
+      this.entries.set(key3, hit);
       return hit.value;
     }
     const value = mint();
@@ -46846,14 +47166,14 @@ var CallerCache = class {
       value,
       expires: Date.now() + (this.options.ttlMs ?? Infinity)
     };
-    this.entries.set(key2, entry);
+    this.entries.set(key3, entry);
     const { expiresAt } = this.options;
     value.then(
       (v) => {
         if (expiresAt) entry.expires = Math.min(entry.expires, expiresAt(v));
       },
       () => {
-        if (this.entries.get(key2) === entry) this.entries.delete(key2);
+        if (this.entries.get(key3) === entry) this.entries.delete(key3);
       }
     );
     return value;
@@ -48290,10 +48610,10 @@ async function getOwedRank(options = {}) {
   const byCustomer = /* @__PURE__ */ new Map();
   for (const inv of owed) {
     const customer = inv.customer ?? inv.customerReference ?? {};
-    const key2 = String(customer["_id"] ?? customerName(customer, { fallback: "" }));
+    const key3 = String(customer["_id"] ?? customerName(customer, { fallback: "" }));
     tally(
       byCustomer,
-      key2,
+      key3,
       () => ({
         customer,
         owed: { count: 0, amount: 0 },
@@ -49008,13 +49328,13 @@ var dashboardCommand = new Command("dashboard").description(
 function pct(value) {
   return (value * 100).toFixed(1) + "%";
 }
-function monthLabel(key2) {
-  const parts2 = key2.split("-");
+function monthLabel(key3) {
+  const parts2 = key3.split("-");
   const y = parseInt(parts2[0] || "0", 10);
   const m = parseInt(parts2[1] || "0", 10);
-  if (!y || !m || isNaN(y) || isNaN(m)) return key2 || "Unknown";
+  if (!y || !m || isNaN(y) || isNaN(m)) return key3 || "Unknown";
   const date5 = new Date(y, m - 1);
-  if (isNaN(date5.getTime())) return key2 || "Unknown";
+  if (isNaN(date5.getTime())) return key3 || "Unknown";
   return date5.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 }
 function getCustomerName(c) {
@@ -49355,8 +49675,8 @@ function analyzeForecast(months, now2 = /* @__PURE__ */ new Date()) {
 function quarterOf(month) {
   return Math.floor((month - 1) / 3) + 1;
 }
-function quarterLabel(key2) {
-  const [y, q] = key2.split("-");
+function quarterLabel(key3) {
+  const [y, q] = key3.split("-");
   return `${q} ${y}`;
 }
 function analyzeGrowthCycles(months, now2 = /* @__PURE__ */ new Date()) {
@@ -49364,8 +49684,8 @@ function analyzeGrowthCycles(months, now2 = /* @__PURE__ */ new Date()) {
   if (months.length < 6) return insights;
   const byQuarter = /* @__PURE__ */ new Map();
   for (const m of months) {
-    const key2 = `${m.year}-Q${quarterOf(m.month)}`;
-    byQuarter.set(key2, (byQuarter.get(key2) ?? 0) + m.created);
+    const key3 = `${m.year}-Q${quarterOf(m.month)}`;
+    byQuarter.set(key3, (byQuarter.get(key3) ?? 0) + m.created);
   }
   const curYear = now2.getFullYear();
   const curQuarter = quarterOf(now2.getMonth() + 1);
@@ -49420,11 +49740,11 @@ function analyzePaymentReliability(invoices, _now = /* @__PURE__ */ new Date()) 
     const paidDate = Math.max(...inv.payments.map((p) => p.dateMs));
     const dtp = (paidDate - inv.invoiceDateMs) / DAY2;
     if (dtp < 0) continue;
-    const key2 = inv.customer.toLowerCase();
-    if (!byCustomer.has(key2)) {
-      byCustomer.set(key2, { name: inv.customer, dtp: [], late: [] });
+    const key3 = inv.customer.toLowerCase();
+    if (!byCustomer.has(key3)) {
+      byCustomer.set(key3, { name: inv.customer, dtp: [], late: [] });
     }
-    const e = byCustomer.get(key2);
+    const e = byCustomer.get(key3);
     e.dtp.push(dtp);
     if (inv.dueDateMs != null) e.late.push((paidDate - inv.dueDateMs) / DAY2);
   }
@@ -49443,9 +49763,9 @@ function analyzePaymentReliability(invoices, _now = /* @__PURE__ */ new Date()) 
   }
   latePayers.sort((a, b) => b.avgLate - a.avgLate);
   reliable.sort((a, b) => a.avgDtp - b.avgDtp);
-  const out = [];
+  const out3 = [];
   for (const p of latePayers.slice(0, 3)) {
-    out.push({
+    out3.push({
       emoji: "\u23F0",
       category: "Cash",
       title: `${p.name} usually pays ~${p.avgLate} days late`,
@@ -49454,7 +49774,7 @@ function analyzePaymentReliability(invoices, _now = /* @__PURE__ */ new Date()) 
     });
   }
   for (const p of reliable.slice(0, 2)) {
-    out.push({
+    out3.push({
       emoji: "\u{1F49A}",
       category: "Customers",
       title: `${p.name} is a reliable payer`,
@@ -49462,7 +49782,7 @@ function analyzePaymentReliability(invoices, _now = /* @__PURE__ */ new Date()) 
       severity: "positive"
     });
   }
-  return out;
+  return out3;
 }
 function computeAtRisk(customers, now2 = /* @__PURE__ */ new Date()) {
   const DAY2 = 864e5;
@@ -49499,9 +49819,9 @@ function analyzeContactList(orders, overdueInvoices, now2 = /* @__PURE__ */ new 
     const name = getCustomerName(c);
     const amt = inv.amountDue || inv.total || 0;
     if (!identifiedCustomerName(c) || amt <= 0) continue;
-    const key2 = name.toLowerCase();
-    if (!owed.has(key2)) owed.set(key2, { name, amount: 0 });
-    owed.get(key2).amount += amt;
+    const key3 = name.toLowerCase();
+    if (!owed.has(key3)) owed.set(key3, { name, amount: 0 });
+    owed.get(key3).amount += amt;
   }
   for (const o of owed.values()) {
     entries.set(o.name.toLowerCase(), {
@@ -49511,10 +49831,10 @@ function analyzeContactList(orders, overdueInvoices, now2 = /* @__PURE__ */ new 
     });
   }
   for (const r of computeAtRisk(orders, now2)) {
-    const key2 = r.name.toLowerCase();
+    const key3 = r.name.toLowerCase();
     const reason = `no order in ${Math.round(r.daysSince)}d (usually ${Math.round(r.avgGap)}d)`;
-    if (entries.has(key2)) entries.get(key2).reasons.push(reason);
-    else entries.set(key2, { name: r.name, reasons: [reason], priority: 0.1 });
+    if (entries.has(key3)) entries.get(key3).reasons.push(reason);
+    else entries.set(key3, { name: r.name, reasons: [reason], priority: 0.1 });
   }
   const list2 = [...entries.values()].sort((a, b) => b.priority - a.priority).slice(0, 5);
   if (list2.length === 0) return [];
@@ -49764,11 +50084,11 @@ function detectRecurring(expenses) {
     if (!merchant || !e.purchaseDate) continue;
     const mk = expenseMonthKey(e.purchaseDate);
     if (!mk) continue;
-    const key2 = merchant.toLowerCase();
-    if (!byMerchant.has(key2)) {
-      byMerchant.set(key2, { name: merchant, months: /* @__PURE__ */ new Set(), amounts: [] });
+    const key3 = merchant.toLowerCase();
+    if (!byMerchant.has(key3)) {
+      byMerchant.set(key3, { name: merchant, months: /* @__PURE__ */ new Set(), amounts: [] });
     }
-    const m = byMerchant.get(key2);
+    const m = byMerchant.get(key3);
     m.months.add(mk);
     m.amounts.push(e.amount || 0);
   }
@@ -49814,7 +50134,7 @@ async function fetchExpenses(start, end, company) {
   try {
     const startMs = new Date(start).getTime();
     const endMs = new Date(end).getTime();
-    const out = [];
+    const out3 = [];
     const MAX_PAGES3 = 20;
     let page = 1;
     let pageCount = 1;
@@ -49823,13 +50143,13 @@ async function fetchExpenses(start, end, company) {
       for (const e of resp.items ?? []) {
         const t = e.purchaseDate ? new Date(e.purchaseDate).getTime() : NaN;
         if (Number.isFinite(t) && (isNaN(startMs) || t >= startMs) && (isNaN(endMs) || t <= endMs)) {
-          out.push(e);
+          out3.push(e);
         }
       }
       pageCount = resp.pageInfo?.pageCount ?? 1;
       page++;
     } while (page <= pageCount && page <= MAX_PAGES3);
-    return out;
+    return out3;
   } catch {
     return [];
   }
@@ -49937,7 +50257,7 @@ function analyzeSeasonalOutlook(months, now2 = /* @__PURE__ */ new Date()) {
   const monthAvg = samples.reduce((s, a) => s + a, 0) / samples.length;
   const delta = (monthAvg - overallAvg) / overallAvg;
   if (Math.abs(delta) < 0.15) return [];
-  const names = [
+  const names2 = [
     "January",
     "February",
     "March",
@@ -49951,7 +50271,7 @@ function analyzeSeasonalOutlook(months, now2 = /* @__PURE__ */ new Date()) {
     "November",
     "December"
   ];
-  const label = names[nextMonth - 1] ?? `month ${nextMonth}`;
+  const label = names2[nextMonth - 1] ?? `month ${nextMonth}`;
   const up = delta > 0;
   return [{
     emoji: "\u{1F5D3}\uFE0F",
@@ -49963,7 +50283,7 @@ function analyzeSeasonalOutlook(months, now2 = /* @__PURE__ */ new Date()) {
 }
 async function fetchCustomerTags(company) {
   try {
-    const out = {};
+    const out3 = {};
     const MAX_PAGES3 = 20;
     let page = 1;
     let pageCount = 1;
@@ -49972,12 +50292,12 @@ async function fetchCustomerTags(company) {
       const items = resp?.searchCustomers?.items ?? [];
       for (const c of items) {
         if (!c?._id) continue;
-        out[c._id] = (c.tags ?? []).map((t) => (t?.name || "").trim()).filter(Boolean);
+        out3[c._id] = (c.tags ?? []).map((t) => (t?.name || "").trim()).filter(Boolean);
       }
       pageCount = resp?.searchCustomers?.pageInfo?.pageCount ?? 1;
       page++;
     } while (page <= pageCount && page <= MAX_PAGES3);
-    return out;
+    return out3;
   } catch {
     return {};
   }
@@ -50588,8 +50908,8 @@ function formatTextDigest(data) {
   }
   if (data.created.amount > 0) {
     const collectionRate = data.paid.amount / data.created.amount;
-    const filled = Math.min(20, Math.max(0, Math.round(collectionRate * 20)));
-    const bar = "\u2588".repeat(filled) + "\u2591".repeat(20 - filled);
+    const filled2 = Math.min(20, Math.max(0, Math.round(collectionRate * 20)));
+    const bar = "\u2588".repeat(filled2) + "\u2591".repeat(20 - filled2);
     lines.push("");
     lines.push(`  Collected vs invoiced: [${bar}] ${(collectionRate * 100).toFixed(0)}%`);
   }
@@ -51744,7 +52064,7 @@ var deleteCommand4 = new Command("delete").description("Delete a deal by ID or h
 );
 
 // src/commands/deal/stages.ts
-var shown = (stages) => stages.map(({ key: key2, label, color }) => ({ key: key2, label, color }));
+var shown = (stages) => stages.map(({ key: key3, label, color }) => ({ key: key3, label, color }));
 function printStages(stages, json3, extra = {}) {
   if (json3) {
     console.log(JSON.stringify({ stages: shown(stages), ...extra.removed && { removed: shown(extra.removed) } }, null, 2));
@@ -51799,7 +52119,7 @@ async function deleteDealBoard(nameOrId, companyId) {
 }
 
 // src/commands/deal/board.ts
-var stagesOf = (stages) => stages.map(({ key: key2, label, color }) => ({ key: key2, label, color }));
+var stagesOf = (stages) => stages.map(({ key: key3, label, color }) => ({ key: key3, label, color }));
 var shown2 = (board) => ({ id: board.id, name: board.name, stages: stagesOf(board.stages) });
 var line = (name, stages) => `- **${name}**: ${stages.map((s) => `${s.label} \`${s.key}\``).join(" \u2192 ")}`;
 var listCommand8 = new Command("list").description("List the company's deal boards with their stages: the default board, then the ones added beside it").option("--json", "Output raw JSON instead of formatted").action(
@@ -52002,38 +52322,14 @@ var notesCommand = new Command("notes").description("List notes on a deal by ID 
   })
 );
 
-// src/usecases/deal/setTags.ts
-var SET_TAGGED_OBJECT_TAGS_MUTATION = `
-  mutation ProfileCrmSetTaggedObjectTags(
-    $type: TaggedObjectType!
-    $objectId: MongoID!
-    $tags: [TaggedObjectTagInput!]!
-  ) {
-    setTaggedObjectTags(type: $type, objectId: $objectId, tags: $tags) {
-      statusCode
-      message
-    }
-  }
-`;
-async function setDealTags(dealId, tags) {
-  const data = await bookipiGraphql({
-    query: SET_TAGGED_OBJECT_TAGS_MUTATION,
-    variables: { type: "projectPipeline", objectId: dealId, tags }
-  });
-  const result = data?.setTaggedObjectTags;
-  if (!result || result.statusCode !== void 0 && result.statusCode >= 400) {
-    throw new Error(`Failed to set tags: ${result?.message ?? "no response from server"}`);
-  }
-}
-
 // src/commands/deal/tag.ts
-var tagCommand = new Command("tag").description(
+var tagCommand2 = new Command("tag").description(
   'Set tags on a deal by ID or handle (@d1). Replaces all existing tags. Pass tags as comma-separated names, e.g. --tags "hot,priority"'
 ).argument("<id>", "Deal ID or handle (@d1)").requiredOption("--tags <tags>", "Comma-separated tag names (replaces existing tags)").option("--color <hex>", "Hex color applied to all tags, e.g. #60a5fa").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (id, opts) => {
     const resolvedId = HandleRegistry.getInstance().resolve(id);
-    const names = opts.tags.split(",").map((t) => t.trim()).filter(Boolean);
-    const tags = names.map((name) => ({
+    const names2 = opts.tags.split(",").map((t) => t.trim()).filter(Boolean);
+    const tags = names2.map((name) => ({
       name,
       ...opts.color ? { color: opts.color } : {}
     }));
@@ -52041,7 +52337,7 @@ var tagCommand = new Command("tag").description(
     if (opts.json) {
       console.log(JSON.stringify({ dealId: resolvedId, tags }, null, 2));
     } else {
-      console.log(`\u2705 Tags set on deal: ${names.join(", ")}`);
+      console.log(`\u2705 Tags set on deal: ${names2.join(", ")}`);
     }
   })
 );
@@ -52087,7 +52383,7 @@ var listCommand9 = new Command("list").description("List workspace members that 
 var ownerCommand = new Command("owner").description("Manage deal ownership").addCommand(listCommand9);
 
 // src/commands/deal/index.ts
-var dealCommand = new Command("deal").description("Manage deals (project pipelines)").addCommand(listCommand7).addCommand(createCommand7).addCommand(updateCommand3).addCommand(deleteCommand4).addCommand(stagesCommand).addCommand(boardCommand).addCommand(activityCommand).addCommand(noteCommand2).addCommand(notesCommand).addCommand(tagCommand).addCommand(ownerCommand);
+var dealCommand = new Command("deal").description("Manage deals (project pipelines)").addCommand(listCommand7).addCommand(createCommand7).addCommand(updateCommand3).addCommand(deleteCommand4).addCommand(stagesCommand).addCommand(boardCommand).addCommand(activityCommand).addCommand(noteCommand2).addCommand(notesCommand).addCommand(tagCommand2).addCommand(ownerCommand);
 
 // src/usecases/lead/suggestLeadFilters.ts
 var LEAD_SUGGEST_FILTERS_QUERY = `
@@ -52204,12 +52500,14 @@ No audience matched that description. ${reason}
     return output2;
   }
   formatLeads({ items: leads, pageInfo: meta3 }) {
-    let output2 = `# Leads (${leads.length} found)
+    const title = leads.some((lead) => lead.archivedAs) ? "Archived leads" : "Leads";
+    let output2 = `# ${title} (${leads.length} found)
 `;
     if (leads.length === 0) return `${output2}
 No leads found.
 `;
-    const headers = ["Name", "Job title", "Company", "Email", "Phone", "Country", "Source", "Added"];
+    const archived = leads.some((lead) => lead.archivedAs);
+    const headers = ["Name", "Job title", "Company", "Email", "Phone", "Country", "Source", "Added", ...archived ? ["Archived as"] : []];
     const rows = leads.map((lead) => {
       const emails = lead.emails?.length ? lead.emails : lead.email ? [lead.email] : [];
       const added = lead.sourcedAt || lead.createdAt;
@@ -52221,7 +52519,8 @@ No leads found.
         list(lead.phoneNumbers),
         cell(lead.country),
         cell(lead.source),
-        added ? this.formatDate(added) : DASH
+        added ? this.formatDate(added) : DASH,
+        ...archived ? [cell(lead.archivedAs)] : []
       ];
     });
     output2 += `
@@ -52495,6 +52794,7 @@ var LEAD_SOURCES = [
   "meeting",
   "fiber_ai"
 ];
+var LEAD_STATUSES = ["active", "archived"];
 var LEADS_LIST_QUERY = `
   query LeadsList(
     $page: Int
@@ -52523,7 +52823,59 @@ var LEADS_LIST_QUERY = `
     }
   }
 `;
+var ARCHIVED_LEADS_QUERY = `
+  query ArchivedLeadsList($filter: SearchLeadsFilterInput, $paginate: SearchPaginateInput) {
+    searchLeadsV2(filter: $filter, paginate: $paginate) {
+      items {
+        _id
+        name
+        email
+        emails
+        phoneNumbers
+        jobTitle
+        companyName
+        linkedInUrl
+        country
+        industry
+        source
+        sourcedAt
+        createdAt
+        convertedToCustomer
+        disqualified
+        deleted
+      }
+      pageInfo {
+        currentPage
+        hasNextPage
+        itemCount
+        pageCount
+        perPage
+      }
+    }
+  }
+`;
+async function listArchivedLeads(options) {
+  const filters = [{ fid: "status", op: "is", values: ["archived"] }];
+  if (options.source) filters.push({ fid: "source", op: "is", values: [options.source] });
+  const data = await bookipiGraphql({
+    query: ARCHIVED_LEADS_QUERY,
+    variables: {
+      filter: { filters, ...options.name ? { search: options.name } : {} },
+      paginate: { page: options.page ?? 1, perPage: options.perPage ?? 25 }
+    },
+    ...options.companyId ? { companyId: options.companyId } : {}
+  });
+  const page = data?.searchLeadsV2;
+  const items = (page?.items ?? []).map(
+    ({ disqualified, deleted: _deleted, ...lead }) => ({
+      ...lead,
+      archivedAs: lead.convertedToCustomer ? "converted" : disqualified ? "disqualified" : "deleted"
+    })
+  );
+  return { items, pageInfo: page?.pageInfo ?? null };
+}
 async function listLeads(options = {}) {
+  if (options.status === "archived") return listArchivedLeads(options);
   const data = await bookipiGraphql({
     query: LEADS_LIST_QUERY,
     variables: {
@@ -52545,7 +52897,7 @@ async function listLeads(options = {}) {
 var listCommand10 = new Command("list").description("List leads saved in the CRM, with the contact details found for them").option(
   "--source <key>",
   `Only leads from one source (${LEAD_SOURCES.join(", ")}); lead_autopilot = prospects sourced by Lead Autopilot`
-).option("--search <name>", "Match on the lead's name").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "25").option("--json", "Output raw JSON instead of formatted").action(
+).option("--search <name>", "Match on the lead's name").option("--status <status>", "active (default) or archived: converted, disqualified and deleted leads, as the web app's Archived view").option("-p, --page <number>", "Page number", "1").option("-l, --limit <number>", "Items per page", "25").option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (opts) => {
     const { page, perPage } = parsePaging(opts);
     const [source] = checkKeys(
@@ -52554,8 +52906,10 @@ var listCommand10 = new Command("list").description("List leads saved in the CRM
       LEAD_SOURCES,
       opts.json === true
     );
+    const [status] = checkKeys("--status", opts.status ? [opts.status] : [], LEAD_STATUSES, opts.json === true);
     const data = await listLeads({
       source,
+      status,
       name: opts.search,
       page,
       perPage
@@ -52592,8 +52946,369 @@ var limitsCommand = new Command("limits").description("Show the plan's daily and
   })
 );
 
+// src/usecases/lead/createLead.ts
+import { randomBytes as randomBytes2 } from "node:crypto";
+var CREATE_LEAD_MUTATION = `
+  mutation CrmLeadsCreateOne($record: CreateOnecrmLeadsInput!) {
+    crmLeadsCreateOne(record: $record) {
+      recordId
+      error { message }
+    }
+  }
+`;
+var TAG_COLOR2 = "#6366F1";
+var newSourceUniqueId = () => Math.floor(Date.now() / 1e3).toString(16).padStart(8, "0") + randomBytes2(8).toString("hex");
+var filled = (value) => value?.trim() || void 0;
+async function createLead(input2) {
+  const name = input2.name.trim();
+  if (!name) throw new Error("A lead needs a name (--name).");
+  const email3 = filled(input2.email)?.toLowerCase();
+  const phone = filled(input2.phone);
+  const record2 = { name, source: "manual", sourceUniqueId: newSourceUniqueId(), type: "person" };
+  if (filled(input2.companyName)) record2["companyName"] = filled(input2.companyName);
+  if (filled(input2.jobTitle)) record2["jobTitle"] = filled(input2.jobTitle);
+  if (email3) {
+    record2["email"] = email3;
+    record2["emails"] = [email3];
+  }
+  if (phone) record2["phoneNumbers"] = [phone];
+  if (filled(input2.website)) record2["website"] = filled(input2.website);
+  if (filled(input2.note)) record2["note"] = filled(input2.note);
+  if (input2.ownerUserId) {
+    if (!/^[0-9a-f]{24}$/i.test(input2.ownerUserId)) throw new Error(`Not a user id: ${input2.ownerUserId} (see bookipi deal owner list).`);
+    record2["ownerUserId"] = input2.ownerUserId;
+  }
+  const data = await bookipiGraphql({ query: CREATE_LEAD_MUTATION, variables: { record: record2 } });
+  const created = data?.crmLeadsCreateOne;
+  if (created?.error?.message) throw new Error(`Bookipi refused the lead: ${created.error.message}`);
+  if (!created?.recordId) throw new Error("Bookipi did not create the lead.");
+  const lead = { _id: created.recordId, name };
+  const tags = [...new Set((input2.tags ?? []).map((t) => t.trim()).filter(Boolean))];
+  if (tags.length) {
+    try {
+      await setObjectTags("lead", created.recordId, tags.map((tag) => ({ name: tag, color: TAG_COLOR2 })));
+    } catch (err2) {
+      lead.tagsError = err2 instanceof Error ? err2.message : String(err2);
+    }
+  }
+  return lead;
+}
+
+// src/commands/lead/create.ts
+var createCommand8 = new Command("create").description("Add a person to the CRM's Leads, as the web app's Add lead does. Required: --name").requiredOption("-n, --name <name>", "The lead's full name").option("--company-name <name>", "The company they work at").option("--job-title <title>", "Job title").option("--email <email>", "Email address").option("--phone <phone>", "Phone number").option("--website <url>", "Website").option("--note <text>", "A note about the lead").option("--owner <userId>", "Assign to a workspace member by user ID (see bookipi deal owner list)").option("--tag <name>", "A tag; repeat for more", collectValues, []).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (opts) => {
+    const lead = await createLead({
+      name: opts.name,
+      companyName: opts.companyName,
+      jobTitle: opts.jobTitle,
+      email: opts.email,
+      phone: opts.phone,
+      website: opts.website,
+      note: opts.note,
+      ownerUserId: opts.owner,
+      tags: opts.tag
+    });
+    if (opts.json) {
+      console.log(JSON.stringify(lead, null, 2));
+      return;
+    }
+    console.log(`\u2705 Lead added: ${lead.name} (${lead._id})`);
+    if (lead.tagsError) console.log(`\u26A0\uFE0F Its tags were not saved: ${lead.tagsError}`);
+  })
+);
+
+// src/usecases/lead/deleteLead.ts
+var REMOVE_LEADS_MUTATION = `
+  mutation CrmLeadsRemoveMany($leadIds: [MongoID!]!) {
+    crmLeadsRemoveMany(leadIds: $leadIds) {
+      updatedIds
+      skippedIds
+      failed { id reason }
+      sequencesStopped
+    }
+  }
+`;
+async function deleteLead(id) {
+  if (!/^[0-9a-f]{24}$/i.test(id)) throw new Error(`Lead not found: ${id}`);
+  const data = await bookipiGraphql({ query: REMOVE_LEADS_MUTATION, variables: { leadIds: [id] } });
+  const result = data?.crmLeadsRemoveMany;
+  const failed = (result?.failed ?? []).find((f) => f.id === id);
+  if (failed) throw new Error(`Bookipi could not delete lead ${id}: ${failed.reason ?? "no reason given"}`);
+  if (!(result?.updatedIds ?? []).includes(id)) throw new Error(`Lead not found: ${id}`);
+  return { _id: id, sequencesStopped: Number(result?.sequencesStopped ?? 0) };
+}
+
+// src/commands/lead/delete.ts
+var deleteCommand6 = new Command("delete").description("Delete a lead by ID: it leaves the Leads list (Bookipi keeps it archived) and its sequences stop. Needs --yes").argument("<id>", "Lead ID (see bookipi lead list)").addOption(yesOption("delete this lead")).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    requireConfirmation(opts, `delete lead ${id}`);
+    const result = await deleteLead(id);
+    if (opts.json) {
+      console.log(JSON.stringify(result, null, 2));
+      return;
+    }
+    console.log(`\u2705 Lead deleted: ${result._id}`);
+    if (result.sequencesStopped) console.log(`Stopped ${result.sequencesStopped} sequence enrolment(s); they do not restart.`);
+  })
+);
+
+// src/usecases/lead/convertLead.ts
+var CONVERT_STAGES = ["qualified", "meeting", "proposal", "contract", "closed_win", "closed_lose"];
+var QUALIFY_LEAD_MUTATION = `
+  mutation QualifyLeadV2($leadId: String!, $dealName: String!, $dealValue: Float, $startingStatus: StartingStatusEnum!) {
+    qualifyLead(record: { leadId: $leadId, dealName: $dealName, dealValue: $dealValue, startingStatus: $startingStatus }) {
+      customerId
+      dealId
+      message
+      success
+    }
+  }
+`;
+async function convertLead(id, input2) {
+  if (!/^[0-9a-f]{24}$/i.test(id)) throw new Error(`Lead not found: ${id}`);
+  const dealName = input2.dealName.trim();
+  if (!dealName) throw new Error("A deal name is required.");
+  const stage = input2.stage ?? "qualified";
+  if (!CONVERT_STAGES.includes(stage)) throw new Error(`Stage must be one of: ${CONVERT_STAGES.join(", ")}`);
+  if (input2.dealValue !== void 0 && !(Number.isFinite(input2.dealValue) && input2.dealValue >= 0)) throw new Error("Deal value must be a number of 0 or more.");
+  const data = await bookipiGraphql({
+    query: QUALIFY_LEAD_MUTATION,
+    variables: { leadId: id, dealName, dealValue: input2.dealValue, startingStatus: stage }
+  });
+  const result = data?.qualifyLead;
+  if (!result?.success || !result.customerId || !result.dealId) {
+    throw new Error(`Bookipi could not convert lead ${id}: ${result?.message || "no reason given"}`);
+  }
+  return { leadId: id, customerId: result.customerId, dealId: result.dealId };
+}
+
+// src/commands/lead/convert.ts
+var convertCommand = new Command("convert").description("Convert a lead to a customer and a deal, as the web app's Convert to deal does; Bookipi then archives the lead. Required: --deal-name").argument("<id>", "Lead ID (see bookipi lead list)").requiredOption("--deal-name <name>", `The new deal's name (the web app suggests "<company or name> deal")`).option("--value <amount>", "The deal's value", Number).addOption(new Option("--stage <stage>", "The stage the deal starts in").choices([...CONVERT_STAGES]).default("qualified")).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const result = await convertLead(id, { dealName: opts.dealName, dealValue: opts.value, stage: opts.stage });
+    if (opts.json) {
+      console.log(JSON.stringify(result, null, 2));
+      return;
+    }
+    console.log(`\u2705 Lead converted: customer ${result.customerId}, deal ${result.dealId}. The lead is now archived.`);
+  })
+);
+
+// src/usecases/lead/leadUpdates.ts
+var UPDATE_LEAD_MUTATION = `
+  mutation UpdateLeadV2($record: UpdateOnecrmLeadsInput!, $filter: FilterUpdateOnecrmLeadsInput) {
+    crmLeadsUpdateOne(record: $record, filter: $filter) { recordId error { message } }
+  }
+`;
+var DISQUALIFY_MUTATION = `
+  mutation DisqualifyLeadV2($leadId: String!, $reason: DisqualifyReasonEnum) {
+    disqualifyLead(leadId: $leadId, reason: $reason) { message success }
+  }
+`;
+var RESTORE_MUTATION = `
+  mutation CrmLeadsRestoreMany($leadIds: [MongoID!]!) {
+    crmLeadsRestoreMany(leadIds: $leadIds) { updatedIds skippedIds failed { id reason } }
+  }
+`;
+var TAG_COLOR3 = "#6366F1";
+var ID3 = /^[0-9a-f]{24}$/i;
+var notFound = (id) => new Error(`Lead not found: ${id}`);
+async function updateLead(id, input2) {
+  if (!ID3.test(id)) throw notFound(id);
+  const record2 = {};
+  const set2 = (key3, value) => {
+    if (value !== void 0) record2[key3] = value.trim() || null;
+  };
+  if (input2.name !== void 0) {
+    if (!input2.name.trim()) throw new Error("A lead needs a name; --name cannot be empty.");
+    record2["name"] = input2.name.trim();
+  }
+  set2("companyName", input2.companyName);
+  set2("jobTitle", input2.jobTitle);
+  set2("note", input2.note);
+  const list2 = (values) => values.map((v) => v.trim()).filter(Boolean);
+  if (input2.emails !== void 0) {
+    const emails = list2(input2.emails).map((e) => e.toLowerCase());
+    record2["emails"] = emails;
+    record2["email"] = emails[0] ?? null;
+  }
+  if (input2.phones !== void 0) record2["phoneNumbers"] = list2(input2.phones);
+  if (input2.ownerUserId !== void 0) {
+    const owner = input2.ownerUserId.trim();
+    if (owner && !ID3.test(owner)) throw new Error(`Not a user id: ${owner} (see bookipi deal owner list).`);
+    record2["ownerUserId"] = owner || null;
+  }
+  const tags = input2.tags && [...new Set(input2.tags.map((t) => t.trim()).filter(Boolean))];
+  if (!Object.keys(record2).length && !tags?.length) throw new Error("Nothing to change: pass at least one field to update.");
+  const changed = Object.keys(record2);
+  if (changed.length) {
+    const data = await bookipiGraphql({ query: UPDATE_LEAD_MUTATION, variables: { record: record2, filter: { _id: id } } });
+    const done = data?.crmLeadsUpdateOne;
+    if (done?.error?.message) throw new Error(`Bookipi refused the change: ${done.error.message}`);
+    if (!done?.recordId) throw notFound(id);
+  }
+  if (tags?.length) {
+    await setObjectTags("lead", id, tags.map((name) => ({ name, color: TAG_COLOR3 })));
+    changed.push("tags");
+  }
+  return { _id: id, changed };
+}
+async function archiveLead(id) {
+  if (!ID3.test(id)) throw notFound(id);
+  const data = await bookipiGraphql({ query: DISQUALIFY_MUTATION, variables: { leadId: id } });
+  const answer = data?.disqualifyLead;
+  if (!answer?.success) throw new Error(answer?.message || `Bookipi did not archive lead ${id}.`);
+  return { _id: id };
+}
+async function restoreLead(id) {
+  if (!ID3.test(id)) throw notFound(id);
+  const data = await bookipiGraphql({ query: RESTORE_MUTATION, variables: { leadIds: [id] } });
+  const result = data?.crmLeadsRestoreMany;
+  const failed = (result?.failed ?? []).find((f) => f.id === id);
+  if (failed) throw new Error(`Bookipi could not restore lead ${id}: ${failed.reason ?? "no reason given"}`);
+  const seen = [...result?.updatedIds ?? [], ...result?.skippedIds ?? []];
+  if (!seen.includes(id)) throw notFound(id);
+  return { _id: id };
+}
+
+// src/commands/lead/update.ts
+var updateCommand4 = new Command("update").description("Edit a saved lead: only the fields you pass change; an empty value clears one").argument("<id>", "Lead ID (see bookipi lead list)").option("-n, --name <name>", "Full name").option("--company-name <name>", "Company").option("--job-title <title>", "Job title").option("--email <email>", 'Replace the emails with these, first is primary; repeat for more, "" clears', collectValues, []).option("--phone <phone>", 'Replace the phone numbers with these; repeat for more, "" clears', collectValues, []).option("--note <text>", "About the lead").option("--owner <userId>", `Workspace member's user ID, or "" to unassign (see bookipi deal owner list)`).option("--tag <name>", "Set the tags to these; repeat for more", collectValues, []).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const result = await updateLead(id, {
+      name: opts.name,
+      companyName: opts.companyName,
+      jobTitle: opts.jobTitle,
+      emails: opts.email.length ? opts.email : void 0,
+      phones: opts.phone.length ? opts.phone : void 0,
+      note: opts.note,
+      ownerUserId: opts.owner,
+      tags: opts.tag.length ? opts.tag : void 0
+    });
+    if (opts.json) console.log(JSON.stringify(result, null, 2));
+    else console.log(`\u2705 Lead updated: ${result._id} (${result.changed.join(", ")})`);
+  })
+);
+var archiveCommand = new Command("archive").description("Archive a lead, as the web app's Archive does. Undo with `lead restore`. Needs --yes").argument("<id>", "Lead ID (see bookipi lead list)").addOption(yesOption("archive this lead")).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    requireConfirmation(opts, `archive lead ${id}`);
+    const result = await archiveLead(id);
+    console.log(opts.json ? JSON.stringify(result, null, 2) : `\u2705 Lead archived: ${result._id}`);
+  })
+);
+var restoreCommand = new Command("restore").description("Bring an archived lead back to the Leads list").argument("<id>", "Lead ID (see bookipi lead list --status archived)").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const result = await restoreLead(id);
+    console.log(opts.json ? JSON.stringify(result, null, 2) : `\u2705 Lead restored: ${result._id}`);
+  })
+);
+
+// src/commands/lead/bulk.ts
+var out2 = (opts, value, text2) => console.log(opts.json ? JSON.stringify(value, null, 2) : text2);
+var tagCommand3 = new Command("tag").description("Change a lead's tags: --remove drops tags (the only way to clear the last one); --tag sets the whole list the lead ends with").argument("<id>", "Lead ID (see bookipi lead list)").option("--tag <name>", "The lead's full tag list after the change; repeat for more", collectValues, []).option("--remove <name>", "Remove this tag first; repeat for more", collectValues, []).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const result = await tagLead(id, { tags: opts.tag.length ? opts.tag : void 0, remove: opts.remove });
+    out2(opts, result, `\u2705 Lead tags changed: ${result._id} (${result.changed.join(", ")})`);
+  })
+);
+var updateManyCommand = new Command("update-many").description("Assign an owner to, or add tags to, many leads in one call (up to 200). Prints an undo token for `lead undo`").argument("<ids...>", "Lead IDs").option("--owner <userId>", `Workspace member's user ID, or "" to unassign (see bookipi deal owner list)`).option("--add-tag <name>", "Add this tag to each lead's own; repeat for more", collectValues, []).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (ids, opts) => {
+    const result = await updateLeads(ids, { ownerUserId: opts.owner, addTags: opts.addTag.length ? opts.addTag : void 0 });
+    out2(opts, result, `\u2705 Updated ${result.done.length} lead(s)${result.failed.length ? `, ${result.failed.length} refused: ${result.failed.join("; ")}` : ""}${result.undoToken ? `. Undo: bookipi lead undo ${result.undoToken}` : ""}`);
+  })
+);
+var undoCommand2 = new Command("undo").description("Undo a `lead update-many` with the token it printed").argument("<token>", "Undo token").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (token, opts) => {
+    const result = await undoLeadUpdate(token);
+    out2(opts, result, result.failedIds.length ? `\u26A0\uFE0F Could not put back: ${result.failedIds.join(", ")}` : "\u2705 Change undone.");
+  })
+);
+var toCustomerCommand = new Command("to-customer").description("Create a customer from a lead, as the web app's Create customer does (the customer carries the lead's id). Archive the lead after with `lead archive`").argument("<id>", "Lead ID (see bookipi lead list)").requiredOption("-d, --data <json>", "The customer's fields as JSON: companyName (a person's full name), firstName, lastName, individualCompanyName, type (people|company), email, phone, country, website, jobTitle, linkedInUrl, photoUrl, timezone, leadAutopilotId, ownerUserId, source, parentCustomerId").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    let fields;
+    try {
+      fields = JSON.parse(opts.data);
+    } catch {
+      throw new Error("Invalid JSON provided for --data");
+    }
+    const result = await createCustomerFromLead(id, fields);
+    out2(opts, result, `\u2705 Customer created: ${result.customerId}. The lead is not archived yet: run \`bookipi lead archive ${id} --yes\`.`);
+  })
+);
+
+// src/usecases/lead/leadNotes.ts
+var MAX_LEAD_NOTE_LENGTH = 300;
+var LEAD_NOTES_QUERY = `
+  query LeadNotesV2($leadId: String!) {
+    leadNotes(leadId: $leadId) { body createdAt id }
+  }
+`;
+var ADD_LEAD_NOTE_MUTATION = `
+  mutation AddLeadNoteV2($leadId: String!, $content: String!) {
+    addLeadNote(leadId: $leadId, content: $content) { message note success }
+  }
+`;
+var isId = (id) => /^[0-9a-f]{24}$/i.test(id);
+async function listLeadNotes(leadId, companyId) {
+  if (!isId(leadId)) throw new Error(`Lead not found: ${leadId}`);
+  const data = await bookipiGraphql({ query: LEAD_NOTES_QUERY, ...companyId ? { companyId } : {}, variables: { leadId } });
+  const notes = data?.leadNotes ?? [];
+  return notes.filter((n) => typeof n.id === "string").map((n) => ({ id: n.id, body: n.body ?? "", createdAt: n.createdAt ?? null })).sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""));
+}
+async function addLeadNote(leadId, body) {
+  if (!isId(leadId)) throw new Error(`Lead not found: ${leadId}`);
+  const content = body.trim();
+  if (!content) throw new Error("A note needs some text.");
+  if (content.length > MAX_LEAD_NOTE_LENGTH) {
+    throw new Error(`A lead's note is limited to ${MAX_LEAD_NOTE_LENGTH} characters; this one is ${content.length}.`);
+  }
+  const data = await bookipiGraphql({ query: ADD_LEAD_NOTE_MUTATION, variables: { leadId, content } });
+  const result = data?.addLeadNote;
+  if (!result?.success) throw new Error(`Bookipi could not add the note: ${result?.message ?? "no reason given"}`);
+  const notes = await listLeadNotes(leadId);
+  return notes.find((n) => n.body === content) ?? notes[0] ?? { id: "", body: content, createdAt: null };
+}
+
+// src/commands/lead/notes.ts
+var notesCommand2 = new Command("notes").description("List a lead's notes, newest first").argument("<id>", "Lead ID (see bookipi lead list)").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, opts) => {
+    const notes = await listLeadNotes(id);
+    if (opts.json) {
+      console.log(JSON.stringify({ items: notes }, null, 2));
+      return;
+    }
+    if (notes.length === 0) {
+      console.log("No notes on this lead.");
+      return;
+    }
+    for (const note of notes) {
+      const when = note.createdAt ? new Date(note.createdAt).toLocaleString() : "unknown date";
+      console.log(`[${when}] (id: ${note.id}) ${note.body}`);
+    }
+  })
+);
+var addCmd3 = new Command("add").description("Add a note to a lead (300 characters at most)").argument("<id>", "Lead ID (see bookipi lead list)").argument("<body>", "Note text").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (id, body, opts) => {
+    const note = await addLeadNote(id, body);
+    console.log(opts.json ? JSON.stringify(note, null, 2) : `Note added: "${note.body}"`);
+  })
+);
+var updateCmd2 = new Command("update").description("Change a lead note's text by note ID").argument("<noteId>", "Note ID (from 'lead notes')").argument("<body>", "New note text").option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (noteId, body, opts) => {
+    const note = await updateDealNote(noteId, body);
+    console.log(opts.json ? JSON.stringify(note, null, 2) : `Note updated: "${note.body}"`);
+  })
+);
+var deleteCmd2 = new Command("delete").description("Delete a lead note by note ID. Needs --yes").argument("<noteId>", "Note ID (from 'lead notes')").addOption(yesOption("delete this note")).option("--json", "Output raw JSON instead of formatted").action(
+  withErrors(async (noteId, opts) => {
+    requireConfirmation(opts, `delete note ${noteId}`);
+    const gone = await deleteDealNote(noteId);
+    console.log(opts.json ? JSON.stringify(gone, null, 2) : `Note deleted: ${gone._id}`);
+  })
+);
+var noteCommand3 = new Command("note").description("Add, update, or delete a note on a lead").addCommand(addCmd3).addCommand(updateCmd2).addCommand(deleteCmd2);
+
 // src/commands/lead/index.ts
-var leadCommand = new Command("lead").description("Find prospects: describe an audience, preview who matches, look one person up").addCommand(suggestCommand2).addCommand(filtersCommand).addCommand(previewCommand2).addCommand(enrichCommand).addCommand(listCommand10).addCommand(limitsCommand);
+var leadCommand = new Command("lead").description("Find prospects: describe an audience, preview who matches, look one person up; add, convert and delete saved leads, and read or write their notes").addCommand(suggestCommand2).addCommand(filtersCommand).addCommand(previewCommand2).addCommand(enrichCommand).addCommand(listCommand10).addCommand(limitsCommand).addCommand(createCommand8).addCommand(deleteCommand6).addCommand(convertCommand).addCommand(updateCommand4).addCommand(archiveCommand).addCommand(restoreCommand).addCommand(tagCommand3).addCommand(updateManyCommand).addCommand(undoCommand2).addCommand(toCustomerCommand).addCommand(notesCommand2).addCommand(noteCommand3);
 
 // src/usecases/signal/fragments.ts
 var SIGNAL_FIELDS = `
@@ -53419,9 +54134,9 @@ var readCommand = new Command("read").description("Mark a call as read, as openi
 );
 var statusCommand2 = new Command("status").description(`Set a call's follow-up status (${CALL_STATUS_KEYS.join(", ")})`).argument("<id>", "Call id from `receptionist call list`").argument("<status>", CALL_STATUS_KEYS.join(" | ")).option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (id, status, opts) => {
-    const key2 = status.toLowerCase();
-    checkKeys("status", [key2], CALL_STATUS_KEYS, opts.json === true);
-    console.log(new ReceptionistFormatter().format({ kind: "callStatus", data: await changeCallStatus({ callId: id, status: key2 }) }, opts));
+    const key3 = status.toLowerCase();
+    checkKeys("status", [key3], CALL_STATUS_KEYS, opts.json === true);
+    console.log(new ReceptionistFormatter().format({ kind: "callStatus", data: await changeCallStatus({ callId: id, status: key3 }) }, opts));
   })
 );
 var callCommand = new Command("call").description("Calls the receptionist answered").addCommand(listCommand13).addCommand(getCommand5).addCommand(readCommand).addCommand(statusCommand2);
@@ -53468,7 +54183,7 @@ function withoutNulls(value) {
   if (Array.isArray(value)) return value.map(withoutNulls);
   if (value && typeof value === "object") {
     return Object.fromEntries(
-      Object.entries(value).filter(([, field]) => field != null).map(([key2, field]) => [key2, withoutNulls(field)])
+      Object.entries(value).filter(([, field]) => field != null).map(([key3, field]) => [key3, withoutNulls(field)])
     );
   }
   return value;
@@ -53525,9 +54240,9 @@ var NEW_DRAFT = {
 var OBJECT_SECTIONS = ["businessInfo", "messages", "voice", "tone", "schedulerInfo"];
 function withSections(base, sections = {}) {
   const merged = { ...base, ...sections };
-  for (const key2 of OBJECT_SECTIONS) {
-    const section = sections[key2];
-    if (section) merged[key2] = { ...base[key2], ...section };
+  for (const key3 of OBJECT_SECTIONS) {
+    const section = sections[key3];
+    if (section) merged[key3] = { ...base[key3], ...section };
   }
   return merged;
 }
@@ -53646,11 +54361,11 @@ function readSections(path11, json3) {
   }
   if (!isPlainObject(parsed)) failWith("--from-file must hold a JSON object", { json: json3 });
   const sections = parsed;
-  const unknown2 = Object.keys(sections).filter((key2) => !Object.hasOwn(SECTION_SHAPES, key2));
+  const unknown2 = Object.keys(sections).filter((key3) => !Object.hasOwn(SECTION_SHAPES, key3));
   if (unknown2.length) failWith(`--from-file has sections this command does not set: ${unknown2.join(", ")}. Allowed: ${FILE_SECTIONS.join(", ")}`, { json: json3 });
-  for (const key2 of FILE_SECTIONS) {
-    const shape = SHAPES[SECTION_SHAPES[key2]];
-    if (key2 in sections && !shape.matches(sections[key2])) failWith(`--from-file '${key2}' must be ${shape.label}`, { json: json3 });
+  for (const key3 of FILE_SECTIONS) {
+    const shape = SHAPES[SECTION_SHAPES[key3]];
+    if (key3 in sections && !shape.matches(sections[key3])) failWith(`--from-file '${key3}' must be ${shape.label}`, { json: json3 });
   }
   return withoutNulls(sections);
 }
@@ -54295,7 +55010,7 @@ async function updateProposal(proposalId, record2) {
 }
 
 // src/commands/proposal/update.ts
-var updateCommand4 = new Command("update").description("Update a proposal \u2014 link a customer, toggle draft, edit fields").argument("<id>", "Proposal ID or handle (@p1)").option(
+var updateCommand5 = new Command("update").description("Update a proposal \u2014 link a customer, toggle draft, edit fields").argument("<id>", "Proposal ID or handle (@p1)").option(
   "--customer <value>",
   "Customer to link: handle (@c1), MongoDB ID, or name"
 ).option(
@@ -54464,7 +55179,7 @@ async function deleteProposal(id) {
 }
 
 // src/commands/proposal/delete.ts
-var deleteCommand6 = new Command("delete").description("Delete a proposal by ID or handle (@p1) \u2014 moves to trash (soft delete). Needs --yes").argument("<id>", "Proposal ID or handle (@p1) to delete").addOption(yesOption("delete this proposal")).option("--json", "Output raw JSON instead of formatted").action(
+var deleteCommand7 = new Command("delete").description("Delete a proposal by ID or handle (@p1) \u2014 moves to trash (soft delete). Needs --yes").argument("<id>", "Proposal ID or handle (@p1) to delete").addOption(yesOption("delete this proposal")).option("--json", "Output raw JSON instead of formatted").action(
   withErrors(async (id, opts) => {
     const registry3 = HandleRegistry.getInstance();
     const resolvedId = registry3.resolve(id);
@@ -54682,7 +55397,7 @@ Server: ${result.message} (status ${result.statusCode ?? "?"})`);
 );
 
 // src/commands/proposal/index.ts
-var proposalCommand = new Command("proposal").description("Manage proposals").addCommand(listCommand14).addCommand(generateCommand).addCommand(updateCommand4).addCommand(duplicateCommand2).addCommand(deleteCommand6).addCommand(sendCommand3);
+var proposalCommand = new Command("proposal").description("Manage proposals").addCommand(listCommand14).addCommand(generateCommand).addCommand(updateCommand5).addCommand(duplicateCommand2).addCommand(deleteCommand7).addCommand(sendCommand3);
 
 // src/core/auth/signitToken.ts
 var REFRESH_LEEWAY_MS2 = 6e4;
@@ -55757,9 +56472,9 @@ async function setDefaultCompany(idOrName) {
     (c) => c.name.trim().toLowerCase() === normalised
   );
   if (matches.length === 0) {
-    const names = rawCompanies.map((c) => c.name).join(", ");
+    const names2 = rawCompanies.map((c) => c.name).join(", ");
     throw new Error(
-      `No company found matching '${trimmed}'. Available companies: ${names}`
+      `No company found matching '${trimmed}'. Available companies: ${names2}`
     );
   }
   if (matches.length > 1) {
@@ -55936,7 +56651,7 @@ var termsCommand = new Command("terms").description(
 );
 
 // src/commands/company/update.ts
-var updateCommand5 = new Command("update").description(
+var updateCommand6 = new Command("update").description(
   "Change the active company's details as its documents print them: name, business number, address, phone, email, website and business type. Only the options given are changed; pass an empty string to clear one (the name and the email cannot be cleared). The country is not changed here."
 ).option("--name <name>", "Business name").option("--business-number <number>", "Business or tax number, e.g. an ABN").option("--business-number-label <label>", "What the business number is called on documents, e.g. ABN").option("--phone <phone>", "Phone number").option("--email <email>", "The email customers see. It also becomes the company's own email").option("--website <url>", "Website address in full, e.g. https://example.com").option(
   "--business-type <code-or-name>",
@@ -55965,7 +56680,7 @@ var updateCommand5 = new Command("update").description(
 );
 
 // src/commands/company/index.ts
-var companyCommand = new Command("company").description("Manage the active company").addCommand(getCommand6).addCommand(listCommand16).addCommand(setCommand3).addCommand(updateCommand5).addCommand(logoCommand).addCommand(styleCommand).addCommand(termsCommand);
+var companyCommand = new Command("company").description("Manage the active company").addCommand(getCommand6).addCommand(listCommand16).addCommand(setCommand3).addCommand(updateCommand6).addCommand(logoCommand).addCommand(styleCommand).addCommand(termsCommand);
 
 // src/usecases/website/websiteIdentity.ts
 var text = (v) => typeof v === "string" && v.trim() ? v.trim() : null;
@@ -56337,10 +57052,10 @@ function htmlToLines(html) {
   return lines;
 }
 function summarizeV4Site(site) {
-  const out = [];
+  const out3 = [];
   const biz = site.businessData ?? {};
-  out.push(`# ${biz.businessName || "Website"} \u2014 v4 site`);
-  out.push(
+  out3.push(`# ${biz.businessName || "Website"} \u2014 v4 site`);
+  out3.push(
     `Status: ${isSitePublished(site) ? `published (${String(site.publishedAt).slice(0, 10)})` : "draft"}${site.siteUrl ? ` \xB7 public URL slug: ${site.siteUrl}` : ""}`
   );
   const bizBits = [
@@ -56349,13 +57064,13 @@ function summarizeV4Site(site) {
     biz.targetAudience && `Audience: ${biz.targetAudience}`,
     biz.keyServices && `Key services: ${biz.keyServices}`
   ].filter(Boolean);
-  out.push(...bizBits);
+  out3.push(...bizBits);
   for (const page of site.pages ?? []) {
-    out.push(`
+    out3.push(`
 ## Page: ${page.name} (${page.slug})`);
-    out.push(...htmlToLines(page.html ?? ""));
+    out3.push(...htmlToLines(page.html ?? ""));
   }
-  return out.join("\n");
+  return out3.join("\n");
 }
 function summarizeWebsiteContent(content) {
   if (content.format === "v4" && !content.site) return "This company has no website yet.";
@@ -56382,23 +57097,23 @@ var LEGO_TEXT_KEYS = /* @__PURE__ */ new Set([
   "buttontext"
 ]);
 var isNonTextValue = (s) => /^(https?:\/\/|#[0-9a-fA-F]{3,8}$|[a-f0-9]{24}$|data:|(rgba?|hsla?|var)\()/.test(s) || !/\S/.test(s);
-function collectLegoText(node2, out, depth, keysOnly) {
+function collectLegoText(node2, out3, depth, keysOnly) {
   if (node2 == null || depth > 8) return;
   if (Array.isArray(node2)) {
-    for (const item of node2) collectLegoText(item, out, depth + 1, keysOnly);
+    for (const item of node2) collectLegoText(item, out3, depth + 1, keysOnly);
     return;
   }
   if (typeof node2 !== "object") return;
-  for (const [key2, value] of Object.entries(node2)) {
+  for (const [key3, value] of Object.entries(node2)) {
     if (typeof value === "string") {
       const v = value.trim();
       if (!v || isNonTextValue(v)) continue;
-      const contentKey = LEGO_TEXT_KEYS.has(key2.toLowerCase());
+      const contentKey = LEGO_TEXT_KEYS.has(key3.toLowerCase());
       if (contentKey || !keysOnly && v.length >= 12 && v.includes(" ")) {
-        out.push(`  ${v}`);
+        out3.push(`  ${v}`);
       }
     } else {
-      collectLegoText(value, out, depth + 1, keysOnly);
+      collectLegoText(value, out3, depth + 1, keysOnly);
     }
   }
 }
@@ -56418,65 +57133,65 @@ function legoLines(block) {
 }
 function summarizeDraft(draft) {
   if (!draft) return "No website draft found.";
-  const out = [];
+  const out3 = [];
   const b = draft.business ?? {};
-  out.push(`# ${b.businessName ?? "Website"} \u2014 website draft`);
-  out.push(`Status: ${b.isPublished ? "published" : "draft"} \xB7 domain: ${b.domain || "(none)"} \xB7 generation: ${draft.generationStatus ?? "?"}`);
-  if (b.businessDescription) out.push(`Business description: ${b.businessDescription}`);
+  out3.push(`# ${b.businessName ?? "Website"} \u2014 website draft`);
+  out3.push(`Status: ${b.isPublished ? "published" : "draft"} \xB7 domain: ${b.domain || "(none)"} \xB7 generation: ${draft.generationStatus ?? "?"}`);
+  if (b.businessDescription) out3.push(`Business description: ${b.businessDescription}`);
   const seo = draft.subSections?.webSiteMenu;
   if (seo?.seoTitle || seo?.seoDescription) {
-    out.push(`Site SEO: ${seo.seoTitle ?? ""}${seo.seoDescription ? " \u2014 " + seo.seoDescription : ""}`);
+    out3.push(`Site SEO: ${seo.seoTitle ?? ""}${seo.seoDescription ? " \u2014 " + seo.seoDescription : ""}`);
   }
   const pushText = (label, v) => {
-    if (typeof v === "string" && v.trim()) out.push(`  ${label}: ${v.trim()}`);
+    if (typeof v === "string" && v.trim()) out3.push(`  ${label}: ${v.trim()}`);
   };
   for (const page of draft.pages ?? []) {
-    out.push(`
+    out3.push(`
 ## Page: ${page.name} (${page.path})${page.visible === false ? " [hidden]" : ""}`);
-    if (page.seoTitle) out.push(`  SEO title: ${page.seoTitle}`);
-    if (page.seoDescription) out.push(`  SEO description: ${page.seoDescription}`);
+    if (page.seoTitle) out3.push(`  SEO title: ${page.seoTitle}`);
+    if (page.seoDescription) out3.push(`  SEO description: ${page.seoDescription}`);
     for (const content of page.contents ?? []) {
       const d = content.data ?? {};
       const type = d.category ?? d.type ?? "section";
-      out.push(`
+      out3.push(`
 ### [${type}]${content.option?.visible === false ? " [hidden]" : ""}`);
       if (d.block != null) {
-        out.push(...legoLines(d.block));
+        out3.push(...legoLines(d.block));
         continue;
       }
       pushText("Heading", d.heading);
       pushText("Subheading", d.subheading);
       pushText("Description", d.description);
       pushText("Address", d.address);
-      if (d.button?.isEnable && d.button?.text) out.push(`  Button: "${d.button.text}"${d.button.link ? " \u2192 " + d.button.link : ""}`);
+      if (d.button?.isEnable && d.button?.text) out3.push(`  Button: "${d.button.text}"${d.button.link ? " \u2192 " + d.button.link : ""}`);
       for (const s of d.services ?? []) {
-        if (s.heading || s.description) out.push(`  \u2022 ${s.heading ?? ""}${s.subheading ? " \u2014 " + s.subheading : ""}${s.description ? ": " + s.description : ""}`);
+        if (s.heading || s.description) out3.push(`  \u2022 ${s.heading ?? ""}${s.subheading ? " \u2014 " + s.subheading : ""}${s.description ? ": " + s.description : ""}`);
       }
       for (const h of d.highlights ?? []) {
-        if (h.title || h.description) out.push(`  \u2022 ${h.title ?? ""}${h.description ? ": " + h.description : ""}`);
+        if (h.title || h.description) out3.push(`  \u2022 ${h.title ?? ""}${h.description ? ": " + h.description : ""}`);
       }
       for (const q of d.questions ?? []) {
-        if (q.question) out.push(`  Q: ${q.question}
+        if (q.question) out3.push(`  Q: ${q.question}
   A: ${q.answer ?? ""}`);
       }
       for (const qt of d.quotos ?? []) {
-        if (qt.text) out.push(`  Quote \u2014 ${qt.name ?? "customer"}: "${qt.text}"${qt.rating ? ` (${qt.rating}\u2605)` : ""}`);
+        if (qt.text) out3.push(`  Quote \u2014 ${qt.name ?? "customer"}: "${qt.text}"${qt.rating ? ` (${qt.rating}\u2605)` : ""}`);
       }
-      if (d.imageDescription) out.push(`  Image: ${d.imageDescription}`);
-      if (Array.isArray(d.images) && d.images.length) out.push(`  Gallery: ${d.images.length} image(s)`);
+      if (d.imageDescription) out3.push(`  Image: ${d.imageDescription}`);
+      if (Array.isArray(d.images) && d.images.length) out3.push(`  Gallery: ${d.images.length} image(s)`);
     }
   }
   const sectionCount = (draft.pages ?? []).reduce(
     (n, p) => n + (p.contents?.length ?? 0),
     0
   );
-  if (sectionCount > 0 && !out.some((l) => l.startsWith("  "))) {
-    out.push(
+  if (sectionCount > 0 && !out3.some((l) => l.startsWith("  "))) {
+    out3.push(
       `
 \u26A0\uFE0F ${sectionCount} section(s) exist but none returned readable content \u2014 the site may use a newer builder format. Verify in the builder before concluding the site is empty.`
     );
   }
-  return out.join("\n");
+  return out3.join("\n");
 }
 
 // src/usecases/website/getWebsiteAnalytics.ts
@@ -56751,8 +57466,8 @@ function optionText(raw) {
   if (typeof raw === "string") return raw.trim() || null;
   if (raw && typeof raw === "object") {
     const o = raw;
-    for (const key2 of ["label", "value", "text", "title"]) {
-      if (typeof o[key2] === "string" && o[key2].trim()) return o[key2];
+    for (const key3 of ["label", "value", "text", "title"]) {
+      if (typeof o[key3] === "string" && o[key3].trim()) return o[key3];
     }
   }
   return null;
@@ -56924,8 +57639,8 @@ function assembleSiteDocument(draft, pageSlug) {
 }
 function pageAnchor(page, index) {
   const raw = page.slug && page.slug !== "/" ? page.slug : page.name && page.name.toLowerCase() !== "home" ? page.name : "home";
-  const key2 = String(raw).toLowerCase().replace(/^\/+|\/+$/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  return `page-${key2 || index}`;
+  const key3 = String(raw).toLowerCase().replace(/^\/+|\/+$/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return `page-${key3 || index}`;
 }
 function rewriteInterPageLinks(html, slugToAnchor) {
   return html.replace(/href="([^"#][^"]*)"/g, (m, href) => {
@@ -57254,7 +57969,7 @@ var openCommand5 = new Command("open").description(
 \u{1F4A1} The link signs you in automatically (short-lived).`);
   })
 );
-var createCommand8 = new Command("create").description(
+var createCommand9 = new Command("create").description(
   "Create a website for the active company with the AI website builder and return the builder link."
 ).option("--json", "Output raw JSON { websiteLink }").action(
   withErrors(async (opts) => {
@@ -57784,7 +58499,7 @@ var pagesCommand = new Command("pages").description(
     );
   })
 );
-var updateCommand6 = new Command("update").description(
+var updateCommand7 = new Command("update").description(
   "Edit the content of the current AI-built (v4) website and re-render the preview. Use --find/--replace for a text swap, or --html-file to submit a fully edited page. Persists to the builder (the edit shows there too). Text/content edits only \u2014 structural changes belong in the builder."
 ).option("--page <slug>", "Which page to edit (slug or name; default: home)").option("--find <text>", "Exact text to replace (use with --replace)").option("--replace <text>", "Replacement text (use with --find)").option(
   "--html-file <path>",
@@ -57891,7 +58606,7 @@ var analyticsCommand = new Command("analytics").description(
     console.log(summarizeAnalytics(analytics));
   })
 );
-var websiteCommand = new Command("website").description("The company's AI-built website (status, builder links)").addCommand(statusCommand4).addCommand(contentCommand).addCommand(analyticsCommand).addCommand(openCommand5).addCommand(createCommand8).addCommand(generateCommand2).addCommand(addPageCommand).addCommand(askCommand).addCommand(publishCommand2).addCommand(previewCommand4).addCommand(pageCommand).addCommand(pagesCommand).addCommand(updateCommand6);
+var websiteCommand = new Command("website").description("The company's AI-built website (status, builder links)").addCommand(statusCommand4).addCommand(contentCommand).addCommand(analyticsCommand).addCommand(openCommand5).addCommand(createCommand9).addCommand(generateCommand2).addCommand(addPageCommand).addCommand(askCommand).addCommand(publishCommand2).addCommand(previewCommand4).addCommand(pageCommand).addCommand(pagesCommand).addCommand(updateCommand7);
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v3/helpers/util.js
 var util;
@@ -57927,9 +58642,9 @@ var util;
   };
   util2.objectKeys = typeof Object.keys === "function" ? (obj) => Object.keys(obj) : (object3) => {
     const keys = [];
-    for (const key2 in object3) {
-      if (Object.prototype.hasOwnProperty.call(object3, key2)) {
-        keys.push(key2);
+    for (const key3 in object3) {
+      if (Object.prototype.hasOwnProperty.call(object3, key3)) {
+        keys.push(key3);
       }
     }
     return keys;
@@ -58336,10 +59051,10 @@ var ParseStatus = class _ParseStatus {
   static async mergeObjectAsync(status, pairs) {
     const syncPairs = [];
     for (const pair of pairs) {
-      const key2 = await pair.key;
+      const key3 = await pair.key;
       const value = await pair.value;
       syncPairs.push({
-        key: key2,
+        key: key3,
         value
       });
     }
@@ -58348,17 +59063,17 @@ var ParseStatus = class _ParseStatus {
   static mergeObjectSync(status, pairs) {
     const finalObject = {};
     for (const pair of pairs) {
-      const { key: key2, value } = pair;
-      if (key2.status === "aborted")
+      const { key: key3, value } = pair;
+      if (key3.status === "aborted")
         return INVALID;
       if (value.status === "aborted")
         return INVALID;
-      if (key2.status === "dirty")
+      if (key3.status === "dirty")
         status.dirty();
       if (value.status === "dirty")
         status.dirty();
-      if (key2.value !== "__proto__" && (typeof value.value !== "undefined" || pair.alwaysSet)) {
-        finalObject[key2.value] = value.value;
+      if (key3.value !== "__proto__" && (typeof value.value !== "undefined" || pair.alwaysSet)) {
+        finalObject[key3.value] = value.value;
       }
     }
     return { status: status.value, value: finalObject };
@@ -58383,12 +59098,12 @@ var errorUtil;
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path11, key2) {
+  constructor(parent, value, path11, key3) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
     this._path = path11;
-    this._key = key2;
+    this._key = key3;
   }
   get path() {
     if (!this._cachedPath.length) {
@@ -60133,9 +60848,9 @@ ZodArray.create = (schema, params) => {
 function deepPartialify(schema) {
   if (schema instanceof ZodObject) {
     const newShape = {};
-    for (const key2 in schema.shape) {
-      const fieldSchema = schema.shape[key2];
-      newShape[key2] = ZodOptional.create(deepPartialify(fieldSchema));
+    for (const key3 in schema.shape) {
+      const fieldSchema = schema.shape[key3];
+      newShape[key3] = ZodOptional.create(deepPartialify(fieldSchema));
     }
     return new ZodObject({
       ...schema._def,
@@ -60186,29 +60901,29 @@ var ZodObject = class _ZodObject extends ZodType {
     const { shape, keys: shapeKeys } = this._getCached();
     const extraKeys = [];
     if (!(this._def.catchall instanceof ZodNever && this._def.unknownKeys === "strip")) {
-      for (const key2 in ctx.data) {
-        if (!shapeKeys.includes(key2)) {
-          extraKeys.push(key2);
+      for (const key3 in ctx.data) {
+        if (!shapeKeys.includes(key3)) {
+          extraKeys.push(key3);
         }
       }
     }
     const pairs = [];
-    for (const key2 of shapeKeys) {
-      const keyValidator = shape[key2];
-      const value = ctx.data[key2];
+    for (const key3 of shapeKeys) {
+      const keyValidator = shape[key3];
+      const value = ctx.data[key3];
       pairs.push({
-        key: { status: "valid", value: key2 },
-        value: keyValidator._parse(new ParseInputLazyPath(ctx, value, ctx.path, key2)),
-        alwaysSet: key2 in ctx.data
+        key: { status: "valid", value: key3 },
+        value: keyValidator._parse(new ParseInputLazyPath(ctx, value, ctx.path, key3)),
+        alwaysSet: key3 in ctx.data
       });
     }
     if (this._def.catchall instanceof ZodNever) {
       const unknownKeys = this._def.unknownKeys;
       if (unknownKeys === "passthrough") {
-        for (const key2 of extraKeys) {
+        for (const key3 of extraKeys) {
           pairs.push({
-            key: { status: "valid", value: key2 },
-            value: { status: "valid", value: ctx.data[key2] }
+            key: { status: "valid", value: key3 },
+            value: { status: "valid", value: ctx.data[key3] }
           });
         }
       } else if (unknownKeys === "strict") {
@@ -60225,15 +60940,15 @@ var ZodObject = class _ZodObject extends ZodType {
       }
     } else {
       const catchall = this._def.catchall;
-      for (const key2 of extraKeys) {
-        const value = ctx.data[key2];
+      for (const key3 of extraKeys) {
+        const value = ctx.data[key3];
         pairs.push({
-          key: { status: "valid", value: key2 },
+          key: { status: "valid", value: key3 },
           value: catchall._parse(
-            new ParseInputLazyPath(ctx, value, ctx.path, key2)
+            new ParseInputLazyPath(ctx, value, ctx.path, key3)
             //, ctx.child(key), value, getParsedType(value)
           ),
-          alwaysSet: key2 in ctx.data
+          alwaysSet: key3 in ctx.data
         });
       }
     }
@@ -60241,10 +60956,10 @@ var ZodObject = class _ZodObject extends ZodType {
       return Promise.resolve().then(async () => {
         const syncPairs = [];
         for (const pair of pairs) {
-          const key2 = await pair.key;
+          const key3 = await pair.key;
           const value = await pair.value;
           syncPairs.push({
-            key: key2,
+            key: key3,
             value,
             alwaysSet: pair.alwaysSet
           });
@@ -60369,8 +61084,8 @@ var ZodObject = class _ZodObject extends ZodType {
   //   }) as any;
   //   return merged;
   // }
-  setKey(key2, schema) {
-    return this.augment({ [key2]: schema });
+  setKey(key3, schema) {
+    return this.augment({ [key3]: schema });
   }
   // merge<Incoming extends AnyZodObject>(
   //   merging: Incoming
@@ -60401,9 +61116,9 @@ var ZodObject = class _ZodObject extends ZodType {
   }
   pick(mask) {
     const shape = {};
-    for (const key2 of util.objectKeys(mask)) {
-      if (mask[key2] && this.shape[key2]) {
-        shape[key2] = this.shape[key2];
+    for (const key3 of util.objectKeys(mask)) {
+      if (mask[key3] && this.shape[key3]) {
+        shape[key3] = this.shape[key3];
       }
     }
     return new _ZodObject({
@@ -60413,9 +61128,9 @@ var ZodObject = class _ZodObject extends ZodType {
   }
   omit(mask) {
     const shape = {};
-    for (const key2 of util.objectKeys(this.shape)) {
-      if (!mask[key2]) {
-        shape[key2] = this.shape[key2];
+    for (const key3 of util.objectKeys(this.shape)) {
+      if (!mask[key3]) {
+        shape[key3] = this.shape[key3];
       }
     }
     return new _ZodObject({
@@ -60431,12 +61146,12 @@ var ZodObject = class _ZodObject extends ZodType {
   }
   partial(mask) {
     const newShape = {};
-    for (const key2 of util.objectKeys(this.shape)) {
-      const fieldSchema = this.shape[key2];
-      if (mask && !mask[key2]) {
-        newShape[key2] = fieldSchema;
+    for (const key3 of util.objectKeys(this.shape)) {
+      const fieldSchema = this.shape[key3];
+      if (mask && !mask[key3]) {
+        newShape[key3] = fieldSchema;
       } else {
-        newShape[key2] = fieldSchema.optional();
+        newShape[key3] = fieldSchema.optional();
       }
     }
     return new _ZodObject({
@@ -60446,16 +61161,16 @@ var ZodObject = class _ZodObject extends ZodType {
   }
   required(mask) {
     const newShape = {};
-    for (const key2 of util.objectKeys(this.shape)) {
-      if (mask && !mask[key2]) {
-        newShape[key2] = this.shape[key2];
+    for (const key3 of util.objectKeys(this.shape)) {
+      if (mask && !mask[key3]) {
+        newShape[key3] = this.shape[key3];
       } else {
-        const fieldSchema = this.shape[key2];
+        const fieldSchema = this.shape[key3];
         let newField = fieldSchema;
         while (newField instanceof ZodOptional) {
           newField = newField._def.innerType;
         }
-        newShape[key2] = newField;
+        newShape[key3] = newField;
       }
     }
     return new _ZodObject({
@@ -60699,18 +61414,18 @@ function mergeValues(a, b) {
     return { valid: true, data: a };
   } else if (aType === ZodParsedType.object && bType === ZodParsedType.object) {
     const bKeys = util.objectKeys(b);
-    const sharedKeys = util.objectKeys(a).filter((key2) => bKeys.indexOf(key2) !== -1);
+    const sharedKeys = util.objectKeys(a).filter((key3) => bKeys.indexOf(key3) !== -1);
     const newObj = { ...a, ...b };
     if (Object.prototype.hasOwnProperty.call(newObj, "__proto__"))
       delete newObj.__proto__;
-    for (const key2 of sharedKeys) {
-      if (key2 === "__proto__")
+    for (const key3 of sharedKeys) {
+      if (key3 === "__proto__")
         continue;
-      const sharedValue = mergeValues(a[key2], b[key2]);
+      const sharedValue = mergeValues(a[key3], b[key3]);
       if (!sharedValue.valid) {
         return { valid: false };
       }
-      newObj[key2] = sharedValue.data;
+      newObj[key3] = sharedValue.data;
     }
     return { valid: true, data: newObj };
   } else if (aType === ZodParsedType.array && bType === ZodParsedType.array) {
@@ -60874,11 +61589,11 @@ var ZodRecord = class _ZodRecord extends ZodType {
     const pairs = [];
     const keyType = this._def.keyType;
     const valueType = this._def.valueType;
-    for (const key2 in ctx.data) {
+    for (const key3 in ctx.data) {
       pairs.push({
-        key: keyType._parse(new ParseInputLazyPath(ctx, key2, ctx.path, key2)),
-        value: valueType._parse(new ParseInputLazyPath(ctx, ctx.data[key2], ctx.path, key2)),
-        alwaysSet: key2 in ctx.data
+        key: keyType._parse(new ParseInputLazyPath(ctx, key3, ctx.path, key3)),
+        value: valueType._parse(new ParseInputLazyPath(ctx, ctx.data[key3], ctx.path, key3)),
+        alwaysSet: key3 in ctx.data
       });
     }
     if (ctx.common.async) {
@@ -60926,9 +61641,9 @@ var ZodMap = class extends ZodType {
     }
     const keyType = this._def.keyType;
     const valueType = this._def.valueType;
-    const pairs = [...ctx.data.entries()].map(([key2, value], index) => {
+    const pairs = [...ctx.data.entries()].map(([key3, value], index) => {
       return {
-        key: keyType._parse(new ParseInputLazyPath(ctx, key2, ctx.path, [index, "key"])),
+        key: keyType._parse(new ParseInputLazyPath(ctx, key3, ctx.path, [index, "key"])),
         value: valueType._parse(new ParseInputLazyPath(ctx, value, ctx.path, [index, "value"]))
       };
     });
@@ -60936,30 +61651,30 @@ var ZodMap = class extends ZodType {
       const finalMap = /* @__PURE__ */ new Map();
       return Promise.resolve().then(async () => {
         for (const pair of pairs) {
-          const key2 = await pair.key;
+          const key3 = await pair.key;
           const value = await pair.value;
-          if (key2.status === "aborted" || value.status === "aborted") {
+          if (key3.status === "aborted" || value.status === "aborted") {
             return INVALID;
           }
-          if (key2.status === "dirty" || value.status === "dirty") {
+          if (key3.status === "dirty" || value.status === "dirty") {
             status.dirty();
           }
-          finalMap.set(key2.value, value.value);
+          finalMap.set(key3.value, value.value);
         }
         return { status: status.value, value: finalMap };
       });
     } else {
       const finalMap = /* @__PURE__ */ new Map();
       for (const pair of pairs) {
-        const key2 = pair.key;
+        const key3 = pair.key;
         const value = pair.value;
-        if (key2.status === "aborted" || value.status === "aborted") {
+        if (key3.status === "aborted" || value.status === "aborted") {
           return INVALID;
         }
-        if (key2.status === "dirty" || value.status === "dirty") {
+        if (key3.status === "dirty" || value.status === "dirty") {
           status.dirty();
         }
-        finalMap.set(key2.value, value.value);
+        finalMap.set(key3.value, value.value);
       }
       return { status: status.value, value: finalMap };
     }
@@ -62248,9 +62963,9 @@ function floatSafeRemainder2(val, step) {
   return ratio - roundedRatio;
 }
 var EVALUATING = /* @__PURE__ */ Symbol("evaluating");
-function defineLazy(object3, key2, getter) {
+function defineLazy(object3, key3, getter) {
   let value = void 0;
-  Object.defineProperty(object3, key2, {
+  Object.defineProperty(object3, key3, {
     get() {
       if (value === EVALUATING) {
         return void 0;
@@ -62262,7 +62977,7 @@ function defineLazy(object3, key2, getter) {
       return value;
     },
     set(v) {
-      Object.defineProperty(object3, key2, {
+      Object.defineProperty(object3, key3, {
         value: v
         // configurable: true,
       });
@@ -62288,47 +63003,47 @@ function rawShape(def) {
 function sourceShape(schema) {
   return rawShape(schema._zod.def) ?? schema._zod.def.shape;
 }
-function deferProp(target, key2, getter) {
-  Object.defineProperty(target, key2, {
+function deferProp(target, key3, getter) {
+  Object.defineProperty(target, key3, {
     get() {
       const value = getter();
-      assignProp(this, key2, value);
+      assignProp(this, key3, value);
       return value;
     },
     enumerable: true,
     configurable: true
   });
 }
-function putProp(target, key2, value) {
-  if (key2 in target)
-    assignProp(target, key2, value);
+function putProp(target, key3, value) {
+  if (key3 in target)
+    assignProp(target, key3, value);
   else
-    target[key2] = value;
+    target[key3] = value;
 }
 function mirrorShape(target, source, keys, wrap) {
   const raw = sourceShape(source);
-  for (const key2 of keys) {
-    const desc = Object.getOwnPropertyDescriptor(raw, key2);
+  for (const key3 of keys) {
+    const desc = Object.getOwnPropertyDescriptor(raw, key3);
     if (!desc.enumerable)
       continue;
     if (desc.get) {
-      deferProp(target, key2, () => {
-        const value = source._zod.def.shape[key2];
-        return wrap ? wrap(value, key2) : value;
+      deferProp(target, key3, () => {
+        const value = source._zod.def.shape[key3];
+        return wrap ? wrap(value, key3) : value;
       });
     } else
-      putProp(target, key2, wrap ? wrap(desc.value, key2) : desc.value);
+      putProp(target, key3, wrap ? wrap(desc.value, key3) : desc.value);
   }
 }
 function mirrorProps(target, source) {
-  for (const key2 of Reflect.ownKeys(source)) {
-    const desc = Object.getOwnPropertyDescriptor(source, key2);
+  for (const key3 of Reflect.ownKeys(source)) {
+    const desc = Object.getOwnPropertyDescriptor(source, key3);
     if (!desc.enumerable)
       continue;
     if (desc.get)
-      deferProp(target, key2, () => source[key2]);
+      deferProp(target, key3, () => source[key3]);
     else
-      putProp(target, key2, desc.value);
+      putProp(target, key3, desc.value);
   }
 }
 function mergeDefs(...defs) {
@@ -62345,11 +63060,11 @@ function cloneDef(schema) {
 function getElementAtPath(obj, path11) {
   if (!path11)
     return obj;
-  return path11.reduce((acc, key2) => acc?.[key2], obj);
+  return path11.reduce((acc, key3) => acc?.[key3], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
-  const promises = keys.map((key2) => promisesObj[key2]);
+  const promises = keys.map((key3) => promisesObj[key3]);
   return Promise.all(promises).then((results) => {
     const resolvedObj = {};
     for (let i = 0; i < keys.length; i++) {
@@ -62421,8 +63136,8 @@ function shallowClone(o) {
 }
 function numKeys(data) {
   let keyCount = 0;
-  for (const key2 in data) {
-    if (Object.prototype.hasOwnProperty.call(data, key2)) {
+  for (const key3 in data) {
+    if (Object.prototype.hasOwnProperty.call(data, key3)) {
       keyCount++;
     }
   }
@@ -62576,12 +63291,12 @@ function pick(schema, mask) {
 function maskedKeys(schema, mask) {
   const raw = sourceShape(schema);
   const keys = [];
-  for (const key2 of Reflect.ownKeys(mask)) {
-    if (!Object.getOwnPropertyDescriptor(raw, key2)?.enumerable) {
-      throw new Error(`Unrecognized key: "${String(key2)}"`);
+  for (const key3 of Reflect.ownKeys(mask)) {
+    if (!Object.getOwnPropertyDescriptor(raw, key3)?.enumerable) {
+      throw new Error(`Unrecognized key: "${String(key3)}"`);
     }
-    if (mask[key2])
-      keys.push(key2);
+    if (mask[key3])
+      keys.push(key3);
   }
   return keys;
 }
@@ -62594,7 +63309,7 @@ function omit(schema, mask) {
   }
   const omitted = new Set(maskedKeys(schema, mask));
   const newShape = {};
-  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)).filter((key2) => !omitted.has(key2)));
+  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)).filter((key3) => !omitted.has(key3)));
   return clone(schema, mergeDefs(currDef, { shape: newShape, checks: [] }));
 }
 function extend(schema, shape) {
@@ -62605,8 +63320,8 @@ function extend(schema, shape) {
   const hasChecks = checks && checks.length > 0;
   if (hasChecks) {
     const existingShape = sourceShape(schema);
-    for (const key2 of Reflect.ownKeys(shape)) {
-      if (Object.getOwnPropertyDescriptor(existingShape, key2) !== void 0) {
+    for (const key3 of Reflect.ownKeys(shape)) {
+      if (Object.getOwnPropertyDescriptor(existingShape, key3) !== void 0) {
         throw new Error("Cannot overwrite keys on object schemas containing refinements. Use `.safeExtend()` instead.");
       }
     }
@@ -62653,15 +63368,15 @@ function partial(Class2, schema, mask, name = "partial") {
   }
   const selected = mask ? new Set(maskedKeys(schema, mask)) : void 0;
   const newShape = {};
-  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), Class2 && ((value, key2) => selected && !selected.has(key2) ? value : new Class2({ type: "optional", innerType: value })));
+  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), Class2 && ((value, key3) => selected && !selected.has(key3) ? value : new Class2({ type: "optional", innerType: value })));
   return clone(schema, mergeDefs(schema._zod.def, { shape: newShape, checks: [] }));
 }
 function required(Class2, schema, mask) {
   const selected = mask ? new Set(maskedKeys(schema, mask)) : void 0;
   const newShape = {};
-  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), (value, key2) => (
+  mirrorShape(newShape, schema, Reflect.ownKeys(sourceShape(schema)), (value, key3) => (
     // overwrite with non-optional
-    selected && !selected.has(key2) ? value : new Class2({ type: "nonoptional", innerType: value })
+    selected && !selected.has(key3) ? value : new Class2({ type: "nonoptional", innerType: value })
   ));
   return clone(schema, mergeDefs(schema._zod.def, { shape: newShape }));
 }
@@ -62848,46 +63563,46 @@ var Class = class {
   }
 };
 function members(proto, table) {
-  for (const key2 in table) {
-    const desc = Object.getOwnPropertyDescriptor(table, key2);
+  for (const key3 in table) {
+    const desc = Object.getOwnPropertyDescriptor(table, key3);
     if (desc.get)
-      Object.defineProperty(proto, key2, { ...desc, enumerable: false });
+      Object.defineProperty(proto, key3, { ...desc, enumerable: false });
     else
-      defineBound(proto, key2, desc.value);
+      defineBound(proto, key3, desc.value);
   }
 }
-function own(inst, key2, value, enumerable = true) {
-  Object.defineProperty(inst, key2, { configurable: true, writable: true, enumerable, value });
+function own(inst, key3, value, enumerable = true) {
+  Object.defineProperty(inst, key3, { configurable: true, writable: true, enumerable, value });
   return value;
 }
-function hide(inst, key2, value) {
-  return own(inst, key2, value, false);
+function hide(inst, key3, value) {
+  return own(inst, key3, value, false);
 }
 // @__NO_SIDE_EFFECTS__
 function derived(computes, table) {
-  for (const key2 in computes) {
-    const compute = computes[key2];
-    Object.defineProperty(table, key2, {
+  for (const key3 in computes) {
+    const compute = computes[key3];
+    Object.defineProperty(table, key3, {
       configurable: true,
       enumerable: true,
       get() {
-        return own(this, key2, compute(this));
+        return own(this, key3, compute(this));
       },
       set(value) {
-        own(this, key2, value);
+        own(this, key3, value);
       }
     });
   }
   return table;
 }
-function defineBound(proto, key2, fn) {
-  Object.defineProperty(proto, key2, {
+function defineBound(proto, key3, fn) {
+  Object.defineProperty(proto, key3, {
     configurable: true,
     get() {
-      return this == null ? fn : own(this, key2, fn.bind(this));
+      return this == null ? fn : own(this, key3, fn.bind(this));
     },
     set(value) {
-      own(this, key2, value);
+      own(this, key3, value);
     }
   });
 }
@@ -62904,53 +63619,53 @@ var breaker = {
     return void 0;
   }
 };
-function defineLazyInternal(inst, key2, compute) {
+function defineLazyInternal(inst, key3, compute) {
   const proto = Object.getPrototypeOf(inst._zod);
-  if (key2 in proto && installing !== inst._zod) {
+  if (key3 in proto && installing !== inst._zod) {
     installing = void 0;
     return;
   }
   installing = inst._zod;
-  Object.defineProperty(proto, key2, {
+  Object.defineProperty(proto, key3, {
     configurable: true,
     get() {
-      Object.defineProperty(this, key2, breaker);
+      Object.defineProperty(this, key3, breaker);
       const outer = broke;
       broke = false;
       try {
         const value = compute(this);
         if (broke)
-          delete this[key2];
+          delete this[key3];
         else
-          Object.defineProperty(this, key2, { configurable: true, writable: true, value });
+          Object.defineProperty(this, key3, { configurable: true, writable: true, value });
         broke = broke || outer;
         return value;
       } catch (err2) {
-        delete this[key2];
+        delete this[key3];
         broke = broke || outer;
         throw err2;
       }
     },
     set(value) {
-      Object.defineProperty(this, key2, { configurable: true, writable: true, value });
+      Object.defineProperty(this, key3, { configurable: true, writable: true, value });
     }
   });
 }
-function installLazyProp(inst, key2, make, enumerable) {
-  const proto = claim(inst, key2);
+function installLazyProp(inst, key3, make, enumerable) {
+  const proto = claim(inst, key3);
   if (!proto)
     return;
-  Object.defineProperty(proto, key2, {
+  Object.defineProperty(proto, key3, {
     configurable: true,
     get() {
       const desc = { configurable: true, writable: true, enumerable, value: void 0 };
-      Object.defineProperty(this, key2, desc);
+      Object.defineProperty(this, key3, desc);
       desc.value = make(this);
-      Object.defineProperty(this, key2, desc);
+      Object.defineProperty(this, key3, desc);
       return desc.value;
     },
     set(value) {
-      Object.defineProperty(this, key2, { configurable: true, writable: true, enumerable, value });
+      Object.defineProperty(this, key3, { configurable: true, writable: true, enumerable, value });
     }
   });
 }
@@ -63127,15 +63842,15 @@ var $ZodError = $constructor("$ZodError", initializer);
 var $ZodRealError = $constructor("$ZodError", initializer, void 0, {
   Parent: Error
 });
-function node(obj, key2, make) {
-  if (!Object.prototype.hasOwnProperty.call(obj, key2)) {
-    if (key2 === "__proto__") {
-      Object.defineProperty(obj, key2, { value: make(), writable: true, enumerable: true, configurable: true });
+function node(obj, key3, make) {
+  if (!Object.prototype.hasOwnProperty.call(obj, key3)) {
+    if (key3 === "__proto__") {
+      Object.defineProperty(obj, key3, { value: make(), writable: true, enumerable: true, configurable: true });
     } else {
-      obj[key2] = make();
+      obj[key3] = make();
     }
   }
-  return obj[key2];
+  return obj[key3];
 }
 function flattenError(error62, mapper = (issue2) => issue2.message) {
   const fieldErrors = {};
@@ -64044,16 +64759,16 @@ var $ZodCheckProperties = /* @__PURE__ */ $constructor("$ZodCheckProperties", (i
       payload.issues.push({ expected: "object", code: "invalid_type", input: payload.value, inst });
       return void 0;
     }
-    entries ?? (entries = Reflect.ownKeys(def.shape).map((key2) => [key2, def.shape[key2]]));
+    entries ?? (entries = Reflect.ownKeys(def.shape).map((key3) => [key3, def.shape[key3]]));
     const input2 = payload.value;
     let proms;
-    for (const [key2, schema] of entries) {
-      const result = schema._zod.run({ value: input2[key2], issues: [] }, {});
+    for (const [key3, schema] of entries) {
+      const result = schema._zod.run({ value: input2[key3], issues: [] }, {});
       if (result instanceof Promise) {
         proms ?? (proms = []);
-        proms.push(result.then((result2) => handleCheckPropertyResult(result2, payload, key2)));
+        proms.push(result.then((result2) => handleCheckPropertyResult(result2, payload, key3)));
       } else {
-        handleCheckPropertyResult(result, payload, key2);
+        handleCheckPropertyResult(result, payload, key3);
       }
     }
     if (proms)
@@ -64954,8 +65669,8 @@ var $ZodArray = /* @__PURE__ */ $constructor("$ZodArray", (inst, def) => {
   };
   capSize(inst, arraySize);
 });
-function handlePropertyResult(result, final, key2, input2, optin, optout) {
-  const isPresent = key2 in input2;
+function handlePropertyResult(result, final, key3, input2, optin, optout) {
+  const isPresent = key3 in input2;
   const isOptionalOut = optout === "optional";
   if (!isPresent && isOptionalOut && optin === "optional") {
     return;
@@ -64964,7 +65679,7 @@ function handlePropertyResult(result, final, key2, input2, optin, optout) {
     if (optin !== void 0 && isOptionalOut && !isPresent) {
       return;
     }
-    final.issues.push(...prefixIssues(key2, result.issues));
+    final.issues.push(...prefixIssues(key3, result.issues));
   }
   if (!isPresent && optin === void 0) {
     if (!result.issues.length) {
@@ -64972,17 +65687,17 @@ function handlePropertyResult(result, final, key2, input2, optin, optout) {
         code: "invalid_type",
         expected: "nonoptional",
         input: void 0,
-        path: [key2]
+        path: [key3]
       });
     }
     return;
   }
   if (result.value === void 0) {
     if (isPresent || optin === "defaulted" && !isOptionalOut) {
-      final.value[key2] = void 0;
+      final.value[key3] = void 0;
     }
   } else {
-    final.value[key2] = result.value;
+    final.value[key3] = result.value;
   }
 }
 var NO_SYMBOL_KEYS = [];
@@ -65015,28 +65730,28 @@ function handleCatchall(proms, input2, payload, ctx, def, inst, abortEarly) {
   const optin = _catchall.optin;
   const optout = _catchall.optout;
   let seen = 0;
-  for (const key2 in input2) {
+  for (const key3 in input2) {
     if (abortEarly && payload.issues.length !== seen) {
       if (aborted(payload, seen))
         break;
       seen = payload.issues.length;
     }
-    if (keySet.has(key2))
+    if (keySet.has(key3))
       continue;
-    if (key2 === "__proto__") {
+    if (key3 === "__proto__") {
       if (t === "never")
-        unrecognized.push(key2);
+        unrecognized.push(key3);
       continue;
     }
     if (t === "never") {
-      unrecognized.push(key2);
+      unrecognized.push(key3);
       continue;
     }
-    const r = _catchall.run({ value: input2[key2], issues: [] }, ctx);
+    const r = _catchall.run({ value: input2[key3], issues: [] }, ctx);
     if (r instanceof Promise) {
-      proms.push(r.then((r2) => handlePropertyResult(r2, payload, key2, input2, optin, optout)));
+      proms.push(r.then((r2) => handlePropertyResult(r2, payload, key3, input2, optin, optout)));
     } else {
-      handlePropertyResult(r, payload, key2, input2, optin, optout);
+      handlePropertyResult(r, payload, key3, input2, optin, optout);
     }
   }
   if (unrecognized.length) {
@@ -65073,16 +65788,16 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
   defineLazyInternal(inst, "propValues", (zod) => {
     const shape = zod.def.shape;
     const propValues = {};
-    for (const key2 in shape) {
-      const field = shape[key2]._zod;
+    for (const key3 in shape) {
+      const field = shape[key3]._zod;
       if (field.values) {
-        if (!Object.prototype.hasOwnProperty.call(propValues, key2)) {
-          assignProp(propValues, key2, /* @__PURE__ */ new Set());
+        if (!Object.prototype.hasOwnProperty.call(propValues, key3)) {
+          assignProp(propValues, key3, /* @__PURE__ */ new Set());
         }
         for (const v of field.values)
-          propValues[key2].add(v);
+          propValues[key3].add(v);
         if (field.optin !== void 0)
-          propValues[key2].add(void 0);
+          propValues[key3].add(void 0);
       }
     }
     return propValues;
@@ -65109,22 +65824,22 @@ var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
     const shape = value.shape;
     const abortEarly = ctx?.abortEarly;
     let seen = payload.issues.length;
-    for (const key2 of value.allKeys) {
+    for (const key3 of value.allKeys) {
       if (abortEarly && payload.issues.length !== seen) {
         if (aborted(payload, seen))
           break;
         seen = payload.issues.length;
       }
-      if (key2 === "__proto__")
+      if (key3 === "__proto__")
         continue;
-      const el = shape[key2];
+      const el = shape[key3];
       const optin = el._zod.optin;
       const optout = el._zod.optout;
-      const r = el._zod.run({ value: input2[key2], issues: [] }, ctx);
+      const r = el._zod.run({ value: input2[key3], issues: [] }, ctx);
       if (r instanceof Promise) {
-        proms.push(r.then((r2) => handlePropertyResult(r2, payload, key2, input2, optin, optout)));
+        proms.push(r.then((r2) => handlePropertyResult(r2, payload, key3, input2, optin, optout)));
       } else {
-        handlePropertyResult(r, payload, key2, input2, optin, optout);
+        handlePropertyResult(r, payload, key3, input2, optin, optout);
       }
     }
     if (!catchall) {
@@ -65158,17 +65873,17 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
     doc.write(`const input = payload.value;`);
     const ids = /* @__PURE__ */ Object.create(null);
     let counter = 0;
-    for (const key2 of normalized.allKeys) {
-      ids[key2] = `key_${counter++}`;
+    for (const key3 of normalized.allKeys) {
+      ids[key3] = `key_${counter++}`;
     }
     doc.write(memo2 ? `const newResult = memo.alloc(inst, payload, {}, ctx);` : `const newResult = {};`);
-    for (const key2 of normalized.allKeys) {
-      if (key2 === "__proto__")
+    for (const key3 of normalized.allKeys) {
+      if (key3 === "__proto__")
         continue;
-      const id = ids[key2];
-      const k = typeof key2 === "symbol" ? `syms[${syms.indexOf(key2)}]` : esc(key2);
+      const id = ids[key3];
+      const k = typeof key3 === "symbol" ? `syms[${syms.indexOf(key3)}]` : esc(key3);
       const isPresent = `${k} in input`;
-      const schema = shape[key2];
+      const schema = shape[key3];
       const optin = schema?._zod?.optin;
       const isOptionalIn = optin !== void 0;
       const isOptionalOut = schema?._zod?.optout === "optional";
@@ -65502,21 +66217,21 @@ function mergeValues2(a, b) {
   }
   if (isPlainObject2(a) && isPlainObject2(b)) {
     const bKeys = Object.keys(b);
-    const sharedKeys = Object.keys(a).filter((key2) => bKeys.indexOf(key2) !== -1);
+    const sharedKeys = Object.keys(a).filter((key3) => bKeys.indexOf(key3) !== -1);
     const newObj = { ...a, ...b };
     if (Object.prototype.hasOwnProperty.call(newObj, "__proto__"))
       delete newObj.__proto__;
-    for (const key2 of sharedKeys) {
-      if (key2 === "__proto__")
+    for (const key3 of sharedKeys) {
+      if (key3 === "__proto__")
         continue;
-      const sharedValue = mergeValues2(a[key2], b[key2]);
+      const sharedValue = mergeValues2(a[key3], b[key3]);
       if (!sharedValue.valid) {
         return {
           valid: false,
-          mergeErrorPath: [key2, ...sharedValue.mergeErrorPath]
+          mergeErrorPath: [key3, ...sharedValue.mergeErrorPath]
         };
       }
-      newObj[key2] = sharedValue.data;
+      newObj[key3] = sharedValue.data;
     }
     return { valid: true, data: newObj };
   }
@@ -65675,9 +66390,9 @@ var $ZodTuple = /* @__PURE__ */ $constructor("$ZodTuple", (inst, def) => {
     return handleTupleResults(itemResults, payload, items, input2, optoutStart);
   };
 });
-function getTupleOptStart(items, key2) {
+function getTupleOptStart(items, key3) {
   for (let i = items.length - 1; i >= 0; i--) {
-    const omittable = key2 === "optin" ? items[i]._zod.optin !== void 0 : items[i]._zod.optout === "optional";
+    const omittable = key3 === "optin" ? items[i]._zod.optin !== void 0 : items[i]._zod.optout === "optional";
     if (!omittable)
       return i + 1;
   }
@@ -65735,12 +66450,12 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
     if (values && !def.partial) {
       payload.value = memo2 ? memo2.alloc(inst, payload, {}, ctx) : {};
       const recordKeys = /* @__PURE__ */ new Set();
-      for (const key2 of values) {
-        if (typeof key2 === "string" || typeof key2 === "number" || typeof key2 === "symbol") {
-          recordKeys.add(typeof key2 === "number" ? key2.toString() : key2);
-          if (key2 === "__proto__")
+      for (const key3 of values) {
+        if (typeof key3 === "string" || typeof key3 === "number" || typeof key3 === "symbol") {
+          recordKeys.add(typeof key3 === "number" ? key3.toString() : key3);
+          if (key3 === "__proto__")
             continue;
-          const keyResult = def.keyType._zod.run({ value: key2, issues: [] }, ctx);
+          const keyResult = def.keyType._zod.run({ value: key3, issues: [] }, ctx);
           if (keyResult instanceof Promise) {
             throw new Error("Async schemas not supported in object keys currently");
           }
@@ -65749,8 +66464,8 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
               code: "invalid_key",
               origin: "record",
               issues: keyResult.issues.map((iss) => finalizeIssue(iss, ctx, config2())),
-              input: key2,
-              path: [key2],
+              input: key3,
+              path: [key3],
               inst
             });
             continue;
@@ -65758,32 +66473,32 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
           const outKey = keyResult.value;
           if (outKey === "__proto__")
             continue;
-          const result = def.valueType._zod.run({ value: input2[key2], issues: [] }, ctx);
+          const result = def.valueType._zod.run({ value: input2[key3], issues: [] }, ctx);
           if (result instanceof Promise) {
             proms.push(result.then((result2) => {
               if (result2.issues.length) {
-                payload.issues.push(...prefixIssues(key2, result2.issues));
+                payload.issues.push(...prefixIssues(key3, result2.issues));
               }
               payload.value[outKey] = result2.value;
             }));
           } else {
             if (result.issues.length) {
-              payload.issues.push(...prefixIssues(key2, result.issues));
+              payload.issues.push(...prefixIssues(key3, result.issues));
             }
             payload.value[outKey] = result.value;
           }
         }
       }
       let unrecognized;
-      for (const key2 in input2) {
-        if (!recordKeys.has(key2)) {
+      for (const key3 in input2) {
+        if (!recordKeys.has(key3)) {
           if (def.mode === "loose") {
-            if (key2 === "__proto__")
+            if (key3 === "__proto__")
               continue;
-            payload.value[key2] = input2[key2];
+            payload.value[key3] = input2[key3];
           } else {
             unrecognized = unrecognized ?? [];
-            unrecognized.push(key2);
+            unrecognized.push(key3);
           }
         }
       }
@@ -65799,18 +66514,18 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
     } else {
       payload.value = memo2 ? memo2.alloc(inst, payload, {}, ctx) : {};
       let unrecognized;
-      for (const key2 of Reflect.ownKeys(input2)) {
-        if (key2 === "__proto__")
+      for (const key3 of Reflect.ownKeys(input2)) {
+        if (key3 === "__proto__")
           continue;
-        if (!Object.prototype.propertyIsEnumerable.call(input2, key2))
+        if (!Object.prototype.propertyIsEnumerable.call(input2, key3))
           continue;
-        let keyResult = def.keyType._zod.run({ value: key2, issues: [] }, ctx);
+        let keyResult = def.keyType._zod.run({ value: key3, issues: [] }, ctx);
         if (keyResult instanceof Promise) {
           throw new Error("Async schemas not supported in object keys currently");
         }
-        const checkNumericKey = typeof key2 === "string" && number.test(key2) && keyResult.issues.length;
+        const checkNumericKey = typeof key3 === "string" && number.test(key3) && keyResult.issues.length;
         if (checkNumericKey) {
-          const retryResult = def.keyType._zod.run({ value: Number(key2), issues: [] }, ctx);
+          const retryResult = def.keyType._zod.run({ value: Number(key3), issues: [] }, ctx);
           if (retryResult instanceof Promise) {
             throw new Error("Async schemas not supported in object keys currently");
           }
@@ -65820,17 +66535,17 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
         }
         if (keyResult.issues.length) {
           if (def.mode === "loose") {
-            payload.value[key2] = input2[key2];
+            payload.value[key3] = input2[key3];
           } else if (values) {
             unrecognized = unrecognized ?? [];
-            unrecognized.push(key2);
+            unrecognized.push(key3);
           } else {
             payload.issues.push({
               code: "invalid_key",
               origin: "record",
               issues: keyResult.issues.map((iss) => finalizeIssue(iss, ctx, config2())),
-              input: key2,
-              path: [key2],
+              input: key3,
+              path: [key3],
               inst
             });
           }
@@ -65839,17 +66554,17 @@ var $ZodRecord = /* @__PURE__ */ $constructor("$ZodRecord", (inst, def) => {
         const outKey = keyResult.value;
         if (outKey === "__proto__")
           continue;
-        const result = def.valueType._zod.run({ value: input2[key2], issues: [] }, ctx);
+        const result = def.valueType._zod.run({ value: input2[key3], issues: [] }, ctx);
         if (result instanceof Promise) {
           proms.push(result.then((result2) => {
             if (result2.issues.length) {
-              payload.issues.push(...prefixIssues(key2, result2.issues));
+              payload.issues.push(...prefixIssues(key3, result2.issues));
             }
             payload.value[outKey] = result2.value;
           }));
         } else {
           if (result.issues.length) {
-            payload.issues.push(...prefixIssues(key2, result.issues));
+            payload.issues.push(...prefixIssues(key3, result.issues));
           }
           payload.value[outKey] = result.value;
         }
@@ -65889,20 +66604,20 @@ var $ZodMap = /* @__PURE__ */ $constructor("$ZodMap", (inst, def) => {
     payload.value = memo2 ? memo2.alloc(inst, payload, /* @__PURE__ */ new Map(), ctx) : /* @__PURE__ */ new Map();
     const abortEarly = ctx?.abortEarly;
     let seen = payload.issues.length;
-    for (const [key2, value] of input2) {
+    for (const [key3, value] of input2) {
       if (abortEarly && payload.issues.length !== seen) {
         if (aborted(payload, seen))
           break;
         seen = payload.issues.length;
       }
-      const keyResult = def.keyType._zod.run({ value: key2, issues: [] }, ctx);
+      const keyResult = def.keyType._zod.run({ value: key3, issues: [] }, ctx);
       const valueResult = def.valueType._zod.run({ value, issues: [] }, ctx);
       if (keyResult instanceof Promise || valueResult instanceof Promise) {
         proms.push(Promise.all([keyResult, valueResult]).then(([keyResult2, valueResult2]) => {
-          handleMapResult(keyResult2, valueResult2, payload, key2, input2, inst, ctx);
+          handleMapResult(keyResult2, valueResult2, payload, key3, input2, inst, ctx);
         }));
       } else {
-        handleMapResult(keyResult, valueResult, payload, key2, input2, inst, ctx);
+        handleMapResult(keyResult, valueResult, payload, key3, input2, inst, ctx);
       }
     }
     if (proms.length)
@@ -65911,10 +66626,10 @@ var $ZodMap = /* @__PURE__ */ $constructor("$ZodMap", (inst, def) => {
   };
   capSize(inst, mapSize);
 });
-function handleMapResult(keyResult, valueResult, final, key2, input2, inst, ctx) {
+function handleMapResult(keyResult, valueResult, final, key3, input2, inst, ctx) {
   if (keyResult.issues.length) {
-    if (propertyKeyTypes.has(typeof key2)) {
-      final.issues.push(...prefixIssues(key2, keyResult.issues));
+    if (propertyKeyTypes.has(typeof key3)) {
+      final.issues.push(...prefixIssues(key3, keyResult.issues));
     } else {
       final.issues.push({
         code: "invalid_key",
@@ -65926,15 +66641,15 @@ function handleMapResult(keyResult, valueResult, final, key2, input2, inst, ctx)
     }
   }
   if (valueResult.issues.length) {
-    if (propertyKeyTypes.has(typeof key2)) {
-      final.issues.push(...prefixIssues(key2, valueResult.issues));
+    if (propertyKeyTypes.has(typeof key3)) {
+      final.issues.push(...prefixIssues(key3, valueResult.issues));
     } else {
       final.issues.push({
         origin: "map",
         code: "invalid_element",
         input: input2,
         inst,
-        key: key2,
+        key: key3,
         issues: valueResult.issues.map((iss) => finalizeIssue(iss, ctx, config2()))
       });
     }
@@ -66609,8 +67324,8 @@ function isRecursive(inst, stack, resolve3) {
   };
   const shape = (sh, spread) => {
     let answer = NONE;
-    for (const key2 of Reflect.ownKeys(sh)) {
-      const desc = Object.getOwnPropertyDescriptor(sh, key2);
+    for (const key3 of Reflect.ownKeys(sh)) {
+      const desc = Object.getOwnPropertyDescriptor(sh, key3);
       if (spread && !desc.enumerable)
         continue;
       const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve3) : NONE;
@@ -66706,8 +67421,8 @@ function isRecursive(inst, stack, resolve3) {
       break;
     default: {
       kind;
-      for (const key2 in def) {
-        const desc = Object.getOwnPropertyDescriptor(def, key2);
+      for (const key3 in def) {
+        const desc = Object.getOwnPropertyDescriptor(def, key3);
         if (!desc || desc.get)
           continue;
         const value = desc.value;
@@ -74516,9 +75231,9 @@ function withParser(schema, parser) {
     if (ctx && isBackEdge(ctx, payload.value)) {
       return originalRun(payload, ctx);
     }
-    const out = parser(payload.value);
-    if (out !== INVALID2) {
-      payload.value = out;
+    const out3 = parser(payload.value);
+    if (out3 !== INVALID2) {
+      payload.value = out3;
       return payload;
     }
     if (ctx)
@@ -74539,9 +75254,9 @@ function installCompiledUserMethods(target, source, parser) {
   if (typeof sourceAny.safeParse === "function") {
     const originalSafeParse = sourceAny.safeParse;
     targetAny.safeParse = (data, params) => {
-      const out = parser(data);
-      if (out !== INVALID2) {
-        return { success: true, data: out };
+      const out3 = parser(data);
+      if (out3 !== INVALID2) {
+        return { success: true, data: out3 };
       }
       return originalSafeParse(data, params);
     };
@@ -74549,9 +75264,9 @@ function installCompiledUserMethods(target, source, parser) {
   if (typeof sourceAny.parse === "function") {
     const originalParse = sourceAny.parse;
     targetAny.parse = (data, params) => {
-      const out = parser(data);
-      if (out !== INVALID2) {
-        return out;
+      const out3 = parser(data);
+      if (out3 !== INVALID2) {
+        return out3;
       }
       return originalParse(data, params);
     };
@@ -74840,11 +75555,11 @@ function generatePropertiesChecks(doc, ctx, def, accessor) {
   }
   doc.write(`if (${accessor} == null) return INVALID;`);
   const shape = def.shape;
-  for (const key2 of Reflect.ownKeys(shape)) {
-    const keyExpr = typeof key2 === "symbol" ? addConstant(ctx, key2) : esc(key2);
+  for (const key3 of Reflect.ownKeys(shape)) {
+    const keyExpr = typeof key3 === "symbol" ? addConstant(ctx, key3) : esc(key3);
     const inputVar = newVar(ctx);
     doc.write(`const ${inputVar} = ${accessor}[${keyExpr}];`);
-    compileChild(doc, ctx, shape[key2], inputVar, false);
+    compileChild(doc, ctx, shape[key3], inputVar, false);
   }
 }
 function generatePropertyCheck(doc, ctx, def, accessor) {
@@ -75237,9 +75952,9 @@ function generateObjectCheck(doc, ctx, schema, accessor, buildsValue = true) {
     throw new ZodCompileUnsupportedError('object shape key "__proto__"');
   }
   const propOutputs = /* @__PURE__ */ new Map();
-  for (const key2 of allKeys) {
-    const propSchema = propShape[key2];
-    const kx = keyExpr(key2);
+  for (const key3 of allKeys) {
+    const propSchema = propShape[key3];
+    const kx = keyExpr(key3);
     const inputVar = newVar(ctx);
     doc.write(`const ${inputVar} = ${accessor}[${kx}];`);
     if (propSchema._zod.optin !== void 0) {
@@ -75260,14 +75975,14 @@ function generateObjectCheck(doc, ctx, schema, accessor, buildsValue = true) {
       } else {
         doc.write(`if (${outputVar2} === INVALID) return INVALID;`);
       }
-      propOutputs.set(key2, outputVar2);
+      propOutputs.set(key3, outputVar2);
     } else {
       if (requiresPresenceCheck(propSchema)) {
         doc.write(`if (!(${kx} in ${accessor})) return INVALID;`);
       }
       const outputAccessor = compileChild(doc, ctx, propSchema, inputVar, buildsValue);
       if (outputAccessor !== null)
-        propOutputs.set(key2, outputAccessor);
+        propOutputs.set(key3, outputAccessor);
     }
   }
   const catchall = def.catchall;
@@ -75312,13 +76027,13 @@ function generateObjectCheck(doc, ctx, schema, accessor, buildsValue = true) {
     doc.write(`const ${outputVar} = {};`);
     for (const k of allKeys) {
       const kx = keyExpr(k);
-      const out = propOutputs.get(k);
+      const out3 = propOutputs.get(k);
       if (dropsWhenAbsent(propShape[k])) {
-        doc.write(`if (${kx} in ${accessor}) ${outputVar}[${kx}] = ${out};`);
+        doc.write(`if (${kx} in ${accessor}) ${outputVar}[${kx}] = ${out3};`);
       } else if (mayOmitUndefined(propShape[k])) {
-        doc.write(`if (${out} !== undefined || ${kx} in ${accessor}) ${outputVar}[${kx}] = ${out};`);
+        doc.write(`if (${out3} !== undefined || ${kx} in ${accessor}) ${outputVar}[${kx}] = ${out3};`);
       } else {
-        doc.write(`${outputVar}[${kx}] = ${out};`);
+        doc.write(`${outputVar}[${kx}] = ${out3};`);
       }
     }
   }
@@ -75688,9 +76403,9 @@ function generateTupleCheck(doc, ctx, schema, accessor) {
   }
   return outputVar;
 }
-function getTupleOptStart2(items, key2) {
+function getTupleOptStart2(items, key3) {
   for (let i = items.length - 1; i >= 0; i--) {
-    const omittable = key2 === "optin" ? items[i]._zod.optin !== void 0 : items[i]._zod.optout === "optional";
+    const omittable = key3 === "optin" ? items[i]._zod.optin !== void 0 : items[i]._zod.optout === "optional";
     if (!omittable)
       return i + 1;
   }
@@ -75820,16 +76535,16 @@ function generateRecordCheck(doc, ctx, schema, accessor) {
   const keyValues = recordDef.partial ? void 0 : def.keyType._zod.values;
   if (keyValues) {
     const inputKeys = [];
-    for (const key2 of keyValues) {
-      if (!(typeof key2 === "string" || typeof key2 === "number" || typeof key2 === "symbol")) {
-        throw new ZodCompileUnsupportedError(`record key value ${String(key2)}`);
+    for (const key3 of keyValues) {
+      if (!(typeof key3 === "string" || typeof key3 === "number" || typeof key3 === "symbol")) {
+        throw new ZodCompileUnsupportedError(`record key value ${String(key3)}`);
       }
-      const inputKey = typeof key2 === "number" ? key2.toString() : key2;
+      const inputKey = typeof key3 === "number" ? key3.toString() : key3;
       if (inputKey === "__proto__") {
         throw new ZodCompileUnsupportedError('record key "__proto__"');
       }
       inputKeys.push(inputKey);
-      const keyConst = addConstant(ctx, key2);
+      const keyConst = addConstant(ctx, key3);
       const outKey = generateCheck(doc, ctx, def.keyType, keyConst);
       const valueVar = newVar(ctx);
       doc.write(`const ${valueVar} = ${accessor}[${literalPropertyKey(ctx, inputKey)}];`);
@@ -75907,10 +76622,10 @@ function emitOwnKeys(doc, ctx, accessor, kVar, body, onSymbol) {
   });
   doc.write(`}`);
 }
-function literalPropertyKey(ctx, key2) {
-  if (typeof key2 === "string")
-    return esc(key2);
-  return addConstant(ctx, key2);
+function literalPropertyKey(ctx, key3) {
+  if (typeof key3 === "string")
+    return esc(key3);
+  return addConstant(ctx, key3);
 }
 function generateMapCheck(doc, ctx, schema, accessor) {
   const def = schema._zod.def;
@@ -76950,11 +77665,11 @@ function _catch(Class2, innerType, catchValue) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function _pipe(Class2, in_, out) {
+function _pipe(Class2, in_, out3) {
   return new Class2({
     type: "pipe",
     in: in_,
-    out
+    out: out3
   });
 }
 // @__NO_SIDE_EFFECTS__
@@ -77139,9 +77854,9 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
-    for (const key2 of Reflect.ownKeys(source)) {
-      if (Object.prototype.propertyIsEnumerable.call(source, key2)) {
-        assignProp(target, key2, source[key2]);
+    for (const key3 of Reflect.ownKeys(source)) {
+      if (Object.prototype.propertyIsEnumerable.call(source, key3)) {
+        assignProp(target, key3, source[key3]);
       }
     }
   }
@@ -77287,8 +78002,8 @@ function extractDefs(ctx, schema) {
     if (defId)
       seen.defId = defId;
     const schema2 = seen.schema;
-    for (const key2 in schema2) {
-      delete schema2[key2];
+    for (const key3 in schema2) {
+      delete schema2[key3];
     }
     schema2.$ref = ref;
   };
@@ -77369,8 +78084,8 @@ function foldObjects(members2) {
   for (const member of members2) {
     if (typeof member !== "object" || member.type !== "object")
       return null;
-    for (const key2 in member) {
-      if (!FOLDABLE_KEYS.has(key2))
+    for (const key3 in member) {
+      if (!FOLDABLE_KEYS.has(key3))
         return null;
     }
     objects.push(member);
@@ -77378,22 +78093,22 @@ function foldObjects(members2) {
   const properties = {};
   const required2 = /* @__PURE__ */ new Set();
   for (const object3 of objects) {
-    for (const key2 in object3.properties) {
-      if (Object.prototype.hasOwnProperty.call(properties, key2))
+    for (const key3 in object3.properties) {
+      if (Object.prototype.hasOwnProperty.call(properties, key3))
         continue;
       const parts2 = [];
       for (const other of objects) {
-        const part = other.properties?.[key2] ?? undeclaredConstraint(other);
+        const part = other.properties?.[key3] ?? undeclaredConstraint(other);
         if (part === null || part === void 0)
           continue;
         if (!parts2.some((seen) => JSON.stringify(seen) === JSON.stringify(part)))
           parts2.push(part);
       }
       const merged = parts2.length === 1 ? parts2[0] : foldObjects(parts2) ?? { allOf: parts2 };
-      assignProp(properties, key2, merged);
+      assignProp(properties, key3, merged);
     }
-    for (const key2 of object3.required ?? [])
-      required2.add(key2);
+    for (const key3 of object3.required ?? [])
+      required2.add(key3);
   }
   const folded = { type: "object", properties };
   if (required2.size)
@@ -77418,8 +78133,8 @@ function foldIntersection(json3) {
   const allOf = json3.allOf;
   if (!Array.isArray(allOf) || allOf.length < 2)
     return;
-  for (const key2 of FOLDABLE_KEYS)
-    if (key2 in json3)
+  for (const key3 of FOLDABLE_KEYS)
+    if (key3 in json3)
       return;
   const unions = allOf.filter((m) => UNION_KEYS.some((k) => Array.isArray(m[k])));
   let folded = null;
@@ -77466,20 +78181,20 @@ function finalize(ctx, schema) {
       assignProps(schema2, _cached);
       const isParentRef = zodSchema._zod.parent === ref;
       if (isParentRef) {
-        for (const key2 in schema2) {
-          if (key2 === "$ref" || key2 === "allOf")
+        for (const key3 in schema2) {
+          if (key3 === "$ref" || key3 === "allOf")
             continue;
-          if (!(key2 in _cached)) {
-            delete schema2[key2];
+          if (!(key3 in _cached)) {
+            delete schema2[key3];
           }
         }
       }
       if (refSchema.$ref && refSeen.def) {
-        for (const key2 in schema2) {
-          if (key2 === "$ref" || key2 === "allOf")
+        for (const key3 in schema2) {
+          if (key3 === "$ref" || key3 === "allOf")
             continue;
-          if (key2 in refSeen.def && JSON.stringify(schema2[key2]) === JSON.stringify(refSeen.def[key2])) {
-            delete schema2[key2];
+          if (key3 in refSeen.def && JSON.stringify(schema2[key3]) === JSON.stringify(refSeen.def[key3])) {
+            delete schema2[key3];
           }
         }
       }
@@ -77491,11 +78206,11 @@ function finalize(ctx, schema) {
       if (parentSeen?.schema.$ref) {
         schema2.$ref = parentSeen.schema.$ref;
         if (parentSeen.def) {
-          for (const key2 in schema2) {
-            if (key2 === "$ref" || key2 === "allOf")
+          for (const key3 in schema2) {
+            if (key3 === "$ref" || key3 === "allOf")
               continue;
-            if (key2 in parentSeen.def && JSON.stringify(schema2[key2]) === JSON.stringify(parentSeen.def[key2])) {
-              delete schema2[key2];
+            if (key3 in parentSeen.def && JSON.stringify(schema2[key3]) === JSON.stringify(parentSeen.def[key3])) {
+              delete schema2[key3];
             }
           }
         }
@@ -77628,8 +78343,8 @@ function isTransforming(_schema, _ctx) {
     return isTransforming(def.in, ctx) || isTransforming(def.out, ctx);
   }
   if (def.type === "object") {
-    for (const key2 in def.shape) {
-      if (isTransforming(def.shape[key2], ctx))
+    for (const key3 in def.shape) {
+      if (isTransforming(def.shape[key3], ctx))
         return true;
     }
     return false;
@@ -77667,13 +78382,13 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
 };
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js
-var narrowMin = (agg, key2, value) => {
-  if (agg[key2] === void 0 || value > agg[key2])
-    agg[key2] = value;
+var narrowMin = (agg, key3, value) => {
+  if (agg[key3] === void 0 || value > agg[key3])
+    agg[key3] = value;
 };
-var narrowMax = (agg, key2, value) => {
-  if (agg[key2] === void 0 || value < agg[key2])
-    agg[key2] = value;
+var narrowMax = (agg, key3, value) => {
+  if (agg[key3] === void 0 || value < agg[key3])
+    agg[key3] = value;
 };
 var narrowBoth = (agg, value) => {
   narrowMin(agg, "minimum", value);
@@ -78011,17 +78726,17 @@ var objectProcessor = (schema, ctx, _json, params) => {
   }
   json3.type = "object";
   json3.properties = {};
-  for (const key2 in shape) {
-    assignProp(json3.properties, key2, processSchema(shape[key2], ctx, {
+  for (const key3 in shape) {
+    assignProp(json3.properties, key3, processSchema(shape[key3], ctx, {
       ...params,
-      path: [...params.path, "properties", key2]
+      path: [...params.path, "properties", key3]
     }));
   }
   const requiredKeys = [];
-  for (const key2 of Object.keys(shape)) {
-    const field = def.shape[key2];
+  for (const key3 of Object.keys(shape)) {
+    const field = def.shape[key3];
     if (ctx.io === "input" ? inputOptin(field) === void 0 : field._zod.optout === void 0) {
-      requiredKeys.push(key2);
+      requiredKeys.push(key3);
     }
   }
   if (requiredKeys.length > 0) {
@@ -78180,12 +78895,12 @@ function rewriteKeyNames(ctx) {
   const rewrites = /* @__PURE__ */ new Map();
   for (const record2 of pendingRecords.get(ctx) ?? []) {
     const seen = ctx.seen.get(record2);
-    const names = (seen?.def ?? seen?.schema)?.propertyNames;
-    if (!names || names === true || rewrites.has(names))
+    const names2 = (seen?.def ?? seen?.schema)?.propertyNames;
+    if (!names2 || names2 === true || rewrites.has(names2))
       continue;
-    const rewritten = stringifyKeyNames(bySchema, names, /* @__PURE__ */ new Set());
-    if (rewritten !== names)
-      rewrites.set(names, rewritten);
+    const rewritten = stringifyKeyNames(bySchema, names2, /* @__PURE__ */ new Set());
+    if (rewritten !== names2)
+      rewrites.set(names2, rewritten);
   }
   if (!rewrites.size)
     return;
@@ -78396,9 +79111,9 @@ function toJSONSchema(input2, params) {
     };
     ctx2.external = external;
     for (const entry of registry3._idmap.entries()) {
-      const [key2, schema] = entry;
+      const [key3, schema] = entry;
       extractDefs(ctx2, schema);
-      assignProp(schemas, key2, finalize(ctx2, schema));
+      assignProp(schemas, key3, finalize(ctx2, schema));
     }
     if (Object.keys(defs).length > 0) {
       const defsSegment = ctx2.target === "draft-2020-12" ? "$defs" : "definitions";
@@ -79357,17 +80072,17 @@ __export(checks_exports2, {
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
-function _lazyMethod(proto, key2, make) {
-  Object.defineProperty(proto, key2, {
+function _lazyMethod(proto, key3, make) {
+  Object.defineProperty(proto, key3, {
     configurable: true,
     enumerable: false,
     get() {
       const value = make(this);
-      Object.defineProperty(this, key2, { value, configurable: true, writable: true });
+      Object.defineProperty(this, key3, { value, configurable: true, writable: true });
       return value;
     },
     set(value) {
-      Object.defineProperty(this, key2, { value, configurable: true, writable: true });
+      Object.defineProperty(this, key3, { value, configurable: true, writable: true });
     }
   });
 }
@@ -80713,11 +81428,11 @@ var ZodPipe = /* @__PURE__ */ $constructor("ZodPipe", (inst, def) => {
   inst.in = def.in;
   inst.out = def.out;
 });
-function pipe(in_, out) {
+function pipe(in_, out3) {
   return new ZodPipe({
     type: "pipe",
     in: in_,
-    out
+    out: out3
     // ...util.normalizeParams(params),
   });
 }
@@ -80725,11 +81440,11 @@ var ZodCodec = /* @__PURE__ */ $constructor("ZodCodec", (inst, def) => {
   ZodPipe.init(inst, def);
   $ZodCodec.init(inst, def);
 });
-function codec(in_, out, params) {
+function codec(in_, out3, params) {
   return new ZodCodec({
     type: "pipe",
     in: in_,
-    out,
+    out: out3,
     transform: params.decode,
     reverseTransform: params.encode
   });
@@ -81037,11 +81752,11 @@ function resolveRef(ref, ctx) {
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
   if (path11[0] === defsKey) {
-    const key2 = path11[1] === void 0 ? void 0 : decodeJSONPointerSegment(path11[1]);
-    if (!key2 || !ctx.defs[key2]) {
+    const key3 = path11[1] === void 0 ? void 0 : decodeJSONPointerSegment(path11[1]);
+    if (!key3 || !ctx.defs[key3]) {
       throw new Error(`Reference not found: ${ref}`);
     }
-    return ctx.defs[key2];
+    return ctx.defs[key3];
   }
   throw new Error(`Reference not found: ${ref}`);
 }
@@ -81076,16 +81791,16 @@ function checkObjectGuards(objectSchema, guards) {
       });
     }
     if (guards.keySchema) {
-      for (const key2 of keys) {
-        const result = guards.keySchema.safeParse(key2);
+      for (const key3 of keys) {
+        const result = guards.keySchema.safeParse(key3);
         if (result.success)
           continue;
         payload.issues.push({
           code: "invalid_key",
           origin: "record",
           issues: result.error.issues,
-          input: key2,
-          path: [key2],
+          input: key3,
+          path: [key3],
           continue: true
         });
       }
@@ -81110,20 +81825,20 @@ function canonicalKey(value, seen) {
     if (Array.isArray(value)) {
       const parts3 = [];
       for (const item of value) {
-        const key2 = canonicalKey(item, seen);
-        if (key2 === null)
+        const key3 = canonicalKey(item, seen);
+        if (key3 === null)
           return null;
-        parts3.push(key2);
+        parts3.push(key3);
       }
       return `a${parts3.length}:[${parts3.join(",")}]`;
     }
     const keys = Object.keys(value).sort();
     const parts2 = [];
     for (const k of keys) {
-      const key2 = canonicalKey(value[k], seen);
-      if (key2 === null)
+      const key3 = canonicalKey(value[k], seen);
+      if (key3 === null)
         return null;
-      parts2.push(`${k.length}:${k}=${key2}`);
+      parts2.push(`${k.length}:${k}=${key3}`);
     }
     return `o${parts2.length}:{${parts2.join(",")}}`;
   } finally {
@@ -81163,10 +81878,10 @@ function containsRef(value) {
     return value.some(containsRef);
   if (typeof value.$ref === "string")
     return true;
-  return Object.entries(value).some(([key2, sub]) => {
-    if (SCHEMA_KEYWORDS.has(key2))
+  return Object.entries(value).some(([key3, sub]) => {
+    if (SCHEMA_KEYWORDS.has(key3))
       return containsRef(sub);
-    if (!SCHEMA_MAP_KEYWORDS.has(key2) || typeof sub !== "object" || sub === null)
+    if (!SCHEMA_MAP_KEYWORDS.has(key3) || typeof sub !== "object" || sub === null)
       return false;
     return Object.values(sub).some(containsRef);
   });
@@ -81182,12 +81897,12 @@ function checkArrayGuards(arraySchema, guards) {
     if (guards.uniqueItems === true) {
       const firstSeen = /* @__PURE__ */ new Map();
       for (let i = 0; i < items.length; i++) {
-        const key2 = canonicalKey(items[i], /* @__PURE__ */ new Set());
-        if (key2 === null)
+        const key3 = canonicalKey(items[i], /* @__PURE__ */ new Set());
+        if (key3 === null)
           continue;
-        const first = firstSeen.get(key2);
+        const first = firstSeen.get(key3);
         if (first === void 0) {
-          firstSeen.set(key2, i);
+          firstSeen.set(key3, i);
           continue;
         }
         payload.issues.push({
@@ -81426,9 +82141,9 @@ function convertBaseSchema(schema, ctx) {
       const properties = schema.properties || {};
       const requiredSet = new Set(schema.required || []);
       const additionalSchema = typeof schema.additionalProperties === "object" ? convertSchema(schema.additionalProperties, ctx) : void 0;
-      for (const [key2, propSchema] of Object.entries(properties)) {
+      for (const [key3, propSchema] of Object.entries(properties)) {
         const propZodSchema = convertSchema(propSchema, ctx);
-        assignProp(shape, key2, requiredSet.has(key2) ? propZodSchema : propZodSchema.optional());
+        assignProp(shape, key3, requiredSet.has(key3) ? propZodSchema : propZodSchema.optional());
       }
       if (schema.patternProperties) {
         const patternProps = schema.patternProperties;
@@ -81463,12 +82178,12 @@ function convertBaseSchema(schema, ctx) {
             if (!isPlainObject2(payload.value))
               return;
             const unrecognized = [];
-            for (const key2 of Object.keys(payload.value)) {
-              if (propertyKeys.includes(key2))
+            for (const key3 of Object.keys(payload.value)) {
+              if (propertyKeys.includes(key3))
                 continue;
-              if (patterns.some((regex) => regex.test(key2)))
+              if (patterns.some((regex) => regex.test(key3)))
                 continue;
-              unrecognized.push(key2);
+              unrecognized.push(key3);
             }
             if (unrecognized.length) {
               payload.issues.push({
@@ -81599,38 +82314,38 @@ function convertSchema(schema, ctx) {
   }
   const extraMeta = {};
   const coreMetadataKeys = ["$id", "id", "$comment", "$anchor", "$vocabulary", "$dynamicRef", "$dynamicAnchor"];
-  for (const key2 of coreMetadataKeys) {
-    if (key2 in schema) {
-      extraMeta[key2] = schema[key2];
+  for (const key3 of coreMetadataKeys) {
+    if (key3 in schema) {
+      extraMeta[key3] = schema[key3];
     }
   }
   const contentMetadataKeys = ["contentEncoding", "contentMediaType", "contentSchema"];
-  for (const key2 of contentMetadataKeys) {
-    if (key2 in schema) {
-      extraMeta[key2] = schema[key2];
+  for (const key3 of contentMetadataKeys) {
+    if (key3 in schema) {
+      extraMeta[key3] = schema[key3];
     }
   }
   if (schema.type === "object" && schema.$ref === void 0) {
     if (schema.propertyNames !== void 0 && !containsRef(schema.propertyNames)) {
       extraMeta.propertyNames = schema.propertyNames;
     }
-    for (const key2 of ["minProperties", "maxProperties"]) {
-      if (schema[key2] !== void 0)
-        extraMeta[key2] = schema[key2];
+    for (const key3 of ["minProperties", "maxProperties"]) {
+      if (schema[key3] !== void 0)
+        extraMeta[key3] = schema[key3];
     }
   }
   if (schema.type === "array" && schema.$ref === void 0) {
     if (schema.contains !== void 0 && !containsRef(schema.contains)) {
       extraMeta.contains = schema.contains;
     }
-    for (const key2 of ["uniqueItems", "minContains", "maxContains"]) {
-      if (schema[key2] !== void 0)
-        extraMeta[key2] = schema[key2];
+    for (const key3 of ["uniqueItems", "minContains", "maxContains"]) {
+      if (schema[key3] !== void 0)
+        extraMeta[key3] = schema[key3];
     }
   }
-  for (const key2 of Object.keys(schema)) {
-    if (!RECOGNIZED_KEYS.has(key2)) {
-      assignProp(extraMeta, key2, schema[key2]);
+  for (const key3 of Object.keys(schema)) {
+    if (!RECOGNIZED_KEYS.has(key3)) {
+      assignProp(extraMeta, key3, schema[key3]);
     }
   }
   if (Object.keys(extraMeta).length > 0) {
@@ -83325,19 +84040,19 @@ var getRefs = (options) => {
 };
 
 // node_modules/.pnpm/zod-to-json-schema@3.25.2_zod@4.6.7/node_modules/zod-to-json-schema/dist/esm/errorMessages.js
-function addErrorMessage(res, key2, errorMessage, refs) {
+function addErrorMessage(res, key3, errorMessage, refs) {
   if (!refs?.errorMessages)
     return;
   if (errorMessage) {
     res.errorMessage = {
       ...res.errorMessage,
-      [key2]: errorMessage
+      [key3]: errorMessage
     };
   }
 }
-function setResponseValueAndErrors(res, key2, value, errorMessage, refs) {
-  res[key2] = value;
-  addErrorMessage(res, key2, errorMessage, refs);
+function setResponseValueAndErrors(res, key3, value, errorMessage, refs) {
+  res[key3] = value;
+  addErrorMessage(res, key3, errorMessage, refs);
 }
 
 // node_modules/.pnpm/zod-to-json-schema@3.25.2_zod@4.6.7/node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
@@ -83929,11 +84644,11 @@ function parseRecordDef(def, refs) {
     return {
       type: "object",
       required: def.keyType._def.values,
-      properties: def.keyType._def.values.reduce((acc, key2) => ({
+      properties: def.keyType._def.values.reduce((acc, key3) => ({
         ...acc,
-        [key2]: parseDef(def.valueType._def, {
+        [key3]: parseDef(def.valueType._def, {
           ...refs,
-          currentPath: [...refs.currentPath, "properties", key2]
+          currentPath: [...refs.currentPath, "properties", key3]
         }) ?? parseAnyDef(refs)
       }), {}),
       additionalProperties: refs.rejectedAdditionalProperties
@@ -84000,10 +84715,10 @@ function parseMapDef(def, refs) {
 // node_modules/.pnpm/zod-to-json-schema@3.25.2_zod@4.6.7/node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
 function parseNativeEnumDef(def) {
   const object3 = def.values;
-  const actualKeys = Object.keys(def.values).filter((key2) => {
-    return typeof object3[object3[key2]] !== "number";
+  const actualKeys = Object.keys(def.values).filter((key3) => {
+    return typeof object3[object3[key3]] !== "number";
   });
-  const actualValues = actualKeys.map((key2) => object3[key2]);
+  const actualValues = actualKeys.map((key3) => object3[key3]);
   const parsedTypes = Array.from(new Set(actualValues.map((values) => typeof values)));
   return {
     type: parsedTypes.length === 1 ? parsedTypes[0] === "string" ? "string" : "number" : ["string", "number"],
@@ -85557,8 +86272,8 @@ function isPlainObject3(value) {
 }
 function mergeCapabilities(base, additional) {
   const result = { ...base };
-  for (const key2 in additional) {
-    const k = key2;
+  for (const key3 in additional) {
+    const k = key3;
     const addValue = additional[k];
     if (addValue === void 0)
       continue;
@@ -86362,12 +87077,12 @@ function toolInputElementCount(value, max) {
           stack.push(child);
       }
     } else {
-      for (const key2 in node2) {
-        if (!Object.prototype.hasOwnProperty.call(node2, key2))
+      for (const key3 in node2) {
+        if (!Object.prototype.hasOwnProperty.call(node2, key3))
           continue;
         if (++count > max)
           return count;
-        const child = node2[key2];
+        const child = node2[key3];
         if (child !== null && typeof child === "object")
           stack.push(child);
       }
@@ -87287,11 +88002,11 @@ var StdioServerTransport = class {
 
 // src/mcp/reads/shared.ts
 function compact(obj) {
-  const out = {};
+  const out3 = {};
   for (const [k, v] of Object.entries(obj)) {
-    if (v !== void 0) out[k] = v;
+    if (v !== void 0) out3[k] = v;
   }
-  return out;
+  return out3;
 }
 var companyScope = {
   company_id: external_exports.string().optional().describe(
@@ -87683,6 +88398,18 @@ function projectCustomerList(raw) {
       documentCount: c.documentCount ?? null,
       // The one count that was actually populated (15/15).
       projectCount: c.projectCount ?? null
+    })),
+    pageInfo: result?.pageInfo ?? null
+  };
+}
+function projectCompanyPeople(raw) {
+  const result = raw?.searchCustomersV2;
+  return {
+    people: asRows(result?.items).map((c) => ({
+      id: c._id ?? null,
+      name: customerName(c),
+      email: c.email ?? null,
+      role: c.jobTitle ?? null
     })),
     pageInfo: result?.pageInfo ?? null
   };
@@ -88131,9 +88858,9 @@ function projectWebsiteAnalytics(raw) {
   const devices = {};
   for (const day of visits) {
     for (const dev of asRows(day["devices"])) {
-      const key2 = String(dev["device"] ?? dev["name"] ?? "unknown");
+      const key3 = String(dev["device"] ?? dev["name"] ?? "unknown");
       const n = typeof dev["count"] === "number" ? dev["count"] : 0;
-      devices[key2] = (devices[key2] ?? 0) + n;
+      devices[key3] = (devices[key3] ?? 0) + n;
     }
   }
   const busiest = visits.filter((r) => (typeof r["count"] === "number" ? r["count"] : 0) > 0).map((r) => ({ date: calendarDate(r["date"]), visits: r["count"] }));
@@ -88150,10 +88877,10 @@ function projectWebsiteAnalytics(raw) {
 }
 function projectExpenseCategories(raw) {
   const block = raw?.["allExpenseCategories"] ?? {};
-  const names = (rows) => asRows(rows).map((c) => ({ key: c["key"] ?? null, name: c["name"] ?? null }));
-  const custom2 = names(block["custom"]);
+  const names2 = (rows) => asRows(rows).map((c) => ({ key: c["key"] ?? null, name: c["name"] ?? null }));
+  const custom2 = names2(block["custom"]);
   return {
-    categories: names(block["default"]),
+    categories: names2(block["default"]),
     // Only when the account has any — an empty array reads as a feature that
     // failed rather than one nobody used.
     ...custom2.length > 0 ? { customCategories: custom2 } : {}
@@ -88366,15 +89093,24 @@ var customerReads = [
     name: "list_customers",
     group: "customers",
     title: "List and search customers",
-    description: "List the active company's customers, newest first, with free-text search and paging. Use it to find a customer's id or email before acting on them.\nReturns one row per customer with exactly these fields: id, name, email, phone, amountDue, total, documentCount, projectCount \u2014 plus pageInfo. `name` is the company name where there is one, otherwise the person's name.\nIMPORTANT: `amountDue`, `total` and `documentCount` were null for every customer in the account this was measured against \u2014 the backend does not reliably populate them here. Do NOT answer 'who owes me the most' or 'who is my biggest customer' from this operation: the biggest customer is report_customers, and who owes the most is report_owed. Addresses, tags, notes and custom fields are NOT returned. No currency field: it belongs to the company, see whoami.",
+    description: "List the active company's customers, newest first, with free-text search and paging. Use it to find a customer's id or email before acting on them.\nReturns one row per customer with exactly these fields: id, name, email, phone, amountDue, total, documentCount, projectCount \u2014 plus pageInfo. `name` is the company name where there is one, otherwise the person's name.\nIMPORTANT: `amountDue`, `total` and `documentCount` were null for every customer in the account this was measured against \u2014 the backend does not reliably populate them here. Do NOT answer 'who owes me the most' or 'who is my biggest customer' from this operation: the biggest customer is report_customers, and who owes the most is report_owed. Addresses, tags, notes and custom fields are NOT returned. No currency field: it belongs to the company, see whoami.\nWith `parent_id` it instead lists the people at that company customer (the pick list for 'send to someone else there'): id, name, email, role, plus pageInfo. `search` is ignored then.",
     readOnly: true,
     inputSchema: external_exports.object({
       ...companyScope,
+      parent_id: external_exports.string().optional().describe("A company customer's id: list the people at it."),
       search: external_exports.string().optional().describe("Free-text match on customer or company name, or email."),
       ...paging
     }),
     run: async (args) => {
       const a = args;
+      if (a.parent_id) {
+        return projectCompanyPeople(
+          await listCompanyPeople(
+            a.parent_id,
+            compact({ page: a.page, perPage: a.per_page, companyId: a.company_id })
+          )
+        );
+      }
       return withPagingHint(
         projectCustomerList(
           await listCustomers(
@@ -88475,11 +89211,11 @@ var customerReads = [
 
 // src/mcp/writes/shared.ts
 function compact2(obj) {
-  const out = {};
+  const out3 = {};
   for (const [k, v] of Object.entries(obj)) {
-    if (v !== void 0) out[k] = v;
+    if (v !== void 0) out3[k] = v;
   }
-  return out;
+  return out3;
 }
 var companyScopeArg = {
   company_id: external_exports.string().optional().describe(
@@ -88581,6 +89317,21 @@ var salesReads = [
         ...a.company_id !== void 0 ? { companyId: a.company_id } : {}
       });
       return { notes: items, pageInfo };
+    }
+  },
+  {
+    name: "list_lead_notes",
+    group: "leads",
+    title: "List notes on a lead",
+    description: "Return the notes on a saved CRM lead, newest first, with each note's id. Use after add_lead_note to confirm a note was saved, or to get the note_id for update_lead_note / delete_lead_note.",
+    readOnly: true,
+    inputSchema: external_exports.object({
+      ...companyScope,
+      lead_id: external_exports.string().describe("Lead id (the CLI's `bookipi lead list` shows them).")
+    }),
+    run: async (args) => {
+      const a = args;
+      return { notes: await listLeadNotes(a.lead_id, a.company_id) };
     }
   },
   {
@@ -89219,9 +89970,9 @@ var websiteReads = [
       }
       const page = pickPage(site, a.page);
       if (!page) {
-        const names = listSitePages(site).map((pg) => pg.name ?? pg.slug ?? "");
+        const names2 = listSitePages(site).map((pg) => pg.name ?? pg.slug ?? "");
         throw new Error(
-          `No page matching "${a.page ?? "home"}". This site has: ${names.join(", ")}`
+          `No page matching "${a.page ?? "home"}". This site has: ${names2.join(", ")}`
         );
       }
       const html = String(page.html ?? "");
@@ -90210,6 +90961,15 @@ function registerRepeatTools(server) {
   );
 }
 
+// src/mcp/uploadPath.ts
+import { existsSync } from "node:fs";
+function assertServerCanRead(path11) {
+  if (existsSync(path11)) return;
+  throw new Error(
+    `This server cannot see ${path11}. \`file_path\` is read by the SERVER, not by you, so it only works when both are on the same machine \u2014 a stdio server, or one you started locally. If you are on a hosted connector the path is probably correct and simply not reachable from there; sending the file's bytes is not supported yet, so upload it from the web app or run a local server instead. Do not retry with a different path \u2014 the path is not the problem.`
+  );
+}
+
 // src/mcp/writes/customers.ts
 function registerCustomerWrites(server) {
   const customerFields = {
@@ -90397,7 +91157,7 @@ function registerCustomerWrites(server) {
     "delete_customer",
     {
       title: "Delete a customer",
-      description: "Delete a customer permanently. \u{1F534} Not recoverable from here, and their invoices are left behind pointing at a customer that no longer exists.\nALWAYS PREVIEW FIRST. Call with `plan: true`, show the user the name and email that came back, and only call again without `plan` once they have confirmed that specific customer. Read customer_payments first \u2014 a customer with payment history is usually one to keep.",
+      description: "Delete a customer. Their invoices are left behind pointing at a customer that no longer exists. The result carries an `undoToken`: undo_customer_delete with it puts the customer back.\nALWAYS PREVIEW FIRST. Call with `plan: true`, show the user the name and email that came back, and only call again without `plan` once they have confirmed that specific customer. Read customer_payments first \u2014 a customer with payment history is usually one to keep.",
       inputSchema: {
         customer_id: external_exports.string().describe("Customer id, as returned by list_customers."),
         plan: planArg(
@@ -90427,12 +91187,67 @@ function registerCustomerWrites(server) {
         const { warnings } = await customerDeletePreviewFrom(who);
         return ok({
           plan: { wouldDelete: target, ...warnings.length ? { warnings } : {} },
-          note: "Nothing was deleted. Their invoices will remain, pointing at a customer that no longer exists. Confirm this is the right customer with the user, then call again without `plan`. This cannot be undone."
+          note: "Nothing was deleted. Their invoices will remain, pointing at a customer that no longer exists. Confirm this is the right customer with the user, then call again without `plan`. The result gives an undo token."
         });
       }
       const gone = await deleteCustomer(args.customer_id);
       return ok({ deleted: { ...target, record: gone } });
     }
+  );
+  const edit = { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false };
+  server.registerTool(
+    "set_customer_tags",
+    {
+      title: "Change a customer's tags",
+      description: "Change a customer's tags. `remove` drops tags by name (the only way to clear the last one); `tags` is the WHOLE list the customer ends with, so include the ones to keep. Pass at least one.",
+      inputSchema: {
+        customer_id: external_exports.string().describe("Customer id, as returned by list_customers."),
+        tags: external_exports.array(external_exports.string()).optional().describe("The customer's full tag list after the change."),
+        remove: external_exports.array(external_exports.string()).optional().describe("Tag names to remove first.")
+      },
+      annotations: edit
+    },
+    async (args) => ok({ tagged: await tagCustomer(args.customer_id, compact2({ tags: args.tags, remove: args.remove })) })
+  );
+  server.registerTool(
+    "undo_customer_delete",
+    {
+      title: "Undo a customer delete",
+      description: "Put back customers delete_customer removed, with the `undoToken` it returned.",
+      inputSchema: { undo_token: external_exports.string() },
+      annotations: { ...edit, destructiveHint: false }
+    },
+    async (args) => ok({ restored: await undoCustomerDelete(args.undo_token) })
+  );
+  server.registerTool(
+    "set_customer_photo",
+    {
+      title: "Set a customer's photo",
+      description: "Upload an image (PNG, JPEG, WebP or GIF, at most 5 MB) as the customer's photo, replacing any existing one. `file_path` is read by the SERVER, so it only works when the file is on the same machine.",
+      inputSchema: {
+        customer_id: external_exports.string().describe("Customer id, as returned by list_customers."),
+        file_path: external_exports.string().describe("Path to the image, on the machine the server runs on.")
+      },
+      annotations: edit
+    },
+    async (args) => {
+      assertServerCanRead(args.file_path);
+      return ok({ photo: await setCustomerPhoto(args.customer_id, args.file_path) });
+    }
+  );
+  server.registerTool(
+    "create_customer_field",
+    {
+      title: "Add a custom field to customers",
+      description: "Add a custom field to EVERY customer, as the web app does. Fields cannot be removed from here.",
+      inputSchema: {
+        name: external_exports.string().describe("The field's name."),
+        type: external_exports.enum(FIELD_TYPES),
+        options: external_exports.array(external_exports.object({ label: external_exports.string(), value: external_exports.string(), color: external_exports.string().optional() })).optional().describe("multiple_choice only: the choices.")
+      },
+      annotations: { ...edit, destructiveHint: false }
+    },
+    async (args) => ok({ field: await createCustomerField(compact2({ name: args.name, type: args.type, options: args.options })) })
   );
 }
 
@@ -90542,6 +91357,238 @@ function registerSalesWrites(server) {
       const gone = await deleteDealNote(args.note_id);
       return ok({ deleted: { id: gone._id, body: gone.body } });
     }
+  );
+  server.registerTool(
+    "create_lead",
+    {
+      title: "Add a lead",
+      description: "Add a person to the CRM's Leads, as the web app's Add lead does. Only `name` is required. `note` is the lead's About text; use add_lead_note for dated notes. Emails nobody.",
+      inputSchema: {
+        name: external_exports.string().describe("The person's full name."),
+        company_name: external_exports.string().optional().describe("Where they work."),
+        job_title: external_exports.string().optional(),
+        email: external_exports.string().optional(),
+        phone: external_exports.string().optional(),
+        website: external_exports.string().optional(),
+        note: external_exports.string().optional().describe("About text: a short summary of who they are."),
+        owner_user_id: external_exports.string().optional().describe("Workspace member's user id who looks after the lead."),
+        tags: external_exports.array(external_exports.string()).optional()
+      },
+      annotations: dealAnnotations
+    },
+    async (args) => {
+      const lead = await createLead({
+        name: args.name,
+        companyName: args.company_name,
+        jobTitle: args.job_title,
+        email: args.email,
+        phone: args.phone,
+        website: args.website,
+        note: args.note,
+        ownerUserId: args.owner_user_id,
+        tags: args.tags
+      });
+      return ok({ lead });
+    }
+  );
+  server.registerTool(
+    "delete_lead",
+    {
+      title: "Delete a lead",
+      description: "Delete a saved lead: it leaves the Leads list (Bookipi keeps it archived) and any sequence it was in stops and does not restart.\nALWAYS PREVIEW FIRST. Call with `plan: true`, tell the user which lead and that its sequences stop, and only call again without `plan` once they have confirmed.",
+      inputSchema: {
+        lead_id: external_exports.string().describe("Lead id (the CLI's `bookipi lead list` shows them)."),
+        plan: planArg("Preview only; deletes nothing.")
+      },
+      annotations: { ...dealEdit, destructiveHint: true }
+    },
+    async (args) => {
+      if (args.plan === true) {
+        return ok({
+          plan: { wouldDelete: { id: args.lead_id }, sequences: "Any sequence the lead is in stops and does not restart." },
+          note: "Nothing was deleted. Call again without `plan` to delete it."
+        });
+      }
+      return ok({ deleted: await deleteLead(args.lead_id) });
+    }
+  );
+  server.registerTool(
+    "convert_lead",
+    {
+      title: "Convert a lead to a deal",
+      description: "Convert a saved lead to a customer and a deal in one step, as the web app's Convert to deal does. Bookipi then archives the lead (it leaves the Leads list, shown as converted). Use this, not create_customer + create_deal, whenever the user converts a lead or makes a deal from one.\nPREVIEW FIRST. Call with `plan: true`, tell the user the deal name, value and stage and that the lead will be archived, and only call again without `plan` once they have confirmed.",
+      inputSchema: {
+        lead_id: external_exports.string().describe("Lead id (the CLI's `bookipi lead list` shows them)."),
+        deal_name: external_exports.string().describe(`The new deal's name; the web app suggests "<company or lead name> deal".`),
+        deal_value: external_exports.number().nonnegative().optional().describe("The deal's value."),
+        stage: external_exports.enum(CONVERT_STAGES).optional().describe("The stage the deal starts in. Default: qualified."),
+        plan: planArg("Preview only; converts nothing.")
+      },
+      annotations: dealEdit
+    },
+    async (args) => {
+      if (args.plan === true) {
+        return ok({
+          plan: { wouldConvert: { id: args.lead_id }, deal: { name: args.deal_name, value: args.deal_value ?? null, stage: args.stage ?? "qualified" } },
+          note: "Nothing was converted. Call again without `plan` to create the customer and deal; Bookipi then archives the lead."
+        });
+      }
+      return ok({ converted: await convertLead(args.lead_id, { dealName: args.deal_name, dealValue: args.deal_value, stage: args.stage }) });
+    }
+  );
+  server.registerTool(
+    "add_lead_note",
+    {
+      title: "Add a note to a lead",
+      description: `Attach a free-text note to a saved lead, at most ${MAX_LEAD_NOTE_LENGTH} characters. Notes are internal and do not email anyone.`,
+      inputSchema: {
+        lead_id: external_exports.string().describe("Lead id (the CLI's `bookipi lead list` shows them)."),
+        body: external_exports.string().describe(`The note text, ${MAX_LEAD_NOTE_LENGTH} characters at most.`)
+      },
+      annotations: dealAnnotations
+    },
+    async (args) => ok({ note: await addLeadNote(args.lead_id, args.body) })
+  );
+  server.registerTool(
+    "update_lead_note",
+    {
+      title: "Update a lead note",
+      description: "Edit the text of an existing note on a lead. Use list_lead_notes to get the note_id. Notes are internal and do not email anyone.",
+      inputSchema: {
+        note_id: external_exports.string().describe("Note id, from list_lead_notes."),
+        body: external_exports.string().describe("New note text.")
+      },
+      annotations: dealEdit
+    },
+    async (args) => {
+      const note = await updateDealNote(args.note_id, args.body);
+      return ok({ note: { id: note._id, body: note.body, updatedAt: note.updatedAt } });
+    }
+  );
+  server.registerTool(
+    "delete_lead_note",
+    {
+      title: "Delete a lead note",
+      description: "Permanently delete a note from a lead. Use list_lead_notes to get the note_id. This cannot be undone.",
+      inputSchema: {
+        note_id: external_exports.string().describe("Note id, from list_lead_notes."),
+        plan: planArg("Preview only; deletes nothing.")
+      },
+      annotations: { ...dealEdit, destructiveHint: true }
+    },
+    async (args) => {
+      if (args.plan === true) {
+        return ok({ plan: { note_id: args.note_id }, note: "Nothing was deleted. Call again without `plan` to delete it." });
+      }
+      const gone = await deleteDealNote(args.note_id);
+      return ok({ deleted: { id: gone._id, body: gone.body } });
+    }
+  );
+  server.registerTool(
+    "update_lead",
+    {
+      title: "Edit a lead",
+      description: "Edit a saved lead, only the fields given; an empty string clears one. `emails` and `phones` REPLACE the lead's lists (the first email is primary). `tags` sets the lead's whole tag list; to remove tags use set_lead_tags. Emails nobody.",
+      inputSchema: {
+        lead_id: external_exports.string().describe("Lead id (the CLI's `bookipi lead list` shows them)."),
+        name: external_exports.string().optional(),
+        company_name: external_exports.string().optional(),
+        job_title: external_exports.string().optional(),
+        emails: external_exports.array(external_exports.string()).optional().describe("Replaces the emails; [] clears them."),
+        phones: external_exports.array(external_exports.string()).optional().describe("Replaces the phone numbers; [] clears them."),
+        note: external_exports.string().optional().describe("About text."),
+        owner_user_id: external_exports.string().optional().describe(`Workspace member's user id; "" unassigns.`),
+        tags: external_exports.array(external_exports.string()).optional().describe("The lead's whole tag list after the change.")
+      },
+      annotations: dealEdit
+    },
+    async (args) => ok({
+      updated: await updateLead(args.lead_id, {
+        name: args.name,
+        companyName: args.company_name,
+        jobTitle: args.job_title,
+        emails: args.emails,
+        phones: args.phones,
+        note: args.note,
+        ownerUserId: args.owner_user_id,
+        tags: args.tags
+      })
+    })
+  );
+  server.registerTool(
+    "archive_lead",
+    {
+      title: "Archive a lead",
+      description: "Archive a saved lead, as the web app's Archive does: it leaves the Leads list and shows under Archived. restore_lead brings it back. PREVIEW FIRST: call with `plan: true`, tell the user which lead, and call again without `plan` once they have confirmed.",
+      inputSchema: {
+        lead_id: external_exports.string().describe("Lead id (the CLI's `bookipi lead list` shows them)."),
+        plan: planArg("Preview only; archives nothing.")
+      },
+      annotations: dealEdit
+    },
+    async (args) => {
+      if (args.plan === true) {
+        return ok({ plan: { wouldArchive: { id: args.lead_id } }, note: "Nothing was archived. Call again without `plan` to archive it." });
+      }
+      return ok({ archived: await archiveLead(args.lead_id) });
+    }
+  );
+  server.registerTool(
+    "restore_lead",
+    {
+      title: "Restore an archived lead",
+      description: "Bring an archived lead back to the Leads list. Emails nobody.",
+      inputSchema: { lead_id: external_exports.string().describe("Lead id of an archived lead.") },
+      annotations: dealAnnotations
+    },
+    async (args) => ok({ restored: await restoreLead(args.lead_id) })
+  );
+  server.registerTool(
+    "set_lead_tags",
+    {
+      title: "Change a lead's tags",
+      description: "Change a lead's tags. `remove` drops tags by name (the only way to clear the last one); `tags` is the WHOLE list the lead ends with, so include the ones to keep. Pass at least one.",
+      inputSchema: {
+        lead_id: external_exports.string().describe("Lead id (the CLI's `bookipi lead list` shows them)."),
+        tags: external_exports.array(external_exports.string()).optional().describe("The lead's full tag list after the change."),
+        remove: external_exports.array(external_exports.string()).optional().describe("Tag names to remove first.")
+      },
+      annotations: dealEdit
+    },
+    async (args) => ok({ tagged: await tagLead(args.lead_id, compact2({ tags: args.tags, remove: args.remove })) })
+  );
+  server.registerTool(
+    "update_leads",
+    {
+      title: "Assign an owner or add tags to many leads",
+      description: `Assign an owner to, or add tags to, up to ${MAX_BULK_LEADS} leads in one call: pass \`owner_user_id\` ("" unassigns) or \`add_tags\`, not both. Returns an undo_token for undo_lead_update. PREVIEW FIRST: call with \`plan: true\`, tell the user how many leads, and call again without \`plan\` once confirmed.`,
+      inputSchema: {
+        lead_ids: external_exports.array(external_exports.string()).min(1).max(MAX_BULK_LEADS),
+        owner_user_id: external_exports.string().optional().describe(`Workspace member's user id; "" unassigns.`),
+        add_tags: external_exports.array(external_exports.string()).optional().describe("Tags added to each lead's own."),
+        plan: planArg("Preview only; changes nothing.")
+      },
+      annotations: dealEdit
+    },
+    async (args) => {
+      if (args.plan === true) {
+        return ok({
+          plan: { wouldUpdate: args.lead_ids.length, owner_user_id: args.owner_user_id ?? null, add_tags: args.add_tags ?? null },
+          note: "Nothing was changed. Call again without `plan` to apply it."
+        });
+      }
+      return ok({ updated: await updateLeads(args.lead_ids, compact2({ ownerUserId: args.owner_user_id, addTags: args.add_tags })) });
+    }
+  );
+  server.registerTool(
+    "undo_lead_update",
+    {
+      title: "Undo a bulk lead update",
+      description: "Put back what update_leads changed, with the undo_token it returned.",
+      inputSchema: { undo_token: external_exports.string() },
+      annotations: dealEdit
+    },
+    async (args) => ok({ undone: await undoLeadUpdate(args.undo_token) })
   );
   server.registerTool(
     "set_deal_tags",
@@ -90955,15 +92002,6 @@ function registerSalesWrites(server) {
       const gone = await deleteDealBoard(board.id);
       return ok({ deleted: { id: gone.id, name: gone.name } });
     }
-  );
-}
-
-// src/mcp/uploadPath.ts
-import { existsSync } from "node:fs";
-function assertServerCanRead(path11) {
-  if (existsSync(path11)) return;
-  throw new Error(
-    `This server cannot see ${path11}. \`file_path\` is read by the SERVER, not by you, so it only works when both are on the same machine \u2014 a stdio server, or one you started locally. If you are on a hosted connector the path is probably correct and simply not reachable from there; sending the file's bytes is not supported yet, so upload it from the web app or run a local server instead. Do not retry with a different path \u2014 the path is not the problem.`
   );
 }
 
@@ -91752,7 +92790,7 @@ function callDetails(call) {
     // Enough of the id to follow one session down the log.
     `session=${session_id.slice(0, 8)}`,
     ...args ? [`args=${args.slice(0, 80)}`] : [],
-    ...Object.entries(values).map(([key2, value]) => `${key2}=${value}`),
+    ...Object.entries(values).map(([key3, value]) => `${key3}=${value}`),
     ...callerDetails()
   ].join(" ");
 }
@@ -92011,8 +93049,8 @@ var RequestHeaders = class {
     return this.#native.entries();
   }
   forEach(callback, thisArg) {
-    this.#native.forEach((value, key2) => {
-      callback.call(thisArg, value, key2, this);
+    this.#native.forEach((value, key3) => {
+      callback.call(thisArg, value, key3, this);
     });
   }
   [Symbol.iterator]() {
@@ -92783,12 +93821,12 @@ var responseViaCache = async (res, outgoing) => {
     header = buildOutgoingHttpHeaders(headerObj, body === null ? void 0 : defaultContentType);
   } else {
     plainHeaders = true;
-    for (const key2 in header) {
-      if (key2.length === 14 && key2.toLowerCase() === "content-length") {
+    for (const key3 in header) {
+      if (key3.length === 14 && key3.toLowerCase() === "content-length") {
         hasContentLength = true;
         break;
       }
-      if (key2.length === 17 && key2.toLowerCase() === "transfer-encoding" || key2.length === 7 && key2.toLowerCase() === "trailer") canAutoLength = false;
+      if (key3.length === 17 && key3.toLowerCase() === "transfer-encoding" || key3.length === 7 && key3.toLowerCase() === "trailer") canAutoLength = false;
     }
   }
   if (!hasContentLength) {
@@ -93980,7 +95018,7 @@ function looksSealed(token) {
     return false;
   }
 }
-function key() {
+function key2() {
   const secret = process.env["MCP_OAUTH_SECRET"];
   if (!secret) {
     throw new Error(
@@ -93991,7 +95029,7 @@ function key() {
 }
 function seal(payload) {
   const iv = crypto5.randomBytes(12);
-  const cipher = crypto5.createCipheriv("aes-256-gcm", key(), iv);
+  const cipher = crypto5.createCipheriv("aes-256-gcm", key2(), iv);
   const plaintext = Buffer.from(JSON.stringify(payload), "utf8");
   const enc = Buffer.concat([cipher.update(plaintext), cipher.final()]);
   const tag = cipher.getAuthTag();
@@ -94001,7 +95039,7 @@ function open2(token) {
   const parts2 = token.split(".");
   if (parts2.length !== 3) throw new Error("Malformed token");
   const [iv, enc, tag] = parts2.map((p) => Buffer.from(p, "base64url"));
-  const decipher = crypto5.createDecipheriv("aes-256-gcm", key(), iv);
+  const decipher = crypto5.createDecipheriv("aes-256-gcm", key2(), iv);
   decipher.setAuthTag(tag);
   const dec = Buffer.concat([decipher.update(enc), decipher.final()]);
   return JSON.parse(dec.toString("utf8"));
@@ -94750,8 +95788,8 @@ async function handleHttp(req, res) {
     return;
   }
   if (method === "POST" && path11 === "/oauth/token") {
-    const out = await handleToken(new URLSearchParams(await readRawBody(req)));
-    sendJson(res, out.status, out.json);
+    const out3 = await handleToken(new URLSearchParams(await readRawBody(req)));
+    sendJson(res, out3.status, out3.json);
     return;
   }
   if (path11 === MCP_PATH) {
